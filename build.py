@@ -91,7 +91,98 @@ def get_xml_subtypes(hdm_root) -> dict[str, list[tuple[str, str]]]:
     return result
 
 
-def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict]) -> dict:
+FIELD_TYPE_LABELS = {
+    "esriFieldTypeOID": "OID",
+    "esriFieldTypeGeometry": "Geometry",
+    "esriFieldTypeInteger": "Integer",
+    "esriFieldTypeSmallInteger": "Short",
+    "esriFieldTypeDouble": "Double",
+    "esriFieldTypeSingle": "Float",
+    "esriFieldTypeString": "Text",
+    "esriFieldTypeDate": "Date",
+    "esriFieldTypeGlobalID": "GlobalID",
+    "esriFieldTypeGUID": "GUID",
+}
+SKIP_FIELDS = {
+    "OBJECTID", "SHAPE", "SHAPE_LENGTH", "SHAPE_AREA",
+    "GLOBALID", "FCSUBTYPE", "F_CODE",
+}
+
+
+def get_xml_domains(hdm_root) -> dict[str, dict]:
+    """All domain definitions (CodedValueDomain / RangeDomain) keyed by name,
+    straight from the geodatabase schema export's top-level <Domains> block."""
+    result: dict[str, dict] = {}
+    domains_el = hdm_root.find("Domains")
+    if domains_el is None:
+        return result
+    xsi = "{http://www.w3.org/2001/XMLSchema-instance}type"
+    for d in domains_el.findall("Domain"):
+        dtype = d.get(xsi, "")
+        name = d.findtext("DomainName")
+        if "CodedValue" in dtype:
+            values = [
+                (cv.findtext("Code"), cv.findtext("Name"))
+                for cv in d.findall("./CodedValues/CodedValue")
+            ]
+            result[name] = {"type": "coded", "options": values}
+        elif "RangeDomain" in dtype:
+            result[name] = {
+                "type": "range",
+                "min": d.findtext("MinValue"),
+                "max": d.findtext("MaxValue"),
+            }
+    return result
+
+
+def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dict]]:
+    """Per-FC field list (name, alias, type, domain) straight from the XML.
+    Domain assignment lives on each subtype's FieldInfos (it's consistent
+    across subtypes of the same FC — only the default value differs), so we
+    take it from the first subtype that mentions the field; FCs with no
+    subtypes fall back to a Domain element directly on the Field itself."""
+    result: dict[str, list[dict]] = {}
+    for element in hdm_root.iter("DataElement"):
+        if element.find("ShapeType") is None:
+            continue
+        name = element.findtext("Name")
+
+        domain_by_field: dict[str, str] = {}
+        subtypes_el = element.find("Subtypes")
+        if subtypes_el is not None:
+            for st in subtypes_el.findall("Subtype"):
+                field_infos = st.find("FieldInfos")
+                if field_infos is None:
+                    continue
+                for fi in field_infos.findall("SubtypeFieldInfo"):
+                    fname = fi.findtext("FieldName")
+                    dname = fi.findtext("DomainName")
+                    if dname and fname not in domain_by_field:
+                        domain_by_field[fname] = dname
+
+        fields = []
+        field_array = element.find("Fields/FieldArray")
+        if field_array is not None:
+            for f in field_array.findall("Field"):
+                fname = f.findtext("Name")
+                if fname.upper() in SKIP_FIELDS:
+                    continue
+                dom_el = f.find("Domain")
+                dname = domain_by_field.get(fname) or (
+                    dom_el.findtext("DomainName") if dom_el is not None else None
+                )
+                fields.append({
+                    "name": fname,
+                    "alias": f.findtext("AliasName") or fname,
+                    "type": FIELD_TYPE_LABELS.get(f.findtext("Type"), f.findtext("Type")),
+                    "domain": xml_domains.get(dname) if dname else None,
+                    "domain_name": dname,
+                })
+        result[name] = fields
+    return result
+
+
+def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict], xml_fields: list[dict]) -> dict:
     fid = fc_row["id"]
 
     aliases_10k = [r[0] for r in conn.execute(
@@ -163,6 +254,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         "subtypes": subtypes,
         "changelog": changelog,
         "domains": domains,
+        "fields": xml_fields,
     }
 
 
@@ -209,6 +301,8 @@ def main():
         if element.find("ShapeType") is not None
     }
     xml_subtypes_by_fc = get_xml_subtypes(definition)
+    xml_domains = get_xml_domains(definition)
+    xml_fields_by_fc = get_xml_fields(definition, xml_domains)
     sidebar_items = get_sidebar_items(conn, hdm_names)
     write_nav_data(sidebar_items, OUT_DIR)
 
@@ -286,7 +380,7 @@ def main():
     generated_pages = set()
     for name in sorted(page_names):
         fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
-        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []), legacy_by_hdm.get(name, []))
+        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []), legacy_by_hdm.get(name, []), xml_fields_by_fc.get(name, []))
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
             fc=fc,
