@@ -66,6 +66,7 @@
 
 
 
+
   <div class="d-flex gap-3 mb-3">
     <a href="../wip.html" class="fc-nav-btn fc-nav-fields">
       <span class="fc-nav-label">Fields</span>
@@ -124,12 +125,22 @@ function domFilter(btn, status) {
     const link = document.createElement('a');
     link.href = fcPrefix + item.canonical + '.html';
     link.className = 'fc-item px-2 py-1 text-decoration-none text-dark';
-    link.textContent = item.display;
+    link.style.flexDirection = 'column';
+    link.style.alignItems = 'flex-start';
     link.dataset.name = item.name;
+    link.dataset.display = item.display.toLowerCase();
+    link.dataset.legacy10k = JSON.stringify(item.legacy10k || []);
     if (item.canonical === activeFc) {
       link.classList.add('fc-item-active');
       link.setAttribute('aria-current', 'page');
     }
+    const label = document.createElement('span');
+    label.textContent = item.display;
+    link.appendChild(label);
+    const hint = document.createElement('span');
+    hint.className = 'fc-item-hint text-muted';
+    hint.style.cssText = 'font-size:10.5px;display:none';
+    link.appendChild(hint);
     nav.appendChild(link);
   });
 
@@ -140,6 +151,16 @@ function domFilter(btn, status) {
       const match = link.dataset.name.includes(query);
       link.style.display = match ? 'flex' : 'none';
       if (match) visible++;
+
+      const hint = link.querySelector('.fc-item-hint');
+      if (query && match && !link.dataset.display.includes(query)) {
+        const legacy10k = JSON.parse(link.dataset.legacy10k);
+        const hit = legacy10k.find(n => n.toLowerCase().includes(query));
+        hint.textContent = hit ? '10k: ' + hit : '';
+        hint.style.display = hit ? 'block' : 'none';
+      } else {
+        hint.style.display = 'none';
+      }
     }
     fcCount.textContent = visible + (visible === 1 ? ' feature class' : ' feature classes');
     nav.style.visibility = 'visible';

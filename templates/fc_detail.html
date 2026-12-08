@@ -59,9 +59,10 @@
     {% endif %}
   </div>
 
-  {# ── Additional Remarks ── #}
+  {# ── Additional Remarks (hidden for now) ── #}
+  {% set show_remarks_card = false %}
   {% set remarked = fc.subtypes | selectattr('remarks') | rejectattr('remarks', 'in', ['', 'nan']) | list %}
-  {% if remarked %}
+  {% if show_remarks_card and remarked %}
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Additional Remarks</div>
     <div class="table-responsive">
@@ -92,7 +93,7 @@
                   or fc.subtypes | selectattr('rule_50k') | list | length > 0 %}
   {% if has_rules %}
   <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Rules</div>
+    <div class="card-header sh-section-header">Extraction Guide</div>
     <div class="table-responsive">
       <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
         <thead>

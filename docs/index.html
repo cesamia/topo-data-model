@@ -48,8 +48,7 @@
 
       <div class="rounded-3 p-3 mb-4 text-start" style="background:#eef4fb">
         <p class="mb-0" style="font-size:12.5px;color:#1a3a5c">
-          <strong>←</strong> Select a feature class from the sidebar to view its harmonization
-          details, subtypes, domain comparisons, and changelog.
+          <strong>←</strong> Select a feature class from the sidebar to view its details and extraction guide.
         </p>
       </div>
 
@@ -60,7 +59,7 @@
         </div>
         <ul class="list-unstyled mb-0" style="font-size:12px">
           <li class="py-2 border-top">
-            <div class="text-muted">For questions about extraction rules or guides:</div>
+            <div class="text-muted">For questions about extraction guides:</div>
             <div class="fw-semibold">Contact the Photogrammetry Division</div>
           </li>
           <li class="py-2 border-top">
@@ -88,12 +87,22 @@
     const link = document.createElement('a');
     link.href = fcPrefix + item.canonical + '.html';
     link.className = 'fc-item px-2 py-1 text-decoration-none text-dark';
-    link.textContent = item.display;
+    link.style.flexDirection = 'column';
+    link.style.alignItems = 'flex-start';
     link.dataset.name = item.name;
+    link.dataset.display = item.display.toLowerCase();
+    link.dataset.legacy10k = JSON.stringify(item.legacy10k || []);
     if (item.canonical === activeFc) {
       link.classList.add('fc-item-active');
       link.setAttribute('aria-current', 'page');
     }
+    const label = document.createElement('span');
+    label.textContent = item.display;
+    link.appendChild(label);
+    const hint = document.createElement('span');
+    hint.className = 'fc-item-hint text-muted';
+    hint.style.cssText = 'font-size:10.5px;display:none';
+    link.appendChild(hint);
     nav.appendChild(link);
   });
 
@@ -104,6 +113,16 @@
       const match = link.dataset.name.includes(query);
       link.style.display = match ? 'flex' : 'none';
       if (match) visible++;
+
+      const hint = link.querySelector('.fc-item-hint');
+      if (query && match && !link.dataset.display.includes(query)) {
+        const legacy10k = JSON.parse(link.dataset.legacy10k);
+        const hit = legacy10k.find(n => n.toLowerCase().includes(query));
+        hint.textContent = hit ? '10k: ' + hit : '';
+        hint.style.display = hit ? 'block' : 'none';
+      } else {
+        hint.style.display = 'none';
+      }
     }
     fcCount.textContent = visible + (visible === 1 ? ' feature class' : ' feature classes');
     nav.style.visibility = 'visible';

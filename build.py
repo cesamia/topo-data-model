@@ -162,14 +162,22 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 # ── Nav data ──────────────────────────────────────────────────────────────────
 
 def write_nav_data(sidebar_items: list[dict], out_dir: Path) -> None:
-    items = [
-        {
-            "name":      item["display_name"].lower(),
+    legacy_10k_by_hdm: dict[str, list[str]] = {}
+    for item in sidebar_items:
+        if item["scale"] == "10k":
+            legacy_10k_by_hdm.setdefault(item["canonical_name"], []).append(item["display_name"])
+
+    items = []
+    for item in sidebar_items:
+        if item["scale"] != "hdm":
+            continue
+        legacy_10k = legacy_10k_by_hdm.get(item["canonical_name"], [])
+        items.append({
+            "name":      " ".join([item["display_name"], *legacy_10k]).lower(),
             "display":   item["display_name"],
             "canonical": item["canonical_name"],
-        }
-        for item in sidebar_items if item["scale"] == "hdm"
-    ]
+            "legacy10k": legacy_10k,
+        })
     js = "const NAV_DATA = " + json.dumps(items, ensure_ascii=False) + ";\n"
     (out_dir / "static" / "nav-data.js").write_text(js, encoding="utf-8")
     print("Built static/nav-data.js")
