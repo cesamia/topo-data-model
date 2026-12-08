@@ -192,9 +192,9 @@
             <td class="text-muted" style="font-size:12px">{{ f.type }}</td>
             <td style="font-size:12px">
               {% if f.domain and f.domain.type == 'coded' %}
-                <select class="form-select form-select-sm" style="max-width:320px" disabled>
+                <select class="form-select form-select-sm" style="max-width:320px">
                   {% for code, val in f.domain.options %}
-                  <option>{{ code }} — {{ val }}</option>
+                  <option value="{{ code }}">{{ code }} — {{ val }}</option>
                   {% endfor %}
                 </select>
               {% elif f.domain and f.domain.type == 'range' %}
