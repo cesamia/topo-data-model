@@ -75,7 +75,7 @@
             </td>
             <td class="text-muted" style="font-size:12px">
 
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>PowerP/SolarPanelsPoint</div>
 
 
                 <div><span class="scale-pill scale-pill-50k">1:50k</span>PowerP/SolarPanelsPoint</div>
@@ -97,6 +97,8 @@
             </td>
             <td class="text-muted" style="font-size:12px">
 
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>PowerP/PowerPlantPoint</div>
+
 
                 <div><span class="scale-pill scale-pill-50k">1:50k</span>PowerP/PowerPlantPoint</div>
 
@@ -117,7 +119,7 @@
             </td>
             <td class="text-muted" style="font-size:12px">
 
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>PowerP/WindTurbinePoint</div>
 
 
                 <div><span class="scale-pill scale-pill-50k">1:50k</span>PowerP/WindTurbinePoint</div>
@@ -160,7 +162,8 @@
             <td class="font-monospace" style="font-size:12px">SolarPanelsPoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-1">Point: Collect the center of the perimeter of the area of solar panels.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
 
             </td>
             <td class="eg-cell">
@@ -186,7 +189,8 @@
             <td class="font-monospace" style="font-size:12px">PowerPlantPoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-2">Point: Collect the center of the perimeter of the power plant, including the fence and their supporting structure (may appear to be a building).</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
 
             </td>
             <td class="eg-cell">
@@ -212,7 +216,8 @@
             <td class="font-monospace" style="font-size:12px">WindTurbinePoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-3">Point: Collect the center of the perimeter of the windmill, or windmotor, including the vanes and their supporting structure (may appear to be a building).</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-3',this)">Show more</button>
 
             </td>
             <td class="eg-cell">

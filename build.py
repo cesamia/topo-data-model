@@ -239,11 +239,14 @@ def main():
     }
 
     def is_real_xml_subtype(target, fcsubtype):
-        """Only keep legacy rows whose subtype name matches a subtype that
-        actually exists in the HDM XML for the target FC — the mapping sheet
-        carries some outdated/renamed/stub entries that never made it in."""
+        """Keep legacy rows whose subtype name matches a subtype that actually
+        exists in the HDM XML for the target FC — the mapping sheet carries
+        some outdated/renamed/stub entries that never made it in. Rows with no
+        subtype claimed at all (FC-level only mapping) always pass through."""
         sub = re.sub(r"\s*\(.*?\)\s*$", "", (fcsubtype or "").strip()).lower()
-        return bool(sub) and sub in xml_names_by_fc.get(target, set())
+        if not sub:
+            return True
+        return sub in xml_names_by_fc.get(target, set())
 
     legacy_by_hdm: dict[str, list[dict]] = {}
     for r in conn.execute(

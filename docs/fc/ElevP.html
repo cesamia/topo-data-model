@@ -75,6 +75,8 @@
             </td>
             <td class="text-muted" style="font-size:12px">
 
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>ElevP/SpotElevationPoint</div>
+
 
                 <div><span class="scale-pill scale-pill-50k">1:50k</span>ElevP/SpotElevationPoint</div>
 
@@ -94,6 +96,8 @@
 
             </td>
             <td class="text-muted" style="font-size:12px">
+
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>ElevP/DepthElevationPoint</div>
 
 
                 <div><span class="scale-pill scale-pill-50k">1:50k</span>ElevP/DepthElevationPoint</div>
@@ -136,7 +140,8 @@
             <td class="font-monospace" style="font-size:12px">SpotElevationPoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-1">Point: Delineate a point at the location with the elevation value.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
 
             </td>
             <td class="eg-cell">
@@ -162,7 +167,8 @@
             <td class="font-monospace" style="font-size:12px">DepthElevationPoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-2">Point: Collect the center point of the depth measurement location.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
 
             </td>
             <td class="eg-cell">
