@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Legacy mappings — Schema Harmonization{% endblock %}
+{% block content %}
+<div class="detail-wrap mx-auto" style="max-width:1200px">
+  <h1 class="h4 mb-3">Legacy mappings</h1>
+  <div class="row g-2 mb-3">
+    <div class="col-sm">
+      <label class="form-label" for="mappingSearch">Find a feature class or FCODE</label>
+      <input class="form-control form-control-sm" id="mappingSearch" type="search" aria-controls="mappingRows"/>
+    </div>
+  </div>
+  <p class="small text-muted" id="mappingCount" role="status">{{ legacy_rows | length }} mappings</p>
+  <div class="card table-responsive">
+    <table class="table table-sm table-hover sh-table mb-0">
+      <thead>
+        <tr>
+          <th scope="col">FCODE</th>
+          <th scope="col">1:10K FC/Subtype</th>
+          <th scope="col">1:50K FC/Subtype</th>
+          <th scope="col">HDM/Subtype</th>
+        </tr>
+      </thead>
+      <tbody id="mappingRows">
+        {% for row in legacy_rows -%}
+        {% set hdm_fc_names = row.fc_hdm.split() if row.fc_hdm else [] -%}
+        <tr data-search="{{ ([row.fcode, row.fcsubtype, row.fc_10k, row.fc_50k, row.fc_hdm] | select | join(' ')) | lower }}">
+          <td>{{ row.fcode or '—' }}</td>
+          <td>
+            {% if row.fc_10k %}
+              <div>{{ row.fc_10k }}</div>
+              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+            {% else %}
+              <span class="text-muted">No equivalent</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.fc_50k %}
+              <div>{{ row.fc_50k }}</div>
+              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+            {% else %}
+              <span class="text-muted">No equivalent</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if hdm_fc_names %}
+              <div>
+                {% for name in hdm_fc_names -%}
+                {% if name in hdm_names %}<a href="fc/{{ name | replace('/', '_') }}.html">{{ name }}</a>{% else %}{{ name }}{% endif %}{{ ' ' if not loop.last }}
+                {%- endfor %}
+              </div>
+              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+            {% else %}
+              <span class="text-muted">No equivalent</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor -%}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const mappingSearch = document.getElementById('mappingSearch');
+  const mappingRows = document.querySelectorAll('#mappingRows tr');
+  const mappingCount = document.getElementById('mappingCount');
+
+  function filterMappings() {
+    const query = mappingSearch.value.trim().toLowerCase();
+    let visible = 0;
+    for (const row of mappingRows) {
+      row.hidden = !row.dataset.search.includes(query);
+      if (!row.hidden) visible++;
+    }
+    mappingCount.textContent = visible ? visible + (visible === 1 ? ' mapping' : ' mappings') : 'No matching entries';
+  }
+
+  mappingSearch.addEventListener('input', filterMappings);
+  window.addEventListener('pageshow', filterMappings);
+  filterMappings();
+</script>
+{% endblock %}

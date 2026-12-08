@@ -13,11 +13,11 @@
 <!-- Header -->
 <header class="sh-header d-flex align-items-center px-3 flex-shrink-0">
   <a href="../index.html" class="text-white text-decoration-none fw-semibold me-2">
-    Schema Harmonization
+    Harmonized Data Model
   </a>
   <span class="text-secondary me-2">|</span>
   <span class="sh-sub">1:10k and 1:50k Topographic Datasets</span>
-  <span class="badge bg-secondary ms-auto fw-normal">Documentation</span>
+  <a href="../legacy.html" class="btn btn-sm btn-outline-light ms-auto">Legacy mappings</a>
 </header>
 
 <!-- Body layout -->
@@ -26,25 +26,11 @@
   <!-- Sidebar -->
   <aside class="sh-sidebar d-flex flex-column border-end bg-white flex-shrink-0">
     <div class="p-2 border-bottom bg-white">
-      <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:10px;letter-spacing:.8px">Feature Classes</div>
-      <!-- Scale toggle -->
-      <div class="btn-group w-100 mb-2" role="group">
-        <button class="btn btn-sm btn-outline-secondary active" data-scale="hdm" onclick="setScale('hdm',this)">HDM</button>
-        <button class="btn btn-sm btn-outline-secondary" data-scale="10k"  onclick="setScale('10k',this)">1:10k</button>
-        <button class="btn btn-sm btn-outline-secondary" data-scale="50k"  onclick="setScale('50k',this)">1:50k</button>
-      </div>
+      <label for="searchInput" class="text-uppercase fw-bold text-secondary mb-2" style="font-size:10px;letter-spacing:.8px">HDM 9.2 Feature Classes</label>
       <!-- Search -->
       <input id="searchInput" type="text" class="form-control form-control-sm"
              placeholder="Search…" oninput="applyFilter()"/>
       <div id="fcCount" class="text-muted mt-1" style="font-size:11px"></div>
-    </div>
-    <!-- Legend — clickable badge filters -->
-    <div class="d-flex align-items-center gap-1 px-2 py-1 border-bottom bg-light flex-wrap">
-      <span class="leg-hdm badge-sh badge-Modified sb-badge-btn" data-badge="Modified" onclick="toggleBadge('Modified',this)" title="Modified">MOD</span>
-      <span class="leg-hdm badge-sh badge-Added    sb-badge-btn" data-badge="Added"    onclick="toggleBadge('Added',this)"    title="Added">ADD</span>
-      <span class="leg-src badge-sh badge-Mapped   sb-badge-btn d-none" data-badge="Mapped"  onclick="toggleBadge('Mapped',this)"  title="Matched to HDM">MTCH</span>
-      <span class="leg-src badge-sh badge-Dropped  sb-badge-btn d-none" data-badge="Dropped" onclick="toggleBadge('Dropped',this)" title="Dropped — no HDM equivalent">DRP</span>
-      <span id="badgeReset" class="d-none ms-auto sb-reset" onclick="resetBadge()" title="Clear filter">✕</span>
     </div>
     <!-- FC list — populated by nav-data.js -->
     <nav id="fcNav" class="fc-list overflow-y-auto flex-grow-1" style="visibility:hidden"></nav>
@@ -52,135 +38,89 @@
 
   <!-- Main -->
   <main class="flex-grow-1 overflow-y-auto p-3">
-    
+
 <div class="detail-wrap mx-auto" style="max-width:1100px">
 
-  
-  <div class="d-flex align-items-center gap-2 mb-1">
+
+  <div class="d-flex align-items-center gap-2 mb-3">
     <h4 id="fc-heading" class="mb-0 fw-bold">RestA</h4>
-    <span id="fc-heading-badge"></span>
   </div>
-  <div id="fc-lineage" class="d-flex align-items-center flex-wrap gap-1 mb-3"></div>
 
-  <script>
-  const FC_HDM_NAME    = "RestA";
-  const FC_HDM_BADGE   = "";
-  const FC_IN_HDM      = false;
-  const FC_SOURCES_10K = [];
-  const FC_SOURCES_50K = ["RestA"];
 
-  function updateFcHeader(scale) {
-    const hdg = document.getElementById('fc-heading');
-    const bdg = document.getElementById('fc-heading-badge');
-    const lin = document.getElementById('fc-lineage');
-    if (!hdg) return;
-
-    // Heading name
-    let headName = FC_HDM_NAME;
-    if (scale === '10k' && FC_SOURCES_10K.length) headName = FC_SOURCES_10K[0];
-    else if (scale === '50k' && FC_SOURCES_50K.length) headName = FC_SOURCES_50K[0];
-    hdg.textContent = headName;
-
-    // Badge in heading — only on HDM scale
-    const bl = (typeof BADGE_LABELS !== 'undefined' && BADGE_LABELS[FC_HDM_BADGE]) || '';
-    bdg.innerHTML = (scale === 'hdm' && FC_HDM_BADGE && bl)
-      ? `<span class="badge-sh badge-${FC_HDM_BADGE}">${bl}</span>`
-      : '';
-
-    // Source badge (MTCH vs DRP) for 10k/50k entries in subheading
-    const srcBadge = FC_IN_HDM ? 'Mapped' : 'Dropped';
-    const srcLbl   = FC_IN_HDM ? 'MTCH'   : 'DRP';
-
-    function srcBadgeHtml() {
-      return `<span class="badge-sh badge-${srcBadge}" style="width:auto;padding:1px 5px">${srcLbl}</span>`;
-    }
-    function hdmBadgeHtml() {
-      return (FC_HDM_BADGE && bl)
-        ? `<span class="badge-sh badge-${FC_HDM_BADGE}" style="width:auto;padding:1px 5px">${bl}</span>`
-        : '';
-    }
-
-    function chips10k(withBadge) {
-      if (!FC_SOURCES_10K.length) return null;
-      const chips = FC_SOURCES_10K.map(n => `<span class="alias-chip chip-10k">${n}</span>`).join(' ');
-      return `<span class="alias-lbl">10k</span>${chips}${withBadge ? ' ' + srcBadgeHtml() : ''}`;
-    }
-    function chips50k(withBadge) {
-      if (!FC_SOURCES_50K.length) return null;
-      const chips = FC_SOURCES_50K.map(n => `<span class="alias-chip chip-50k">${n}</span>`).join(' ');
-      return `<span class="alias-lbl">50k</span>${chips}${withBadge ? ' ' + srcBadgeHtml() : ''}`;
-    }
-    function chipsHdm() {
-      return `<span class="alias-lbl">HDM</span><span class="alias-chip" style="background:#f0f0f5;border-color:#d0d0e0;color:#333;font-family:Consolas,monospace">${FC_HDM_NAME}</span> ${hdmBadgeHtml()}`;
-    }
-
-    const parts = [];
-    if (scale === 'hdm') {
-      // Subheading: source names only, no badges (badge is already in the heading)
-      const p10 = chips10k(false); if (p10) parts.push(p10);
-      const p50 = chips50k(false); if (p50) parts.push(p50);
-    } else if (scale === '10k') {
-      const p50 = chips50k(true); if (p50) parts.push(p50);
-      parts.push(chipsHdm());
-    } else {
-      const p10 = chips10k(true); if (p10) parts.push(p10);
-      parts.push(chipsHdm());
-    }
-
-    lin.innerHTML = parts.length
-      ? parts.join('<span class="text-muted mx-1">|</span>')
-      : '<span class="text-muted" style="font-size:12px">No source FC mapped.</span>';
-  }
-
-  // Run immediately for the parts that don't need BADGE_LABELS
-  (function () {
-    const _scale = sessionStorage.getItem('sb_scale') || 'hdm';
-    const hdg = document.getElementById('fc-heading');
-    if (hdg && _scale === '10k' && FC_SOURCES_10K.length) hdg.textContent = FC_SOURCES_10K[0];
-    else if (hdg && _scale === '50k' && FC_SOURCES_50K.length) hdg.textContent = FC_SOURCES_50K[0];
-    if (_scale !== 'hdm') document.getElementById('fc-heading-badge').innerHTML = '';
-  })();
-  </script>
-
-  
   <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Subtypes &amp; Mapping Actions</div>
-    
+    <div class="card-header sh-section-header">Subtypes</div>
+
     <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
         <thead>
           <tr>
-            <th>F-Code</th>
-            <th>Subtype</th>
-            <th>HDM Action</th>
+            <th style="width:70px">F-Code</th>
+            <th style="width:18%">Subtype</th>
+            <th>Definitions</th>
+            <th style="width:22%">Legacy</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+
+          <tr>
+            <td><code class="fcode">AQ135</code></td>
+            <td class="font-monospace" style="font-size:12px">VehicleStoppingAreaRestArea</td>
+            <td class="eg-cell">
+
+                <span class="eg-missing">—</span>
+
+            </td>
+            <td class="text-muted" style="font-size:12px">
+
+
+              —
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Additional Remarks</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th style="width:18%">Subtype</th>
             <th>Remarks</th>
           </tr>
         </thead>
         <tbody>
-          
+
           <tr>
             <td><code class="fcode">AQ135</code></td>
             <td class="font-monospace" style="font-size:12px">VehicleStoppingAreaRestArea</td>
-            <td><span class="ac ac-other">Dropped</span></td>
-            <td class="text-muted rem-td">
-              Not Collected.
-            </td>
+            <td class="text-muted rem-td">Not Collected.</td>
           </tr>
-          
+
         </tbody>
       </table>
     </div>
-    
   </div>
 
-  
-  
-  
 
-  
-  
 
-  
+
+
+
+
+
+
+
   <div class="d-flex gap-3 mb-3">
     <a href="../wip.html" class="fc-nav-btn fc-nav-fields">
       <span class="fc-nav-label">Fields</span>
@@ -192,41 +132,8 @@
     </a>
   </div>
 
-  
-  
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Changelog</div>
-    <div class="card-body p-0">
-      
-      
-      <div class="cl-entry d-flex gap-3 px-3 py-2 border-bottom">
-        <span class="cl-date text-muted">2026-01-06</span>
-        <div class="cl-change cl-domain flex-grow-1">
-          Deleted domain/s of deleted Feature Class (see deleted FC &amp; Domains)
-          <div class="cl-badge text-muted">
-            MOD
-             · Harmonization Agreements
-             · v1
-          </div>
-        </div>
-      </div>
-      
-      
-      <div class="cl-entry d-flex gap-3 px-3 py-2 border-bottom">
-        <span class="cl-date text-muted">2026-01-06</span>
-        <div class="cl-change cl-delete flex-grow-1">
-          Deleted feature class from 50k with no 10k equivalent.
-          <div class="cl-badge text-muted">
-            DEL
-             · Harmonization Agreements
-             · v1
-          </div>
-        </div>
-      </div>
-      
-    </div>
-  </div>
-  
+
+
 
 </div>
 
@@ -260,115 +167,41 @@ function domFilter(btn, status) {
   </main>
 </div>
 
-<script>
-  const FC_PREFIX   = "../fc/";
-  const ACTIVE_FC   = "RestA";
-  const BADGE_LABELS = {Modified:"MOD",Added:"ADD",Removed:"DEL",Mapped:"MTCH",Dropped:"DRP"};
-</script>
 <script src="../static/nav-data.js"></script>
 <script>
-  function buildNav() {
-    const nav = document.getElementById('fcNav');
-    const frag = document.createDocumentFragment();
-    NAV_DATA.forEach(item => {
-      const a = document.createElement('a');
-      a.href = FC_PREFIX + item.canonical + '.html';
-      a.className = 'fc-item px-2 py-1 text-decoration-none text-dark' +
-                    (item.canonical === ACTIVE_FC ? ' fc-item-active' : '');
-      a.dataset.name  = item.name;
-      a.dataset.list  = item.list;
-      if (item.badge) a.dataset.badge = item.badge;
-      const badgeHtml = item.badge
-        ? `<span class="badge-sh badge-${item.badge} flex-shrink-0">${BADGE_LABELS[item.badge] || item.badge}</span>`
-        : `<span style="width:40px;flex-shrink:0"></span>`;
-      a.innerHTML = badgeHtml + `<span class="text-truncate" style="font-size:12.5px">${item.display}</span>`;
-      frag.appendChild(a);
-    });
-    nav.appendChild(frag);
-  }
+  const fcPrefix = "../fc/";
+  const activeFc = "RestA";
+  const nav = document.getElementById('fcNav');
+  const searchInput = document.getElementById('searchInput');
+  const fcCount = document.getElementById('fcCount');
 
-  let activeScale = sessionStorage.getItem('sb_scale') || 'hdm';
-  let activeBadge = sessionStorage.getItem('sb_badge') || null;
-  // Discard stale badge if it doesn't belong to the current scale
-  const HDM_BADGES = new Set(['Retained','Modified','Added','Removed']);
-  const SRC_BADGES = new Set(['Mapped','Dropped']);
-  if (activeBadge) {
-    const validSet = activeScale === 'hdm' ? HDM_BADGES : SRC_BADGES;
-    if (!validSet.has(activeBadge)) { activeBadge = null; sessionStorage.removeItem('sb_badge'); }
-  }
-
-  function setScale(scale, btn) {
-    activeScale = scale;
-    activeBadge = null;
-    sessionStorage.setItem('sb_scale', scale);
-    sessionStorage.removeItem('sb_badge');
-    document.querySelectorAll('[data-scale]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const isHdm = scale === 'hdm';
-    document.querySelectorAll('.leg-hdm').forEach(el => el.classList.toggle('d-none', !isHdm));
-    document.querySelectorAll('.leg-src').forEach(el => el.classList.toggle('d-none', isHdm));
-    document.querySelectorAll('.sb-badge-btn').forEach(b => b.classList.remove('sb-badge-active'));
-    document.getElementById('badgeReset').classList.add('d-none');
-    applyFilter();
-    if (typeof updateFcHeader === 'function') updateFcHeader(scale);
-  }
-
-  function toggleBadge(badge, el) {
-    if (activeBadge === badge) {
-      activeBadge = null;
-      sessionStorage.removeItem('sb_badge');
-      el.classList.remove('sb-badge-active');
-      document.getElementById('badgeReset').classList.add('d-none');
-    } else {
-      activeBadge = badge;
-      sessionStorage.setItem('sb_badge', badge);
-      document.querySelectorAll('.sb-badge-btn').forEach(b => b.classList.remove('sb-badge-active'));
-      el.classList.add('sb-badge-active');
-      document.getElementById('badgeReset').classList.remove('d-none');
+  NAV_DATA.forEach(item => {
+    const link = document.createElement('a');
+    link.href = fcPrefix + item.canonical + '.html';
+    link.className = 'fc-item px-2 py-1 text-decoration-none text-dark';
+    link.textContent = item.display;
+    link.dataset.name = item.name;
+    if (item.canonical === activeFc) {
+      link.classList.add('fc-item-active');
+      link.setAttribute('aria-current', 'page');
     }
-    applyFilter();
-  }
-
-  function resetBadge() {
-    activeBadge = null;
-    sessionStorage.removeItem('sb_badge');
-    document.querySelectorAll('.sb-badge-btn').forEach(b => b.classList.remove('sb-badge-active'));
-    document.getElementById('badgeReset').classList.add('d-none');
-    applyFilter();
-  }
+    nav.appendChild(link);
+  });
 
   function applyFilter() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    let vis = 0;
-    document.querySelectorAll('.fc-item').forEach(el => {
-      const show = el.dataset.list === activeScale
-                && (!activeBadge  || el.dataset.badge === activeBadge)
-                && (!q            || el.dataset.name.includes(q));
-      el.style.display = show ? 'flex' : 'none';
-      if (show) vis++;
-    });
-    document.getElementById('fcCount').textContent = vis + ' feature classes';
-    document.getElementById('fcNav').style.visibility = 'visible';
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    for (const link of nav.children) {
+      const match = link.dataset.name.includes(query);
+      link.style.display = match ? 'flex' : 'none';
+      if (match) visible++;
+    }
+    fcCount.textContent = visible + (visible === 1 ? ' feature class' : ' feature classes');
+    nav.style.visibility = 'visible';
   }
 
-  // Restore state on every page load
-  (function () {
-    buildNav();
-    const isHdm = activeScale === 'hdm';
-    document.querySelectorAll('[data-scale]').forEach(b =>
-      b.classList.toggle('active', b.dataset.scale === activeScale));
-    document.querySelectorAll('.leg-hdm').forEach(el => el.classList.toggle('d-none', !isHdm));
-    document.querySelectorAll('.leg-src').forEach(el => el.classList.toggle('d-none',  isHdm));
-    if (activeBadge) {
-      document.querySelectorAll('.sb-badge-btn').forEach(b =>
-        b.classList.toggle('sb-badge-active', b.dataset.badge === activeBadge));
-      document.getElementById('badgeReset').classList.remove('d-none');
-    }
-    applyFilter();
-    if (typeof updateFcHeader === 'function') updateFcHeader(activeScale);
-    const cur = document.querySelector('.fc-item-active[style*="flex"]');
-    if (cur) cur.scrollIntoView({ block: 'nearest' });
-  })();
+  applyFilter();
+  nav.querySelector('.fc-item-active')?.scrollIntoView({ block: 'nearest' });
 </script>
 </body>
 </html>

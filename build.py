@@ -5,47 +5,16 @@ import re
 import shutil
 import sqlite3
 from pathlib import Path
+from xml.etree import ElementTree
 from jinja2 import Environment, FileSystemLoader
 
 DB_FILE = "db/schemas.db"
+HDM_XML = Path("references/HDM_9.2.xml")
 OUT_DIR = Path("docs")
 STATIC_DIR = Path("static")
 
 
 # ── Jinja2 filters ────────────────────────────────────────────────────────────
-
-def action_chip_class(action: str | None) -> str:
-    if not action or action.strip().lower() in ("", "nan"):
-        return ""
-    a = action.lower()
-    if a == "ok" or "retain" in a:
-        return "ac-retain"
-    if "remove" in a:
-        return "ac-remove"
-    if a.startswith("add") or "add in" in a:
-        return "ac-add"
-    if any(k in a for k in ("edit", "rename", "change", "merge")):
-        return "ac-edit"
-    if "tbda" in a or a == "tbd":
-        return "ac-tbda"
-    return "ac-other"
-
-
-_DEL_PAT = re.compile(r'\b(?:deleted|dropped|removed|unmapped|not collected|unassigned)\b')
-_ADD_PAT = re.compile(r'\b(?:added|created|mapped to|assigned)\b')
-
-def cl_meta(change_type: str | None, change_text: str = "") -> dict:
-    t = (change_text or "").lower()
-    if change_type == "*":
-        return {"label": "MTCH", "cls": "cl-mapping"}
-    if change_type == "***":
-        return {"label": "MOD",  "cls": "cl-domain"}
-    if _DEL_PAT.search(t):
-        return {"label": "DEL", "cls": "cl-delete"}
-    if _ADD_PAT.search(t):
-        return {"label": "ADD", "cls": "cl-add"}
-    return {"label": "MOD", "cls": "cl-mod"}
-
 
 def format_date(d: str | None) -> str:
     if not d or d in ("nan", "NaT"):
@@ -53,44 +22,19 @@ def format_date(d: str | None) -> str:
     return d.replace(" 00:00:00", "")
 
 
-def badge_label(badge: str | None) -> str:
-    return {
-        "Modified": "MOD",
-        "Added":    "ADD",
-        "Removed":  "DEL",
-        "Deleted":  "DEL",
-        "Mapped":   "MTCH",
-        "Retained": "RET",
-        "Dropped":  "DRP",
-    }.get(badge or "", "")
-
-
-# ── Queries ───────────────────────────────────────────────────────────────────
-
-def get_sidebar_items(conn: sqlite3.Connection) -> list[dict]:
-    """Flat sidebar list ordered HDM → 10k → 50k.
-
-    HDM items show the harmonised badge (Retained/Modified/Added).
-    10k/50k items show Mapped (FC exists in HDM) or Deleted (not in HDM),
-    but always link to the canonical HDM detail page.
-    """
-    hdm_set = {
-        r["canonical_name"]
-        for r in conn.execute(
-            """
-            SELECT fc.canonical_name
-              FROM fc_membership m
-              JOIN feature_classes fc ON fc.id = m.fc_id
-             WHERE m.scale = 'hdm'
-            """
-        ).fetchall()
-    }
-
-    items = []
-    for scale in ("hdm", "10k", "50k"):
+def get_sidebar_items(conn: sqlite3.Connection, hdm_names: set[str]) -> list[dict]:
+    items = [
+        {
+            "canonical_name": name,
+            "display_name": name,
+            "scale": "hdm",
+        }
+        for name in sorted(hdm_names, key=str.casefold)
+    ]
+    for scale in ("10k", "50k"):
         rows = conn.execute(
             """
-            SELECT fc.canonical_name, fc.badge, m.display_name
+            SELECT fc.canonical_name, m.display_name
               FROM fc_membership m
               JOIN feature_classes fc ON fc.id = m.fc_id
              WHERE m.scale = ?
@@ -99,47 +43,29 @@ def get_sidebar_items(conn: sqlite3.Connection) -> list[dict]:
             (scale,),
         ).fetchall()
         for r in rows:
-            if scale == "hdm":
-                display_badge = r["badge"]          # Retained / Modified / Added
-            else:
-                display_badge = (
-                    "Mapped" if r["canonical_name"] in hdm_set else "Dropped"
-                )
             items.append(
                 {
                     "canonical_name": r["canonical_name"],
                     "display_name":   r["display_name"],
-                    "badge":          r["badge"],        # raw DB badge
-                    "display_badge":  display_badge,     # shown in sidebar
                     "scale":          scale,
                 }
             )
     return items
 
 
-def get_extraction_rule(conn, scale, fcode, subtype_name):
-    """3-tier match: fcode+name → fcode only → name only."""
-    if fcode:
-        r = conn.execute(
-            "SELECT * FROM extraction_rules WHERE scale=? AND fcode=? AND LOWER(source_subtype)=LOWER(?)",
-            (scale, fcode, subtype_name),
-        ).fetchone()
-        if r:
-            return dict(r)
-        r = conn.execute(
-            "SELECT * FROM extraction_rules WHERE scale=? AND fcode=? LIMIT 1",
-            (scale, fcode),
-        ).fetchone()
-        if r:
-            return dict(r)
+def get_extraction_rule(conn, scale, subtype_id):
+    """Matched by subtype_id (set via the authoritative feature-mapping sheet) —
+    not by fcode/name text, which can collide when multiple HDM FCs share an fcode."""
+    if subtype_id is None:
+        return None
     r = conn.execute(
-        "SELECT * FROM extraction_rules WHERE scale=? AND LOWER(source_subtype)=LOWER(?)",
-        (scale, subtype_name),
+        "SELECT * FROM extraction_rules WHERE scale=? AND subtype_id=?",
+        (scale, subtype_id),
     ).fetchone()
     return dict(r) if r else None
 
 
-def get_fc_detail(conn: sqlite3.Connection, fc_row: sqlite3.Row) -> dict:
+def get_fc_detail(conn: sqlite3.Connection, fc_row) -> dict:
     fid = fc_row["id"]
 
     aliases_10k = [r[0] for r in conn.execute(
@@ -158,7 +84,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row: sqlite3.Row) -> dict:
     ).fetchall()]
 
     subtypes = [dict(r) for r in conn.execute(
-        "SELECT fcode, subtype_name, tms_action, hgdb_action, remarks"
+        "SELECT id, fcode, subtype_name, tms_action, hgdb_action, remarks"
         " FROM subtypes WHERE fc_id=? ORDER BY sort_order", (fid,)
     ).fetchall()]
 
@@ -168,10 +94,8 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row: sqlite3.Row) -> dict:
     ).fetchall()]
 
     for st in subtypes:
-        fcode = st["fcode"] or ""
-        name  = st["subtype_name"] or ""
-        st["rule_10k"] = get_extraction_rule(conn, "10k", fcode, name)
-        st["rule_50k"] = get_extraction_rule(conn, "50k", fcode, name)
+        st["rule_10k"] = get_extraction_rule(conn, "10k", st["id"])
+        st["rule_50k"] = get_extraction_rule(conn, "50k", st["id"])
 
     domains_raw = conn.execute(
         "SELECT id, field_name, field_alias FROM domains WHERE fc_id=? ORDER BY sort_order", (fid,)
@@ -184,14 +108,8 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row: sqlite3.Row) -> dict:
         ).fetchall()]
         domains.append({"field_name": dom["field_name"], "field_alias": dom["field_alias"], "rows": dr})
 
-    in_hdm = conn.execute(
-        "SELECT 1 FROM fc_membership WHERE fc_id=? AND scale='hdm'", (fid,)
-    ).fetchone() is not None
-
     return {
         "canonical_name": fc_row["canonical_name"],
-        "badge": fc_row["badge"],
-        "in_hdm": in_hdm,
         "aliases_10k": aliases_10k,
         "aliases_50k": aliases_50k,
         "sources_10k": sources_10k,
@@ -210,10 +128,8 @@ def write_nav_data(sidebar_items: list[dict], out_dir: Path) -> None:
             "name":      item["display_name"].lower(),
             "display":   item["display_name"],
             "canonical": item["canonical_name"],
-            "badge":     item["display_badge"],
-            "list":      item["scale"],
         }
-        for item in sidebar_items
+        for item in sidebar_items if item["scale"] == "hdm"
     ]
     js = "const NAV_DATA = " + json.dumps(items, ensure_ascii=False) + ";\n"
     (out_dir / "static" / "nav-data.js").write_text(js, encoding="utf-8")
@@ -227,15 +143,18 @@ def main():
     conn.row_factory = sqlite3.Row
 
     env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
-    env.filters["action_chip_class"] = action_chip_class
-    env.filters["cl_meta"] = cl_meta
     env.filters["format_date"] = format_date
-    env.filters["badge_label"] = badge_label
 
     (OUT_DIR / "fc").mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "static").mkdir(parents=True, exist_ok=True)
 
-    sidebar_items = get_sidebar_items(conn)
+    definition = ElementTree.parse(HDM_XML).getroot().find("WorkspaceDefinition")
+    hdm_names = {
+        element.findtext("Name")
+        for element in definition.iter("DataElement")
+        if element.find("ShapeType") is not None
+    }
+    sidebar_items = get_sidebar_items(conn, hdm_names)
     write_nav_data(sidebar_items, OUT_DIR)
 
     def scale_count(scale):
@@ -244,7 +163,7 @@ def main():
         ).fetchone()[0]
 
     counts = {
-        "hdm": scale_count("hdm"),
+        "hdm": len(hdm_names),
         "src_10k": scale_count("10k"),
         "src_50k": scale_count("50k"),
     }
@@ -257,12 +176,27 @@ def main():
     )
     print("Built index.html")
 
+    legacy_rows = [dict(r) for r in conn.execute(
+        "SELECT fcode, fcsubtype, fc_10k, fc_50k, fc_hdm, hdm_action, notes"
+        " FROM legacy_mapping ORDER BY sort_order"
+    ).fetchall()]
+    (OUT_DIR / "legacy.html").write_text(
+        env.get_template("legacy.html").render(
+            legacy_rows=legacy_rows, hdm_names=hdm_names, legacy_page=True, static_prefix=""
+        ),
+        encoding="utf-8",
+    )
+
     # fc/*.html
     detail_tmpl = env.get_template("fc_detail.html")
     all_fcs = conn.execute(
-        "SELECT id, canonical_name, badge FROM feature_classes ORDER BY canonical_name"
+        "SELECT id, canonical_name FROM feature_classes ORDER BY canonical_name"
     ).fetchall()
-    for fc_row in all_fcs:
+    rows_by_name = {row["canonical_name"]: row for row in all_fcs}
+    page_names = {item["canonical_name"] for item in sidebar_items}
+    generated_pages = set()
+    for name in sorted(page_names):
+        fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
         fc = get_fc_detail(conn, fc_row)
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
@@ -270,7 +204,9 @@ def main():
             active=fc["canonical_name"],
             static_prefix="../",
         )
-        (OUT_DIR / "fc" / f"{safe}.html").write_text(html, encoding="utf-8")
+        page = OUT_DIR / "fc" / f"{safe}.html"
+        page.write_text(re.sub(r"^[ \t]+$", "", html, flags=re.MULTILINE), encoding="utf-8")
+        generated_pages.add(page)
         print(f"  Built fc/{safe}.html")
 
     # wip.html
@@ -284,6 +220,10 @@ def main():
     # static assets
     shutil.copy(STATIC_DIR / "style.css",    OUT_DIR / "static" / "style.css")
     shutil.copy(STATIC_DIR / "favicon.svg",  OUT_DIR / "static" / "favicon.svg")
+
+    for page in (OUT_DIR / "fc").glob("*.html"):
+        if page not in generated_pages:
+            page.unlink()
 
     conn.close()
     print(f"\nDone - site in {OUT_DIR}/")

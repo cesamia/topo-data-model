@@ -1,8 +1,11 @@
 """Apply the updated SchemaChangeLog.xlsx as the authoritative source.
 
   1. Re-imports all changelog entries from the xlsx (replaces existing)
-  2. Corrects 10k membership targets based on the changelog mapping decisions
-  3. Adds new HDM FCs (RoadA, RoadCasementL) and their HDM memberships
+  2. Ensures new HDM FCs referenced by the changelog/10k corrections exist as rows
+  3. Corrects 10k membership targets based on the changelog mapping decisions
+
+HDM membership itself is authoritative from references/HDM_9.2.xml (read by
+build.py) — this script no longer tracks badges or an 'hdm' fc_membership scale.
 """
 import csv
 import sqlite3
@@ -30,45 +33,8 @@ CORRECTIONS_10K = {
     "Wellspr_P":        "WellsprP",        # wrong alias (was RigwellP)
 }
 
-# ── New HDM FCs to create and add to HDM membership ──────────────────────────
-NEW_HDM_FCS = [
-    ("RoadA",        "Added"),
-    ("RoadCasementL","Added"),
-    ("FortL",        "Added"),   # FortA was deleted; FortL is the new HDM FC
-]
-
-# FCs removed from HDM — strip HDM membership, set badge Removed
-REMOVED_FROM_HDM = ["FortA", "PolbndL", "PolbndA", "PolbndP"]
-
-# FCs whose badge needs explicit correction (schema/domain changes not auto-detected)
-BADGE_CORRECTIONS = {
-    "BuildL":   "Modified",  # domain will not be migrated (v6 changelog)
-    # Retained → Modified: have v4 changelog entries (default value / field changes)
-    "BuiltupA": "Modified",
-    "DamA":     "Modified",
-    "DamC":     "Modified",
-    "FortP":    "Modified",
-    "LockA":    "Modified",
-    "RouteP":   "Modified",
-    "TunnelC":  "Modified",
-    # Retained → Modified: ** subtype renames in changelog
-    "LiftL":    "Modified",
-    "LandfrmP": "Modified",
-    # Badge cleared — Modified in DB but no changelog evidence; status pending review
-    "BndvoidA": "",
-    "CulvertC": "",
-    "CoastL":   "",
-    "DangerL":  "",
-    "EmbankA":  "",
-    "FerryL":   "",
-    "OrchardA": "",
-    "PierA":    "",
-    "PipeL":    "",
-    "PowerL":   "",
-    "SeastrtA": "",
-    "TlmutilP": "",
-    "TreatA":   "",
-}
+# ── New HDM FCs referenced by changelog/10k corrections — ensure a row exists ─
+NEW_HDM_FC_NAMES = ["RoadA", "RoadCasementL", "FortL"]
 
 # ── Old stubs to remove once their 10k entries are re-pointed ────────────────
 REMOVE_STUBS = ["Road_A", "RoadCasement_L"]
@@ -104,18 +70,15 @@ def get_fc_id(conn, name):
     return r[0] if r else None
 
 
-def ensure_fc(conn, name, badge):
+def ensure_fc(conn, name):
     fid = get_fc_id(conn, name)
     if fid is None:
         cur = conn.execute(
-            "INSERT INTO feature_classes(canonical_name, badge) VALUES(?,?)",
-            (name, badge),
+            "INSERT INTO feature_classes(canonical_name) VALUES(?)",
+            (name,),
         )
         fid = cur.lastrowid
-        print(f"  Created FC: {name} ({badge})")
-    else:
-        conn.execute("UPDATE feature_classes SET badge=? WHERE id=?", (badge, fid))
-        print(f"  Updated badge: {name} -> {badge}")
+        print(f"  Created FC: {name}")
     return fid
 
 
@@ -183,20 +146,11 @@ def import_changelog(conn):
     print(f"  {inserted} entries imported, {skipped} skipped (FC not in DB)")
 
 
-# ── 2. Add new HDM FCs ────────────────────────────────────────────────────────
+# ── 2. Ensure new HDM FC rows exist ──────────────────────────────────────────
 
 def add_hdm_fcs(conn):
-    for name, badge in NEW_HDM_FCS:
-        fid = ensure_fc(conn, name, badge)
-        exists = conn.execute(
-            "SELECT 1 FROM fc_membership WHERE fc_id=? AND scale='hdm'", (fid,)
-        ).fetchone()
-        if not exists:
-            conn.execute(
-                "INSERT INTO fc_membership(fc_id, scale, display_name) VALUES(?,'hdm',?)",
-                (fid, name),
-            )
-            print(f"  Added {name} to HDM membership")
+    for name in NEW_HDM_FC_NAMES:
+        ensure_fc(conn, name)
     conn.commit()
 
 
@@ -238,7 +192,7 @@ def remove_stubs(conn):
     conn.commit()
 
 
-# ── 9. Import extraction rules ────────────────────────────────────────────────
+# ── 5. Import extraction rules ───────────────────────────────────────────────
 
 def import_extraction_rules(conn):
     conn.execute("DROP TABLE IF EXISTS extraction_rules")
@@ -322,41 +276,11 @@ if __name__ == "__main__":
     print("\n=== 4. Removing orphaned stubs ===")
     remove_stubs(conn)
 
-    print("\n=== 5. Removing FCs from HDM membership ===")
-    for name in REMOVED_FROM_HDM:
-        fid = get_fc_id(conn, name)
-        if fid:
-            conn.execute("DELETE FROM fc_membership WHERE fc_id=? AND scale='hdm'", (fid,))
-            print(f"  {name}: removed from HDM membership")
-    conn.commit()
-
-    print("\n=== 6. Applying badge corrections ===")
-    for name, badge in BADGE_CORRECTIONS.items():
-        fid = get_fc_id(conn, name)
-        if fid:
-            conn.execute("UPDATE feature_classes SET badge=? WHERE id=?", (badge, fid))
-            print(f"  {name}: badge -> {badge}")
-    conn.commit()
-
-    print("\n=== 7. Converting remaining Retained -> Modified ===")
-    r = conn.execute("UPDATE feature_classes SET badge='Modified' WHERE badge='Retained'")
-    print(f"  {r.rowcount} FCs updated")
-    conn.commit()
-
-    print("\n=== 8. Setting blank HDM badges to Modified ===")
-    r = conn.execute("""
-        UPDATE feature_classes SET badge='Modified'
-        WHERE (badge='' OR badge IS NULL)
-          AND id IN (SELECT fc_id FROM fc_membership WHERE scale='hdm')
-    """)
-    print(f"  {r.rowcount} FCs updated")
-    conn.commit()
-
-    print("\n=== 9. Importing extraction rules ===")
+    print("\n=== 5. Importing extraction rules ===")
     import_extraction_rules(conn)
 
     print("\n=== Summary ===")
-    for scale in ("hdm", "10k", "50k"):
+    for scale in ("10k", "50k"):
         n = conn.execute("SELECT COUNT(*) FROM fc_membership WHERE scale=?", (scale,)).fetchone()[0]
         print(f"  fc_membership [{scale}]: {n}")
     print(f"  changelog entries  : {conn.execute('SELECT COUNT(*) FROM changelog').fetchone()[0]}")
