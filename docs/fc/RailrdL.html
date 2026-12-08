@@ -65,34 +65,12 @@
 
 
           <tr>
-            <td><code class="fcode">AN050</code></td>
-            <td class="font-monospace" style="font-size:12px">RailroadSidetrackLine</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="def-1">A rail or set of parallel rails on which a train or tram runs.</div>
-                <button class="eg-toggle" onclick="egToggle('def-1',this)">Show more</button>
-
-            </td>
-            <td class="text-muted" style="font-size:12px">
-
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
-
-
-                <div><span class="scale-pill scale-pill-50k">1:50k</span>RailrdL/RailroadSidetrackLine</div>
-
-
-            </td>
-          </tr>
-
-
-
-          <tr>
             <td><code class="fcode">AN010</code></td>
             <td class="font-monospace" style="font-size:12px">RailroadTrackLine</td>
             <td class="eg-cell">
 
-                <div class="eg-text" id="def-2">Is a rail or set of parallel rails on which a train or tram runs; One or more railway tracks comprising a network that is operated for the conveyance of passengers and/or goods</div>
-                <button class="eg-toggle" onclick="egToggle('def-2',this)">Show more</button>
+                <div class="eg-text" id="def-1">Is a rail or set of parallel rails on which a train or tram runs; One or more railway tracks comprising a network that is operated for the conveyance of passengers and/or goods</div>
+                <button class="eg-toggle" onclick="egToggle('def-1',this)">Show more</button>
 
             </td>
             <td class="text-muted" style="font-size:12px">
@@ -106,38 +84,31 @@
             </td>
           </tr>
 
-        </tbody>
-      </table>
-    </div>
 
-  </div>
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Additional Remarks</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th style="width:18%">Subtype</th>
-            <th>Remarks</th>
-          </tr>
-        </thead>
-        <tbody>
 
           <tr>
             <td><code class="fcode">AN050</code></td>
-            <td class="font-monospace" style="font-size:12px">RailroadSidetrackLine</td>
-            <td class="text-muted rem-td">For short segments connecting to storage/loading facilities, or switching tracks.</td>
+            <td class="font-monospace" style="font-size:12px">RailroadSidingSpurLine</td>
+            <td class="eg-cell">
+
+                <span class="eg-missing">—</span>
+
+            </td>
+            <td class="text-muted" style="font-size:12px">
+
+
+              —
+            </td>
           </tr>
 
         </tbody>
       </table>
     </div>
+
   </div>
+
+
+
 
 
 
@@ -159,11 +130,12 @@
 
 
           <tr>
-            <td><code class="fcode">AN050</code></td>
-            <td class="font-monospace" style="font-size:12px">RailroadSidetrackLine</td>
+            <td><code class="fcode">AN010</code></td>
+            <td class="font-monospace" style="font-size:12px">RailroadTrackLine</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">Not in 1:10k</span>
+                <div class="eg-text" id="eg10-1">Delineate on the centerline of the metal tracks; Populate number of truck line; A railway consisting of numerous tracks on multiple railway beds requires multiple delineations, one for each bed; When a curve mainline railway forms an edge of a surface railway yard, delineate the two components to show them sharing an edge; For a dismantled railway, delineate the centerline of the roadbed at the surface level; All railways, including dismantled railways, must be collected</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
 
             </td>
             <td class="eg-cell">
@@ -175,7 +147,7 @@
 
 
                   <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Line: Delineate the centerline of the metal tracks and ties at the height of the track.</div>
+                  <div class="eg-text" id="eg50-1">Line: Delineate the centerline of the metal tracks and ties at the height of the track; for multiple tracks, delineate the centerline of the aggregate tracks.</div>
                   <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
 
 
@@ -183,31 +155,6 @@
           </tr>
 
 
-
-          <tr>
-            <td><code class="fcode">AN010</code></td>
-            <td class="font-monospace" style="font-size:12px">RailroadTrackLine</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-2">Delineate on the centerline of the metal tracks; Populate number of truck line; A railway consisting of numerous tracks on multiple railway beds requires multiple delineations, one for each bed; When a curve mainline railway forms an edge of a surface railway yard, delineate the two components to show them sharing an edge; For a dismantled railway, delineate the centerline of the roadbed at the surface level; All railways, including dismantled railways, must be collected</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-2">Length &gt;= 300 meters</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-2">Line: Delineate the centerline of the metal tracks and ties at the height of the track; for multiple tracks, delineate the centerline of the aggregate tracks.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
-
-
-            </td>
-          </tr>
 
 
         </tbody>

@@ -65,7 +65,33 @@ def get_extraction_rule(conn, scale, subtype_id):
     return dict(r) if r else None
 
 
-def get_fc_detail(conn: sqlite3.Connection, fc_row) -> dict:
+def get_xml_subtypes(hdm_root) -> dict[str, list[tuple[str, str]]]:
+    """Authoritative (fcode, subtype_name) pairs per HDM FC, straight from the
+    geodatabase schema export — not the subtypes DB table, which still carries
+    historical/harmonization-era entries that never made it into (or were later
+    dropped from) the actual HDM schema."""
+    result: dict[str, list[tuple[str, str]]] = {}
+    for element in hdm_root.iter("DataElement"):
+        if element.find("ShapeType") is None:
+            continue
+        name = element.findtext("Name")
+        pairs = []
+        subtypes_el = element.find("Subtypes")
+        if subtypes_el is not None:
+            for st in subtypes_el.findall("Subtype"):
+                subtype_name = st.findtext("SubtypeName")
+                fcode = None
+                field_infos = st.find("FieldInfos")
+                if field_infos is not None:
+                    for fi in field_infos.findall("SubtypeFieldInfo"):
+                        if fi.findtext("FieldName") == "f_code":
+                            fcode = fi.findtext("DefaultValue")
+                pairs.append((fcode, subtype_name))
+        result[name] = pairs
+    return result
+
+
+def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]]) -> dict:
     fid = fc_row["id"]
 
     aliases_10k = [r[0] for r in conn.execute(
@@ -83,10 +109,23 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row) -> dict:
         "SELECT display_name FROM fc_membership WHERE fc_id=? AND scale='50k'", (fid,)
     ).fetchall()]
 
-    subtypes = [dict(r) for r in conn.execute(
-        "SELECT id, fcode, subtype_name, tms_action, hgdb_action, remarks"
-        " FROM subtypes WHERE fc_id=? ORDER BY sort_order", (fid,)
-    ).fetchall()]
+    # The XML is authoritative for which subtypes exist; the DB subtypes table
+    # only supplies supplementary annotations (remarks, extraction-rule linkage)
+    # when a matching row happens to exist.
+    subtypes = []
+    for fcode, subtype_name in xml_subtypes:
+        db_row = conn.execute(
+            "SELECT id, remarks, tms_action FROM subtypes"
+            " WHERE fc_id=? AND fcode=? AND LOWER(subtype_name)=LOWER(?)",
+            (fid, fcode, subtype_name),
+        ).fetchone()
+        subtypes.append({
+            "id": db_row["id"] if db_row else None,
+            "fcode": fcode,
+            "subtype_name": subtype_name,
+            "remarks": db_row["remarks"] if db_row else None,
+            "tms_action": db_row["tms_action"] if db_row else None,
+        })
 
     changelog = [dict(r) for r in conn.execute(
         "SELECT change_text, source, change_date, version, change_type"
@@ -154,6 +193,7 @@ def main():
         for element in definition.iter("DataElement")
         if element.find("ShapeType") is not None
     }
+    xml_subtypes_by_fc = get_xml_subtypes(definition)
     sidebar_items = get_sidebar_items(conn, hdm_names)
     write_nav_data(sidebar_items, OUT_DIR)
 
@@ -185,6 +225,18 @@ def main():
         cleaned = re.sub(r"\[.*?\]", "", fc_hdm)
         return [t for t in cleaned.split() if t in hdm_names]
 
+    xml_names_by_fc = {
+        fc: {(name or "").strip().lower() for _, name in pairs}
+        for fc, pairs in xml_subtypes_by_fc.items()
+    }
+
+    def is_real_xml_subtype(target, fcsubtype):
+        """Only keep legacy rows whose subtype name matches a subtype that
+        actually exists in the HDM XML for the target FC — the mapping sheet
+        carries some outdated/renamed/stub entries that never made it in."""
+        sub = re.sub(r"\s*\(.*?\)\s*$", "", (fcsubtype or "").strip()).lower()
+        return bool(sub) and sub in xml_names_by_fc.get(target, set())
+
     legacy_by_hdm: dict[str, list[dict]] = {}
     for r in conn.execute(
         "SELECT fcode, fcsubtype, fcsubtype_10k, fc_10k, fc_50k, fc_hdm, hdm_action, notes"
@@ -192,7 +244,8 @@ def main():
     ):
         row = dict(r)
         for target in parse_hdm_targets(row["fc_hdm"]):
-            legacy_by_hdm.setdefault(target, []).append(row)
+            if is_real_xml_subtype(target, row["fcsubtype"]):
+                legacy_by_hdm.setdefault(target, []).append(row)
 
     legacy_groups = [
         {"hdm_fc": name, "rows": legacy_by_hdm.get(name, [])}
@@ -215,7 +268,7 @@ def main():
     generated_pages = set()
     for name in sorted(page_names):
         fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
-        fc = get_fc_detail(conn, fc_row)
+        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []))
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
             fc=fc,
