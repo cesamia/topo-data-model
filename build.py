@@ -91,7 +91,7 @@ def get_xml_subtypes(hdm_root) -> dict[str, list[tuple[str, str]]]:
     return result
 
 
-def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]]) -> dict:
+def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict]) -> dict:
     fid = fc_row["id"]
 
     aliases_10k = [r[0] for r in conn.execute(
@@ -108,6 +108,13 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
     sources_50k = [r[0] for r in conn.execute(
         "SELECT display_name FROM fc_membership WHERE fc_id=? AND scale='50k'", (fid,)
     ).fetchall()]
+
+    # For FCs with no subtypes at all, fall back to legacy_mapping (same source
+    # as legacy.html) since fc_membership doesn't always have a matching row.
+    if not sources_10k:
+        sources_10k = [r["fc_10k"] for r in legacy_rows if r.get("fc_10k") and not r.get("fcsubtype")]
+    if not sources_50k:
+        sources_50k = [r["fc_50k"] for r in legacy_rows if r.get("fc_50k") and not r.get("fcsubtype")]
 
     # The XML is authoritative for which subtypes exist; the DB subtypes table
     # only supplies supplementary annotations (remarks, extraction-rule linkage)
@@ -279,7 +286,7 @@ def main():
     generated_pages = set()
     for name in sorted(page_names):
         fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
-        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []))
+        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []), legacy_by_hdm.get(name, []))
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
             fc=fc,

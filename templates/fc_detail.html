@@ -9,9 +9,9 @@
     <h4 id="fc-heading" class="mb-0 fw-bold">{{ fc.canonical_name }}</h4>
   </div>
 
-  {# ── Subtypes ── #}
+  {# ── Definitions ── #}
   <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Subtypes</div>
+    <div class="card-header sh-section-header">Definitions</div>
     {% if fc.subtypes %}
     <div class="table-responsive">
       <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
@@ -55,7 +55,34 @@
       </table>
     </div>
     {% else %}
-    <div class="card-body text-muted" style="font-size:12.5px">No subtypes listed.</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th style="width:18%">Subtype</th>
+            <th>Definitions</th>
+            <th style="width:22%">Legacy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-muted">—</td>
+            <td class="font-monospace text-muted" style="font-size:12px">(No subtype)</td>
+            <td class="eg-cell"><span class="eg-missing">—</span></td>
+            <td class="text-muted" style="font-size:12px">
+              {% for name in fc.sources_10k %}
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ name }}</div>
+              {% endfor %}
+              {% for name in fc.sources_50k %}
+                <div><span class="scale-pill scale-pill-50k">1:50k</span>{{ name }}</div>
+              {% endfor %}
+              {% if not fc.sources_10k and not fc.sources_50k %}—{% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     {% endif %}
   </div>
 
