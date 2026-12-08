@@ -16,6 +16,10 @@ holds everything else (legacy 10k/50k mappings, subtypes, domains, changelog,
 extraction rules). There is no badge system — the site is a flat, contractor-facing
 view of the HDM 9.2 schema, with legacy 10k/50k mappings on a separate `legacy.html` page.
 
+`references/` is gitignored (not committed) — each person working on this repo needs
+their own local copy of `HDM_9.2.xml` (and any other files in `references/`) for
+`build.py` to run.
+
 Always run scripts from the repo root: `python apply_changelog.py` then `python build.py`.
 
 ---
@@ -26,7 +30,8 @@ Always run scripts from the repo root: `python apply_changelog.py` then `python 
 HDM content comes straight from `references/HDM_9.2.xml` — replace that file with the
 updated schema export, then:
 1. Run `python build.py`
-2. Commit: `references/HDM_9.2.xml` + `docs/`
+2. Commit: `docs/` (`references/HDM_9.2.xml` is gitignored — share the updated file
+   with collaborators out-of-band)
 
 ### New changelog entries from Excel
 1. Run `python apply_changelog.py` (re-imports all entries from `temp/SchemaChangeLog.xlsx`)
