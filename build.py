@@ -176,13 +176,31 @@ def main():
     )
     print("Built index.html")
 
-    legacy_rows = [dict(r) for r in conn.execute(
-        "SELECT fcode, fcsubtype, fc_10k, fc_50k, fc_hdm, hdm_action, notes"
+    def parse_hdm_targets(fc_hdm):
+        """fc_hdm may be '-' (dropped from HDM), a single name, or several
+        names with bracketed annotations (e.g. 'LandmrkA [Subtypes 4,5,8]').
+        Only returns names that still exist in the current HDM schema."""
+        if not fc_hdm or fc_hdm == "-":
+            return []
+        cleaned = re.sub(r"\[.*?\]", "", fc_hdm)
+        return [t for t in cleaned.split() if t in hdm_names]
+
+    legacy_by_hdm: dict[str, list[dict]] = {}
+    for r in conn.execute(
+        "SELECT fcode, fcsubtype, fcsubtype_10k, fc_10k, fc_50k, fc_hdm, hdm_action, notes"
         " FROM legacy_mapping ORDER BY sort_order"
-    ).fetchall()]
+    ):
+        row = dict(r)
+        for target in parse_hdm_targets(row["fc_hdm"]):
+            legacy_by_hdm.setdefault(target, []).append(row)
+
+    legacy_groups = [
+        {"hdm_fc": name, "rows": legacy_by_hdm.get(name, [])}
+        for name in sorted(hdm_names, key=str.casefold)
+    ]
     (OUT_DIR / "legacy.html").write_text(
         env.get_template("legacy.html").render(
-            legacy_rows=legacy_rows, hdm_names=hdm_names, legacy_page=True, static_prefix=""
+            legacy_groups=legacy_groups, legacy_page=True, static_prefix=""
         ),
         encoding="utf-8",
     )

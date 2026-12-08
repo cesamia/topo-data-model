@@ -9,26 +9,32 @@
       <input class="form-control form-control-sm" id="mappingSearch" type="search" aria-controls="mappingRows"/>
     </div>
   </div>
-  <p class="small text-muted" id="mappingCount" role="status">{{ legacy_rows | length }} mappings</p>
+  <p class="small text-muted" id="mappingCount" role="status">{{ legacy_groups | length }} HDM feature classes</p>
   <div class="card table-responsive">
     <table class="table table-sm table-hover sh-table mb-0">
       <thead>
         <tr>
+          <th scope="col">HDM/Subtype</th>
           <th scope="col">FCODE</th>
           <th scope="col">1:10K FC/Subtype</th>
           <th scope="col">1:50K FC/Subtype</th>
-          <th scope="col">HDM/Subtype</th>
         </tr>
       </thead>
       <tbody id="mappingRows">
-        {% for row in legacy_rows -%}
-        {% set hdm_fc_names = row.fc_hdm.split() if row.fc_hdm else [] -%}
-        <tr data-search="{{ ([row.fcode, row.fcsubtype, row.fc_10k, row.fc_50k, row.fc_hdm] | select | join(' ')) | lower }}">
+        {% for group in legacy_groups -%}
+        {% set href = 'fc/' ~ (group.hdm_fc | replace('/', '_')) ~ '.html' -%}
+        {% if group.rows %}
+        {% for row in group.rows -%}
+        <tr data-search="{{ ([group.hdm_fc, row.fcode, row.fcsubtype, row.fc_10k, row.fc_50k] | select | join(' ')) | lower }}">
+          {% if loop.first %}
+          <td rowspan="{{ group.rows | length }}"><a href="{{ href }}">{{ group.hdm_fc }}</a></td>
+          {% endif %}
           <td>{{ row.fcode or '—' }}</td>
           <td>
             {% if row.fc_10k %}
               <div>{{ row.fc_10k }}</div>
-              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+              {% set sub10 = row.fcsubtype_10k or row.fcsubtype %}
+              {% if sub10 %}<div class="small text-muted">{{ sub10 }}</div>{% endif %}
             {% else %}
               <span class="text-muted">No equivalent</span>
             {% endif %}
@@ -41,19 +47,14 @@
               <span class="text-muted">No equivalent</span>
             {% endif %}
           </td>
-          <td>
-            {% if hdm_fc_names %}
-              <div>
-                {% for name in hdm_fc_names -%}
-                {% if name in hdm_names %}<a href="fc/{{ name | replace('/', '_') }}.html">{{ name }}</a>{% else %}{{ name }}{% endif %}{{ ' ' if not loop.last }}
-                {%- endfor %}
-              </div>
-              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
-            {% else %}
-              <span class="text-muted">No equivalent</span>
-            {% endif %}
-          </td>
         </tr>
+        {% endfor -%}
+        {% else %}
+        <tr data-search="{{ group.hdm_fc | lower }}">
+          <td><a href="{{ href }}">{{ group.hdm_fc }}</a></td>
+          <td colspan="3" class="text-muted">No legacy source recorded</td>
+        </tr>
+        {% endif %}
         {% endfor -%}
       </tbody>
     </table>
@@ -71,7 +72,7 @@
       row.hidden = !row.dataset.search.includes(query);
       if (!row.hidden) visible++;
     }
-    mappingCount.textContent = visible ? visible + (visible === 1 ? ' mapping' : ' mappings') : 'No matching entries';
+    mappingCount.textContent = visible ? visible + (visible === 1 ? ' row' : ' rows') : 'No matching entries';
   }
 
   mappingSearch.addEventListener('input', filterMappings);
