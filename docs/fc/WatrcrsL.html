@@ -114,6 +114,88 @@
 
 
 
+
+
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Extraction Guide</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th>Subtype</th>
+            <th class="th-10k" style="width:38%">1:10k</th>
+            <th class="th-50k" style="width:38%">1:50k</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+          <tr>
+            <td><code class="fcode">BH030</code></td>
+            <td class="font-monospace" style="font-size:12px">DitchLine</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-1">Delineate line through the center of the area between the opposing banks of the feature. This centerline does not have to follow the center of any visible water; Capture Conditions: width &lt; 25 meters (line)</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-1">Line: W &lt; 30 meters</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-1">Delineate the centerline of the opposing banks of the feature.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+
+          <tr>
+            <td><code class="fcode">BH140</code></td>
+            <td class="font-monospace" style="font-size:12px">RiverStreamLine</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-2">Collect the centerline between shorelines, at typical water level.; Necessary to snapped to the river/ditch center line endpoints; Avoid collection of &#39;hanging&#39; drains that do not connect; Capture Condition: Width &lt; 25 meters (line)</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-2">Line: W &lt; 30 meters</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-2">Delineate centerline between shorelines, at typical water level.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Fields</div>
     <div class="table-responsive">
@@ -200,88 +282,6 @@
 
             </td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Guide</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th>Subtype</th>
-            <th class="th-10k" style="width:38%">1:10k</th>
-            <th class="th-50k" style="width:38%">1:50k</th>
-          </tr>
-        </thead>
-        <tbody>
-
-
-          <tr>
-            <td><code class="fcode">BH030</code></td>
-            <td class="font-monospace" style="font-size:12px">DitchLine</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-1">Delineate line through the center of the area between the opposing banks of the feature. This centerline does not have to follow the center of any visible water; Capture Conditions: width &lt; 25 meters (line)</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-1">Line: W &lt; 30 meters</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Delineate the centerline of the opposing banks of the feature.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
-
-
-          <tr>
-            <td><code class="fcode">BH140</code></td>
-            <td class="font-monospace" style="font-size:12px">RiverStreamLine</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-2">Collect the centerline between shorelines, at typical water level.; Necessary to snapped to the river/ditch center line endpoints; Avoid collection of &#39;hanging&#39; drains that do not connect; Capture Condition: Width &lt; 25 meters (line)</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-2">Line: W &lt; 30 meters</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-2">Delineate centerline between shorelines, at typical water level.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
 
         </tbody>
       </table>

@@ -114,6 +114,88 @@
 
 
 
+
+
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Extraction Guide</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th>Subtype</th>
+            <th class="th-10k" style="width:38%">1:10k</th>
+            <th class="th-50k" style="width:38%">1:50k</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+          <tr>
+            <td><code class="fcode">BA020</code></td>
+            <td class="font-monospace" style="font-size:12px">ForeshoreArea</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-1">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-1">L &gt;= 150 meters, W &gt;= 150 meters (Area &gt;= 22500 sq. meters)</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-1">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+
+          <tr>
+            <td><code class="fcode">BA040</code></td>
+            <td class="font-monospace" style="font-size:12px">WaterArea</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-2">Delineate the surface of the body of open water; Delineate the perimeter of the area where land and water meet. The feature should be bounded by a shoreline or the production extents; however, if this feature extends from a point which would prohibit its bounding, the area should be closed using topological connectors. The perimeter of the Open Water component is generally defined by the delineation of Coastline/Shoreline. Open Water and Coastline/Shoreline will share edges; The Open Water feature will include the area of the Mangrove Swamp. The Coastline/Shoreline will follow the Open Water delineation along the landward edge of the mangrove delineation.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-2">All required</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-2">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline. The perimeter of open water component is generally defined by the delineation of coastline/shoreline.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Fields</div>
     <div class="table-responsive">
@@ -216,88 +298,6 @@
 
             </td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Guide</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th>Subtype</th>
-            <th class="th-10k" style="width:38%">1:10k</th>
-            <th class="th-50k" style="width:38%">1:50k</th>
-          </tr>
-        </thead>
-        <tbody>
-
-
-          <tr>
-            <td><code class="fcode">BA020</code></td>
-            <td class="font-monospace" style="font-size:12px">ForeshoreArea</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-1">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline.</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-1">L &gt;= 150 meters, W &gt;= 150 meters (Area &gt;= 22500 sq. meters)</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
-
-
-          <tr>
-            <td><code class="fcode">BA040</code></td>
-            <td class="font-monospace" style="font-size:12px">WaterArea</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-2">Delineate the surface of the body of open water; Delineate the perimeter of the area where land and water meet. The feature should be bounded by a shoreline or the production extents; however, if this feature extends from a point which would prohibit its bounding, the area should be closed using topological connectors. The perimeter of the Open Water component is generally defined by the delineation of Coastline/Shoreline. Open Water and Coastline/Shoreline will share edges; The Open Water feature will include the area of the Mangrove Swamp. The Coastline/Shoreline will follow the Open Water delineation along the landward edge of the mangrove delineation.</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-2">All required</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-2">Collect the perimeter of the foreshore, delineated as an area formed between the low water line and the Mean High Water shoreline. The perimeter of open water component is generally defined by the delineation of coastline/shoreline.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
 
         </tbody>
       </table>

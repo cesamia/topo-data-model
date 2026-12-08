@@ -114,6 +114,88 @@
 
 
 
+
+
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Extraction Guide</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th>Subtype</th>
+            <th class="th-10k" style="width:38%">1:10k</th>
+            <th class="th-50k" style="width:38%">1:50k</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+          <tr>
+            <td><code class="fcode">AA010</code></td>
+            <td class="font-monospace" style="font-size:12px">MineQuarryArea</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-1">Delineate the top perimeter of the visible excavated area or pit, including any associated structures / features within the perimeter of the mine (such as buildings, mineral piles, cart tracks, etc.) that do not qualify for separate extraction.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-1">Area: L &gt;= 150 meters, W &gt;= 150 meters (&gt;= 22500 sq. meters); Point: L &lt; 150 meters</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-1">Delineate the top perimeter of the visible excavated area or pit, including any associated structures / features within the perimeter of the mine (such as buildings, mineral piles, cart tracks, etc.) that do not qualify for separate extraction.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+
+          <tr>
+            <td><code class="fcode">BH155</code></td>
+            <td class="font-monospace" style="font-size:12px">SaltEvaporatorArea</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-2">Delineate the perimeter of each pool, including associated features (such as fences, walls, cart tracks, embankments, etc.) that do not qualify for separate extraction, used in collecting salt from evaporation at the high water level.</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-2">L &gt;= 150 meters, W &gt;= 150 meter (Area &gt;= 22500 sq. meters)</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-2">Delineate the perimeter of each pool, including associated features (such as fences, walls, cart tracks, embankments, etc.) that do not qualify for separate extraction, used in collecting salt from evaporation at the high water level.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Fields</div>
     <div class="table-responsive">
@@ -257,88 +339,6 @@
 
             </td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Guide</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th>Subtype</th>
-            <th class="th-10k" style="width:38%">1:10k</th>
-            <th class="th-50k" style="width:38%">1:50k</th>
-          </tr>
-        </thead>
-        <tbody>
-
-
-          <tr>
-            <td><code class="fcode">AA010</code></td>
-            <td class="font-monospace" style="font-size:12px">MineQuarryArea</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-1">Delineate the top perimeter of the visible excavated area or pit, including any associated structures / features within the perimeter of the mine (such as buildings, mineral piles, cart tracks, etc.) that do not qualify for separate extraction.</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-1">Area: L &gt;= 150 meters, W &gt;= 150 meters (&gt;= 22500 sq. meters); Point: L &lt; 150 meters</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Delineate the top perimeter of the visible excavated area or pit, including any associated structures / features within the perimeter of the mine (such as buildings, mineral piles, cart tracks, etc.) that do not qualify for separate extraction.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
-
-
-          <tr>
-            <td><code class="fcode">BH155</code></td>
-            <td class="font-monospace" style="font-size:12px">SaltEvaporatorArea</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-2">Delineate the perimeter of each pool, including associated features (such as fences, walls, cart tracks, embankments, etc.) that do not qualify for separate extraction, used in collecting salt from evaporation at the high water level.</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-2',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-2">L &gt;= 150 meters, W &gt;= 150 meter (Area &gt;= 22500 sq. meters)</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-2',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-2">Delineate the perimeter of each pool, including associated features (such as fences, walls, cart tracks, embankments, etc.) that do not qualify for separate extraction, used in collecting salt from evaporation at the high water level.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-2',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
 
         </tbody>
       </table>

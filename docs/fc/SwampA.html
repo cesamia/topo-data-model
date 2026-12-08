@@ -109,6 +109,63 @@
 
 
 
+
+
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Extraction Guide</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th>Subtype</th>
+            <th class="th-10k" style="width:38%">1:10k</th>
+            <th class="th-50k" style="width:38%">1:50k</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+          <tr>
+            <td><code class="fcode">BH095</code></td>
+            <td class="font-monospace" style="font-size:12px">MarshSwampArea</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-1">Delineate the perimeter of the contiguous bog or marsh area at ground water level. Features include interior features such as buildings, roads, railroads, ditches, etc., even if they qualify for separate extraction. If a marsh/swamp area contains woody vegetation of a height &gt;= 3m, with &gt;= 25% canopy cover, it would be a more accurate portrayal to extract it as a Marsh/Swamp area. Snapping to the Road Centerline (Road_L).</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-1">Area: L &gt; 150 meters, W &gt; 150 meters (&gt;= 22500 sq. meters)</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-1">Delineate the perimeter of the contiguous Marsh area at ground/water level, including interior features and/or structures. SMC = 200 Marsh is a wet, inundated region that has &lt; 25% tree canopy cover. SMC = 201 Swamp is a low-lying area of saturated ground covered with shallow water and supporting woody vegetation.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Fields</div>
     <div class="table-responsive">
@@ -207,63 +264,6 @@
 
             </td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Guide</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th>Subtype</th>
-            <th class="th-10k" style="width:38%">1:10k</th>
-            <th class="th-50k" style="width:38%">1:50k</th>
-          </tr>
-        </thead>
-        <tbody>
-
-
-          <tr>
-            <td><code class="fcode">BH095</code></td>
-            <td class="font-monospace" style="font-size:12px">MarshSwampArea</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-1">Delineate the perimeter of the contiguous bog or marsh area at ground water level. Features include interior features such as buildings, roads, railroads, ditches, etc., even if they qualify for separate extraction. If a marsh/swamp area contains woody vegetation of a height &gt;= 3m, with &gt;= 25% canopy cover, it would be a more accurate portrayal to extract it as a Marsh/Swamp area. Snapping to the Road Centerline (Road_L).</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-1">Area: L &gt; 150 meters, W &gt; 150 meters (&gt;= 22500 sq. meters)</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Delineate the perimeter of the contiguous Marsh area at ground/water level, including interior features and/or structures. SMC = 200 Marsh is a wet, inundated region that has &lt; 25% tree canopy cover. SMC = 201 Swamp is a low-lying area of saturated ground covered with shallow water and supporting woody vegetation.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
-
-
 
         </tbody>
       </table>

@@ -86,47 +86,6 @@
     {% endif %}
   </div>
 
-  {# ── Fields ── #}
-  {% if fc.fields %}
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Fields</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:14%">Field</th>
-            <th style="width:20%">Alias</th>
-            <th style="width:10%">Type</th>
-            <th>Domain Values</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for f in fc.fields %}
-          <tr>
-            <td><code class="fcode">{{ f.name }}</code></td>
-            <td style="font-size:12px">{{ f.alias }}</td>
-            <td class="text-muted" style="font-size:12px">{{ f.type }}</td>
-            <td style="font-size:12px">
-              {% if f.domain and f.domain.type == 'coded' %}
-                <select class="form-select form-select-sm" style="max-width:320px" disabled>
-                  {% for code, val in f.domain.options %}
-                  <option>{{ code }} — {{ val }}</option>
-                  {% endfor %}
-                </select>
-              {% elif f.domain and f.domain.type == 'range' %}
-                <span class="text-muted">Range: {{ f.domain.min }}–{{ f.domain.max }}</span>
-              {% else %}
-                <span class="eg-missing">—</span>
-              {% endif %}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </div>
-  {% endif %}
-
   {# ── Additional Remarks (hidden for now) ── #}
   {% set show_remarks_card = false %}
   {% set remarked = fc.subtypes | selectattr('remarks') | rejectattr('remarks', 'in', ['', 'nan']) | list %}
@@ -204,6 +163,47 @@
             </td>
           </tr>
           {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Fields ── #}
+  {% if fc.fields %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Fields</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:14%">Field</th>
+            <th style="width:20%">Alias</th>
+            <th style="width:10%">Type</th>
+            <th>Domain Values</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in fc.fields %}
+          <tr>
+            <td><code class="fcode">{{ f.name }}</code></td>
+            <td style="font-size:12px">{{ f.alias }}</td>
+            <td class="text-muted" style="font-size:12px">{{ f.type }}</td>
+            <td style="font-size:12px">
+              {% if f.domain and f.domain.type == 'coded' %}
+                <select class="form-select form-select-sm" style="max-width:320px" disabled>
+                  {% for code, val in f.domain.options %}
+                  <option>{{ code }} — {{ val }}</option>
+                  {% endfor %}
+                </select>
+              {% elif f.domain and f.domain.type == 'range' %}
+                <span class="text-muted">Range: {{ f.domain.min }}–{{ f.domain.max }}</span>
+              {% else %}
+                <span class="eg-missing">—</span>
+              {% endif %}
+            </td>
+          </tr>
           {% endfor %}
         </tbody>
       </table>

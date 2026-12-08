@@ -92,6 +92,61 @@
 
 
 
+
+
+
+
+
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Extraction Guide</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th>Subtype</th>
+            <th class="th-10k" style="width:38%">1:10k</th>
+            <th class="th-50k" style="width:38%">1:50k</th>
+          </tr>
+        </thead>
+        <tbody>
+
+
+          <tr>
+            <td><code class="fcode">AP030</code></td>
+            <td class="font-monospace" style="font-size:12px">RoadLine</td>
+            <td class="eg-cell">
+
+                <div class="eg-text" id="eg10-1">Classify based on width, alignment and road hierarchy; Digitize along the center of the paved/unpaved surface; For an undivided road, delineate the centerline of the travelled way at the level of the Road surface. If traffic is flowing in one direction and the direction of flow can be determined, extract in that established direction; For a divided road, delineate the centerline of each of the opposing travelled ways at the levels of the individual road surfaces. If the direction of the flow can be determined, then extract in that established direction; For multi-lane divided highways, digitize separate centerlines for each roads/carriageway; Where a Road intersects another Road without the presence of either a bridge or tunnel (meaning the elevation is the same) then place a vertex at the intersection - road centerlines must split at intersection; If road centerlines do intersect, trail, footpath lines, and other connecting road lines shall snap along the road centerlines instead of the road casing; If the Road is at an advanced stage of construction and the surface type can be determined, then populate the &#39;Route Surface Composition&#39; or &#39;Road Classification&#39;; Avoid extracting small driveways leading to private residences; To populate Location Category in Attribute Table, (Suspended or Elevated Above Ground or Water Surface); Material Composition Category: Gravel, Concrete, Asphalt</div>
+                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-1">Line: L &gt;= 300 meters, AND spacing &gt; 300 meters (Non-Built-Up Area); L &gt;= 150 meters, AND spacing &gt; 150 meters (Within Built-Up Area); More than two lanes: W &gt;= 8.2 meters; Two lanes: W = 5.5 meters but &lt; 8.2 meters; One lane: W = 2.5 meters but &lt; 5.5 meters</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-1">Where a road intersects another road without the presence of either a bridge or tunnel (meaning the elevation is the same) then place a vertex at the intersection. Road components are collected to be continuous.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
+
+
+            </td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Fields</div>
     <div class="table-responsive">
@@ -370,61 +425,6 @@
 
             </td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Extraction Guide</div>
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th>Subtype</th>
-            <th class="th-10k" style="width:38%">1:10k</th>
-            <th class="th-50k" style="width:38%">1:50k</th>
-          </tr>
-        </thead>
-        <tbody>
-
-
-          <tr>
-            <td><code class="fcode">AP030</code></td>
-            <td class="font-monospace" style="font-size:12px">RoadLine</td>
-            <td class="eg-cell">
-
-                <div class="eg-text" id="eg10-1">Classify based on width, alignment and road hierarchy; Digitize along the center of the paved/unpaved surface; For an undivided road, delineate the centerline of the travelled way at the level of the Road surface. If traffic is flowing in one direction and the direction of flow can be determined, extract in that established direction; For a divided road, delineate the centerline of each of the opposing travelled ways at the levels of the individual road surfaces. If the direction of the flow can be determined, then extract in that established direction; For multi-lane divided highways, digitize separate centerlines for each roads/carriageway; Where a Road intersects another Road without the presence of either a bridge or tunnel (meaning the elevation is the same) then place a vertex at the intersection - road centerlines must split at intersection; If road centerlines do intersect, trail, footpath lines, and other connecting road lines shall snap along the road centerlines instead of the road casing; If the Road is at an advanced stage of construction and the surface type can be determined, then populate the &#39;Route Surface Composition&#39; or &#39;Road Classification&#39;; Avoid extracting small driveways leading to private residences; To populate Location Category in Attribute Table, (Suspended or Elevated Above Ground or Water Surface); Material Composition Category: Gravel, Concrete, Asphalt</div>
-                <button class="eg-toggle" onclick="egToggle('eg10-1',this)">Show more</button>
-
-            </td>
-            <td class="eg-cell">
-
-
-                  <div class="eg-cap">Capture conditions</div>
-                  <div class="eg-text" id="cap50-1">Line: L &gt;= 300 meters, AND spacing &gt; 300 meters (Non-Built-Up Area); L &gt;= 150 meters, AND spacing &gt; 150 meters (Within Built-Up Area); More than two lanes: W &gt;= 8.2 meters; Two lanes: W = 5.5 meters but &lt; 8.2 meters; One lane: W = 2.5 meters but &lt; 5.5 meters</div>
-                  <button class="eg-toggle" onclick="egToggle('cap50-1',this)">Show more</button>
-
-
-                  <div class="eg-cap mt-1">Extraction guide</div>
-                  <div class="eg-text" id="eg50-1">Where a road intersects another road without the presence of either a bridge or tunnel (meaning the elevation is the same) then place a vertex at the intersection. Road components are collected to be continuous.</div>
-                  <button class="eg-toggle" onclick="egToggle('eg50-1',this)">Show more</button>
-
-
-            </td>
-          </tr>
-
 
         </tbody>
       </table>
