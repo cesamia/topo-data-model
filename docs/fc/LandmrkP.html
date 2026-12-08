@@ -131,13 +131,18 @@
             <td class="font-monospace" style="font-size:12px">AmusementParkPoint</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">—</span>
+                <div class="eg-text" id="def-4">A point feature for a ride, show, or entertainment facility within an amusement or theme park designed to provide enjoyment, thrill, or leisure to visitors.</div>
+                <button class="eg-toggle" onclick="egToggle('def-4',this)">Show more</button>
 
             </td>
             <td class="text-muted" style="font-size:12px">
 
+                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
 
-              —
+
+                <div><span class="scale-pill scale-pill-50k">1:50k</span>LandmrkP/AmusementParkAttractionPoint</div>
+
+
             </td>
           </tr>
 
@@ -166,6 +171,30 @@
 
 
 
+
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header sh-section-header">Additional Remarks</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
+        <thead>
+          <tr>
+            <th style="width:70px">F-Code</th>
+            <th style="width:18%">Subtype</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td><code class="fcode">AK030</code></td>
+            <td class="font-monospace" style="font-size:12px">AmusementParkPoint</td>
+            <td class="text-muted rem-td">Change FCODE to AK030 not AK020.</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
 
 
 
@@ -264,6 +293,30 @@
           </tr>
 
 
+
+          <tr>
+            <td><code class="fcode">AK030</code></td>
+            <td class="font-monospace" style="font-size:12px">AmusementParkPoint</td>
+            <td class="eg-cell">
+
+                <span class="eg-missing">Not in 1:10k</span>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-4">Point: L &lt; 150 meters, W &lt; 150 meter</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-4',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-4">Point: Collect the center of the perimeter of a single amusement park attraction, including its associated supporting structures (such as poles and girders).</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-4',this)">Show more</button>
+
+
+            </td>
+          </tr>
 
 
 

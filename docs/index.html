@@ -39,58 +39,36 @@
   <!-- Main -->
   <main class="flex-grow-1 overflow-y-auto p-3">
     
-<div class="d-flex justify-content-center align-items-start pt-4 h-100">
-  <div class="card shadow-sm" style="max-width:560px;width:100%">
-    <div class="card-body p-4">
+<div class="d-flex justify-content-center align-items-center h-100">
+  <div class="card shadow-sm border-0" style="max-width:520px;width:100%">
+    <div class="card-body p-4 p-sm-5 text-center">
+      <div class="mb-3" style="font-size:34px">🗺️</div>
       <h4 class="fw-bold text-dark mb-1">Schema Harmonization</h4>
       <p class="text-muted mb-4" style="font-size:13px">1:10k and 1:50k Topographic Datasets</p>
 
-      <!-- FC count cards -->
-      <div class="row g-2 mb-4">
-        <div class="col-4">
-          <div class="card text-center border-0 py-3" style="background:#e8f0fd">
-            <div class="fs-3 fw-bold" style="color:#2563a8">94</div>
-            <div class="text-muted mt-1" style="font-size:11px;letter-spacing:.4px">HDM FCs</div>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="card text-center border-0 py-3" style="background:#edfff5">
-            <div class="fs-3 fw-bold" style="color:#1a6e3a">74</div>
-            <div class="text-muted mt-1" style="font-size:11px;letter-spacing:.4px">10k FCs</div>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="card text-center border-0 py-3" style="background:#edf4ff">
-            <div class="fs-3 fw-bold" style="color:#1a4a8e">157</div>
-            <div class="text-muted mt-1" style="font-size:11px;letter-spacing:.4px">50k FCs</div>
-          </div>
-        </div>
+      <div class="rounded-3 p-3 mb-4 text-start" style="background:#eef4fb">
+        <p class="mb-0" style="font-size:12.5px;color:#1a3a5c">
+          <strong>←</strong> Select a feature class from the sidebar to view its harmonization
+          details, subtypes, domain comparisons, and changelog.
+        </p>
       </div>
 
-      <!-- Source data models -->
-      <div class="mb-4">
-        <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:10px;letter-spacing:.8px">Source Data Models</div>
-        <table class="table table-sm mb-0" style="font-size:12.5px">
-          <tbody>
-            <tr>
-              <td class="text-muted pe-3" style="white-space:nowrap;width:1%">1:10k</td>
-              <td><code>NAMRIA_TLM_2014.08.20_update.gdb</code></td>
-            </tr>
-            <tr>
-              <td class="text-muted pe-3" style="white-space:nowrap">1:50k</td>
-              <td><code>MapSheetZone51.gdb</code></td>
-            </tr>
-            <tr class="border-top">
-              <td class="text-muted pe-3" style="white-space:nowrap">HDM Reference</td>
-              <td><code>VMap2TLM_10.8.gdb</code></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="border-top pt-3 text-start">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge rounded-pill" style="background:#fff3cd;color:#8a6d1f;font-size:10px;letter-spacing:.4px">IN PROGRESS</span>
+          <span class="text-muted" style="font-size:11.5px">This site is still being updated</span>
+        </div>
+        <ul class="list-unstyled mb-0" style="font-size:12px">
+          <li class="py-2 border-top">
+            <div class="text-muted">For questions about extraction rules or guides:</div>
+            <div class="fw-semibold">Contact the Photogrammetry Division</div>
+          </li>
+          <li class="py-2 border-top">
+            <div class="text-muted">To report a bug or issue with this website:</div>
+            <div class="fw-semibold">Email <a href="mailto:caesamia@namria.gov.ph">caesamia@namria.gov.ph</a></div>
+          </li>
+        </ul>
       </div>
-
-      <p class="text-muted mb-0" style="font-size:12.5px">
-        ← Select a feature class from the sidebar to view its harmonization details, subtypes, domain comparisons, and changelog.
-      </p>
     </div>
   </div>
 </div>

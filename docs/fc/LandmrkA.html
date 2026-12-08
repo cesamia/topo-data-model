@@ -223,13 +223,18 @@
             <td class="font-monospace" style="font-size:12px">AmusementParkArea</td>
             <td class="eg-cell">
 
-                <span class="eg-missing">—</span>
+                <div class="eg-text" id="def-8">A polygon feature indicating the spatial extent of a ride, show, or entertainment facility within an amusement or theme park designed to provide enjoyment, thrill, or leisure to visitors.</div>
+                <button class="eg-toggle" onclick="egToggle('def-8',this)">Show more</button>
 
             </td>
             <td class="text-muted" style="font-size:12px">
 
+                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
 
-              —
+
+                <div><span class="scale-pill scale-pill-50k">1:50k</span>LandmrkA/AmusementParkAttractionArea</div>
+
+
             </td>
           </tr>
 
@@ -282,6 +287,12 @@
             <td><code class="fcode">AK120</code></td>
             <td class="font-monospace" style="font-size:12px">ParkArea</td>
             <td class="text-muted rem-td">Gets extracted as ComplexOutline_A in practice, point in Park_P</td>
+          </tr>
+
+          <tr>
+            <td><code class="fcode">AK030</code></td>
+            <td class="font-monospace" style="font-size:12px">AmusementParkArea</td>
+            <td class="text-muted rem-td">Change subtype name to AmusementParkArea</td>
           </tr>
 
         </tbody>
@@ -490,6 +501,30 @@
           </tr>
 
 
+
+          <tr>
+            <td><code class="fcode">AK030</code></td>
+            <td class="font-monospace" style="font-size:12px">AmusementParkArea</td>
+            <td class="eg-cell">
+
+                <span class="eg-missing">Not in 1:10k</span>
+
+            </td>
+            <td class="eg-cell">
+
+
+                  <div class="eg-cap">Capture conditions</div>
+                  <div class="eg-text" id="cap50-8">Area: L &gt;= 150 meters, W &gt;= 150 meter (&gt;= 22500 sq. meters); Point: L &lt; 150 meters, W &lt; 150 meter</div>
+                  <button class="eg-toggle" onclick="egToggle('cap50-8',this)">Show more</button>
+
+
+                  <div class="eg-cap mt-1">Extraction guide</div>
+                  <div class="eg-text" id="eg50-8">Area: Delineate the perimeter of the amusement park, including associated structures / features within the perimeter of the park (such as amusement park attractions, buildings, a bounding fence, cart tracks, etc.) that do not qualify for separate extraction, at ground level.</div>
+                  <button class="eg-toggle" onclick="egToggle('eg50-8',this)">Show more</button>
+
+
+            </td>
+          </tr>
 
 
 

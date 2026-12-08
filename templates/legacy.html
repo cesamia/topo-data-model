@@ -26,9 +26,10 @@
         {% if group.rows %}
         {% for row in group.rows -%}
         <tr data-search="{{ ([group.hdm_fc, row.fcode, row.fcsubtype, row.fc_10k, row.fc_50k] | select | join(' ')) | lower }}">
-          {% if loop.first %}
-          <td rowspan="{{ group.rows | length }}"><a href="{{ href }}">{{ group.hdm_fc }}</a></td>
-          {% endif %}
+          <td>
+            <a href="{{ href }}">{{ group.hdm_fc }}</a>
+            {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+          </td>
           <td>{{ row.fcode or '—' }}</td>
           <td>
             {% if row.fc_10k %}
