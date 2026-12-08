@@ -272,7 +272,7 @@ def main():
         "SELECT id, canonical_name FROM feature_classes ORDER BY canonical_name"
     ).fetchall()
     rows_by_name = {row["canonical_name"]: row for row in all_fcs}
-    page_names = {item["canonical_name"] for item in sidebar_items}
+    page_names = hdm_names
     generated_pages = set()
     for name in sorted(page_names):
         fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
