@@ -20,6 +20,14 @@ SUBTYPE_10K_OVERRIDES = {
     ("ZD040", "NamedLocationPoint (previously GroundSurfaceElementPoint)"): "",
 }
 
+# The CSV's FCSUBTYPE column sometimes still carries the pre-HDM working name instead
+# of the subtype's current name in the HDM XML — this breaks the real-subtype match in
+# build.py (is_real_xml_subtype), which silently drops the row from legacy.html.
+# (fcode, raw CSV fcsubtype) -> corrected name matching the current HDM XML.
+FCSUBTYPE_RENAMES = {
+    ("BD060", "SeaweedPlantation"): "SeaweedArea",
+}
+
 
 def clean(value: str | None) -> str | None:
     v = (value or "").strip()
@@ -54,6 +62,7 @@ def main():
         for i, row in enumerate(csv.DictReader(f)):
             fcode = clean(row.get("FCODE"))
             fcsubtype = clean(row.get("FCSUBTYPE"))
+            fcsubtype = FCSUBTYPE_RENAMES.get((fcode, fcsubtype), fcsubtype)
             conn.execute(
                 "INSERT INTO legacy_mapping"
                 "(fcode, fcsubtype, fcsubtype_10k, fc_10k, fc_50k, fc_hdm, hdm_action, notes, sort_order)"
