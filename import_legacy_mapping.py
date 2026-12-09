@@ -10,23 +10,9 @@ from pathlib import Path
 DB = "db/schemas.db"
 CSV_PATH = Path("temp/Copy of FeatureMapping_withDataLoadingNotes - Leyte Data Loading.csv")
 
-# The sheet records one shared subtype name per row, but a few legacy sources used a
-# different (and in hindsight incorrect) subtype label at 10k than the HDM/50k name.
-# (fcode, fcsubtype) -> actual 10k subtype label to display instead. Use "" (not None)
-# for cases where the 10k source genuinely has no subtype breakdown at all — None means
-# "no override, fall back to the HDM/50k subtype name", which is wrong for those.
-SUBTYPE_10K_OVERRIDES = {
-    ("GB055", "RunwayArea"): "AirportAirfieldArea",
-    ("ZD040", "NamedLocationPoint (previously GroundSurfaceElementPoint)"): "",
-}
-
-# The CSV's FCSUBTYPE column sometimes still carries the pre-HDM working name instead
-# of the subtype's current name in the HDM XML — this breaks the real-subtype match in
-# build.py (is_real_xml_subtype), which silently drops the row from legacy.html.
-# (fcode, raw CSV fcsubtype) -> corrected name matching the current HDM XML.
-FCSUBTYPE_RENAMES = {
-    ("BD060", "SeaweedPlantation"): "SeaweedArea",
-}
+# Known mismatches between this CSV and the current HDM XML are kept in the
+# legacy_subtype_overrides DB table (not here) so fixing the next one is "add a row",
+# not "edit this script". See CLAUDE.md for the table's columns and how to use it.
 
 
 def clean(value: str | None) -> str | None:
@@ -41,6 +27,14 @@ def main():
         raise FileNotFoundError(f"{CSV_PATH} not found")
 
     conn = sqlite3.connect(DB)
+    overrides = {
+        (r[0], r[1]): (r[2], r[3])
+        for r in conn.execute(
+            "SELECT fcode, csv_fcsubtype, corrected_fcsubtype, subtype_10k_label"
+            " FROM legacy_subtype_overrides"
+        ).fetchall()
+    }
+
     conn.execute("DROP TABLE IF EXISTS legacy_mapping")
     conn.execute("""
         CREATE TABLE legacy_mapping (
@@ -62,7 +56,9 @@ def main():
         for i, row in enumerate(csv.DictReader(f)):
             fcode = clean(row.get("FCODE"))
             fcsubtype = clean(row.get("FCSUBTYPE"))
-            fcsubtype = FCSUBTYPE_RENAMES.get((fcode, fcsubtype), fcsubtype)
+            corrected_fcsubtype, subtype_10k_label = overrides.get((fcode, fcsubtype), (None, None))
+            if corrected_fcsubtype is not None:
+                fcsubtype = corrected_fcsubtype
             conn.execute(
                 "INSERT INTO legacy_mapping"
                 "(fcode, fcsubtype, fcsubtype_10k, fc_10k, fc_50k, fc_hdm, hdm_action, notes, sort_order)"
@@ -70,7 +66,7 @@ def main():
                 (
                     fcode,
                     fcsubtype,
-                    SUBTYPE_10K_OVERRIDES.get((fcode, fcsubtype)),
+                    subtype_10k_label,
                     clean(row.get("10K FEATURE CLASS")),
                     clean(row.get("50K FEATURE CLASS")),
                     clean(row.get("HDM/HGDB FEATURE CLASS")),
