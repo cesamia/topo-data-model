@@ -350,11 +350,20 @@ def main():
         """Keep legacy rows whose subtype name matches a subtype that actually
         exists in the HDM XML for the target FC — the mapping sheet carries
         some outdated/renamed/stub entries that never made it in. Rows with no
-        subtype claimed at all (FC-level only mapping) always pass through."""
-        sub = re.sub(r"\s*\(.*?\)\s*$", "", (fcsubtype or "").strip()).lower()
-        if not sub:
+        subtype claimed at all (FC-level only mapping) always pass through.
+
+        A trailing "(...)" is only an annotation to strip (e.g. "NamedLocationPoint
+        (previously GroundSurfaceElementPoint)") when it's set off by a space —
+        some real HDM subtype names have the parenthetical glued directly onto the
+        name itself (e.g. "ContourLine(Land)"), so try the raw name first."""
+        raw = (fcsubtype or "").strip().lower()
+        if not raw:
             return True
-        return sub in xml_names_by_fc.get(target, set())
+        xml_names = xml_names_by_fc.get(target, set())
+        if raw in xml_names:
+            return True
+        stripped = re.sub(r"\s+\(.*?\)\s*$", "", raw)
+        return stripped in xml_names
 
     legacy_by_hdm: dict[str, list[dict]] = {}
     for r in conn.execute(
