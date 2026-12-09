@@ -234,6 +234,13 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         st["rule_10k"] = get_extraction_rule(conn, "10k", st["id"])
         st["rule_50k"] = get_extraction_rule(conn, "50k", st["id"])
 
+    field_remarks = {
+        r["field_name"].lower(): r["remarks"] for r in conn.execute(
+            "SELECT field_name, remarks FROM field_remarks WHERE fc_id=?", (fid,)
+        ).fetchall()
+    }
+    fields = [dict(f, remarks=field_remarks.get(f["name"].lower())) for f in xml_fields]
+
     domains_raw = conn.execute(
         "SELECT id, field_name, field_alias FROM domains WHERE fc_id=? ORDER BY sort_order", (fid,)
     ).fetchall()
@@ -254,7 +261,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         "subtypes": subtypes,
         "changelog": changelog,
         "domains": domains,
-        "fields": xml_fields,
+        "fields": fields,
     }
 
 

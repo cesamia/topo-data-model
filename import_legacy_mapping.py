@@ -12,9 +12,12 @@ CSV_PATH = Path("temp/Copy of FeatureMapping_withDataLoadingNotes - Leyte Data L
 
 # The sheet records one shared subtype name per row, but a few legacy sources used a
 # different (and in hindsight incorrect) subtype label at 10k than the HDM/50k name.
-# (fcode, fcsubtype) -> actual 10k subtype label to display instead.
+# (fcode, fcsubtype) -> actual 10k subtype label to display instead. Use "" (not None)
+# for cases where the 10k source genuinely has no subtype breakdown at all — None means
+# "no override, fall back to the HDM/50k subtype name", which is wrong for those.
 SUBTYPE_10K_OVERRIDES = {
     ("GB055", "RunwayArea"): "AirportAirfieldArea",
+    ("ZD040", "NamedLocationPoint (previously GroundSurfaceElementPoint)"): "",
 }
 
 

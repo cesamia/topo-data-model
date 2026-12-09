@@ -34,7 +34,7 @@
           <td>
             {% if row.fc_10k %}
               <div>{{ row.fc_10k }}</div>
-              {% set sub10 = row.fcsubtype_10k or row.fcsubtype %}
+              {% set sub10 = row.fcsubtype_10k if row.fcsubtype_10k is not none else row.fcsubtype %}
               {% if sub10 %}<div class="small text-muted">{{ sub10 }}</div>{% endif %}
             {% else %}
               <span class="text-muted">No equivalent</span>
