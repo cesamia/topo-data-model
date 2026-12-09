@@ -40,7 +40,7 @@
             </td>
             <td class="text-muted" style="font-size:12px">
               {% if st.rule_10k and st.rule_10k.source_fc %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ st.rule_10k.source_fc }}{% if st.rule_10k.source_subtype %}/{{ st.rule_10k.source_subtype }}{% endif %}</div>
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ st.rule_10k.source_fc }}{% if st.rule_10k.source_subtype and not st.rule_10k.source_fc.startswith('(') %}/{{ st.rule_10k.source_subtype }}{% endif %}</div>
               {% elif st.rule_10k %}
                 <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="text-muted">No equivalent</span></div>
               {% elif needs_10k %}
