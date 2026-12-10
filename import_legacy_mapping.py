@@ -1,5 +1,5 @@
 """One-off import of temp/Copy of FeatureMapping_withDataLoadingNotes - Leyte Data Loading.csv
-into db/schemas.db as the authoritative source for the legacy.html mapping table.
+into db/topo.db as the authoritative source for the legacy.html mapping table.
 
 Re-run whenever that CSV is updated, then `python build.py`.
 """
@@ -7,7 +7,7 @@ import csv
 import sqlite3
 from pathlib import Path
 
-DB = "db/schemas.db"
+DB = "db/topo.db"
 CSV_PATH = Path("temp/Copy of FeatureMapping_withDataLoadingNotes - Leyte Data Loading.csv")
 
 # Known mismatches between this CSV and the current HDM XML are kept in the
@@ -27,6 +27,7 @@ def main():
         raise FileNotFoundError(f"{CSV_PATH} not found")
 
     conn = sqlite3.connect(DB)
+    conn.execute("PRAGMA foreign_keys=ON")
     overrides = {
         (r[0], r[1]): (r[2], r[3])
         for r in conn.execute(

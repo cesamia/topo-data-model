@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static site from db/schemas.db → docs/"""
+"""Build static site from db/topo.db → docs/"""
 import json
 import re
 import shutil
@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from jinja2 import Environment, FileSystemLoader
 
-DB_FILE = "db/schemas.db"
+DB_FILE = "db/topo.db"
 HDM_XML = Path("references/HDM_9.2.xml")
 OUT_DIR = Path("docs")
 STATIC_DIR = Path("static")
@@ -54,12 +54,18 @@ def get_sidebar_items(conn: sqlite3.Connection, hdm_names: set[str]) -> list[dic
 
 
 def get_extraction_rule(conn, scale, subtype_id):
-    """Matched by subtype_id (set via the authoritative feature-mapping sheet) —
-    not by fcode/name text, which can collide when multiple HDM FCs share an fcode."""
+    """One scale's Definitions + Extraction Guide rows for a subtype, merged into
+    one dict. Keyed by subtype_id (not fcode/name text, which can collide when
+    multiple HDM FCs share an fcode). None if the subtype has no rule at this scale."""
     if subtype_id is None:
         return None
     r = conn.execute(
-        "SELECT * FROM extraction_rules WHERE scale=? AND subtype_id=?",
+        "SELECT d.source_fc, d.source_subtype, d.definition, d.capture_conditions,"
+        "       g.extraction_guide, g.page_ref"
+        "  FROM fc_definitions d"
+        "  LEFT JOIN fc_extraction_guides g"
+        "         ON g.subtype_id = d.subtype_id AND g.scale = d.scale"
+        " WHERE d.scale=? AND d.subtype_id=?",
         (scale, subtype_id),
     ).fetchone()
     return dict(r) if r else None
@@ -185,14 +191,7 @@ def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dic
 def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict], xml_fields: list[dict]) -> dict:
     fid = fc_row["id"]
 
-    aliases_10k = [r[0] for r in conn.execute(
-        "SELECT alias FROM fc_aliases WHERE fc_id=? AND scale='10k'", (fid,)
-    ).fetchall()]
-    aliases_50k = [r[0] for r in conn.execute(
-        "SELECT alias FROM fc_aliases WHERE fc_id=? AND scale='50k'", (fid,)
-    ).fetchall()]
-
-    # Authoritative lineage from fc_membership (covers new FCs not in fc_aliases)
+    # Lineage from fc_membership
     sources_10k = [r[0] for r in conn.execute(
         "SELECT display_name FROM fc_membership WHERE fc_id=? AND scale='10k'", (fid,)
     ).fetchall()]
@@ -213,8 +212,9 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
     subtypes = []
     for fcode, subtype_name in xml_subtypes:
         db_row = conn.execute(
-            "SELECT id, remarks, tms_action FROM subtypes"
-            " WHERE fc_id=? AND fcode=? AND LOWER(subtype_name)=LOWER(?)",
+            "SELECT s.id, r.remarks, s.tms_action FROM fc_subtypes s"
+            " LEFT JOIN fc_remarks r ON r.subtype_id = s.id"
+            " WHERE s.fc_id=? AND s.fcode=? AND LOWER(s.subtype_name)=LOWER(?)",
             (fid, fcode, subtype_name),
         ).fetchone()
         subtypes.append({
@@ -227,7 +227,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 
     changelog = [dict(r) for r in conn.execute(
         "SELECT change_text, source, change_date, version, change_type"
-        " FROM changelog WHERE fc_id=? ORDER BY sort_order", (fid,)
+        " FROM fc_changelog WHERE fc_id=? ORDER BY sort_order", (fid,)
     ).fetchall()]
 
     for st in subtypes:
@@ -236,26 +236,24 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 
     field_remarks = {
         r["field_name"].lower(): r["remarks"] for r in conn.execute(
-            "SELECT field_name, remarks FROM field_remarks WHERE fc_id=?", (fid,)
+            "SELECT field_name, remarks FROM fc_field_remarks WHERE fc_id=?", (fid,)
         ).fetchall()
     }
     fields = [dict(f, remarks=field_remarks.get(f["name"].lower())) for f in xml_fields]
 
     domains_raw = conn.execute(
-        "SELECT id, field_name, field_alias FROM domains WHERE fc_id=? ORDER BY sort_order", (fid,)
+        "SELECT id, field_name, field_alias FROM fc_domains WHERE fc_id=? ORDER BY sort_order", (fid,)
     ).fetchall()
     domains = []
     for dom in domains_raw:
         dr = [dict(r) for r in conn.execute(
             "SELECT cd_code, cd_name, pd_code, pd_name, harm_code, harm_name, harm_status, remarks"
-            " FROM domain_rows WHERE domain_id=? ORDER BY sort_order", (dom["id"],)
+            " FROM fc_domain_rows WHERE domain_id=? ORDER BY sort_order", (dom["id"],)
         ).fetchall()]
         domains.append({"field_name": dom["field_name"], "field_alias": dom["field_alias"], "rows": dr})
 
     return {
         "canonical_name": fc_row["canonical_name"],
-        "aliases_10k": aliases_10k,
-        "aliases_50k": aliases_50k,
         "sources_10k": sources_10k,
         "sources_50k": sources_50k,
         "subtypes": subtypes,
@@ -294,6 +292,7 @@ def write_nav_data(sidebar_items: list[dict], out_dir: Path) -> None:
 def main():
     conn = sqlite3.connect(DB_FILE)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
 
     env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
     env.filters["format_date"] = format_date

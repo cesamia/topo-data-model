@@ -4,20 +4,19 @@
   2. Ensures new HDM FCs referenced by the changelog/10k corrections exist as rows
   3. Corrects 10k membership targets based on the changelog mapping decisions
 
+Extraction rules/definitions (fc_definitions, fc_extraction_guides) are curated by
+hand in the DB and keyed by subtype_id, so this script no longer touches them.
+
 HDM membership itself is authoritative from references/HDM_9.2.xml (read by
 build.py) — this script no longer tracks badges or an 'hdm' fc_membership scale.
 """
-import csv
 import sqlite3
 import openpyxl
 from datetime import datetime
 from pathlib import Path
 
-CSV_10K = "temp/features_10k.csv"
-CSV_50K = "temp/features_50k.csv"
-
 XLSX = "temp/SchemaChangeLog.xlsx"
-DB   = "db/schemas.db"
+DB   = "db/topo.db"
 
 # ── Authoritative 10k → HDM corrections ──────────────────────────────────────
 # display_name (as it appears in 10k sidebar) → target canonical HDM FC name
@@ -74,7 +73,7 @@ def ensure_fc(conn, name):
     fid = get_fc_id(conn, name)
     if fid is None:
         cur = conn.execute(
-            "INSERT INTO feature_classes(canonical_name) VALUES(?)",
+            "INSERT INTO feature_classes(canonical_name, kind) VALUES(?, 'hdm')",
             (name,),
         )
         fid = cur.lastrowid
@@ -89,7 +88,7 @@ def import_changelog(conn):
     ws   = wb["List of Changes"]
     rows = list(ws.iter_rows(min_row=2, values_only=True))
 
-    conn.execute("DELETE FROM changelog")
+    conn.execute("DELETE FROM fc_changelog")
     inserted = skipped = 0
     order: dict[int, int] = {}
 
@@ -132,7 +131,7 @@ def import_changelog(conn):
             matched = True
             i = order.get(fid, 0)
             conn.execute(
-                "INSERT INTO changelog(fc_id,change_text,source,change_date,version,change_type,sort_order)"
+                "INSERT INTO fc_changelog(fc_id,change_text,source,change_date,version,change_type,sort_order)"
                 " VALUES(?,?,?,?,?,?,?)",
                 (fid, change, source, date_str, version, change_type, i),
             )
@@ -192,70 +191,6 @@ def remove_stubs(conn):
     conn.commit()
 
 
-# ── 5. Import extraction rules ───────────────────────────────────────────────
-
-def import_extraction_rules(conn):
-    conn.execute("DROP TABLE IF EXISTS extraction_rules")
-    conn.execute("""
-        CREATE TABLE extraction_rules (
-            id               INTEGER PRIMARY KEY,
-            scale            TEXT NOT NULL,
-            fcode            TEXT,
-            source_fc        TEXT,
-            source_subtype   TEXT,
-            definition       TEXT,
-            capture_conditions TEXT,
-            extraction_guide TEXT,
-            page_ref         TEXT
-        )
-    """)
-
-    inserted = 0
-
-    # 10k
-    with open(CSV_10K, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            fc       = (row.get("feature_class") or "").strip()
-            subtype  = (row.get("subtype") or "").strip()
-            fcode    = (row.get("fcode") or "").strip()
-            if not subtype or subtype.lower() == "none":
-                continue
-            if fcode.lower() in ("", "<none>", "none"):
-                fcode = None
-            conn.execute(
-                "INSERT INTO extraction_rules(scale,fcode,source_fc,source_subtype,definition,extraction_guide,page_ref)"
-                " VALUES(?,?,?,?,?,?,?)",
-                ("10k", fcode, fc, subtype,
-                 row.get("definition_description","").strip(),
-                 row.get("extraction_guide","").strip(),
-                 row.get("page_ref","").strip()),
-            )
-            inserted += 1
-
-    # 50k
-    with open(CSV_50K, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            fc       = (row.get("Feature_Class") or "").strip()
-            subtype  = (row.get("FCSUBTYPE") or "").strip()
-            fcode    = (row.get("FCODE") or "").strip()
-            if not subtype:
-                continue
-            if fcode.lower() in ("", "<none>", "none"):
-                fcode = None
-            conn.execute(
-                "INSERT INTO extraction_rules(scale,fcode,source_fc,source_subtype,definition,capture_conditions,extraction_guide)"
-                " VALUES(?,?,?,?,?,?,?)",
-                ("50k", fcode, fc, subtype,
-                 row.get("Definition","").strip(),
-                 row.get("Capture_Conditions","").strip(),
-                 row.get("Feature_Extraction_Guide","").strip()),
-            )
-            inserted += 1
-
-    conn.commit()
-    print(f"  {inserted} extraction rule rows imported")
-
-
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -263,6 +198,7 @@ if __name__ == "__main__":
         raise FileNotFoundError(f"{XLSX} not found")
 
     conn = sqlite3.connect(DB)
+    conn.execute("PRAGMA foreign_keys=ON")
 
     print("=== 1. Re-importing changelog ===")
     import_changelog(conn)
@@ -276,14 +212,11 @@ if __name__ == "__main__":
     print("\n=== 4. Removing orphaned stubs ===")
     remove_stubs(conn)
 
-    print("\n=== 5. Importing extraction rules ===")
-    import_extraction_rules(conn)
-
     print("\n=== Summary ===")
     for scale in ("10k", "50k"):
         n = conn.execute("SELECT COUNT(*) FROM fc_membership WHERE scale=?", (scale,)).fetchone()[0]
         print(f"  fc_membership [{scale}]: {n}")
-    print(f"  changelog entries  : {conn.execute('SELECT COUNT(*) FROM changelog').fetchone()[0]}")
+    print(f"  changelog entries  : {conn.execute('SELECT COUNT(*) FROM fc_changelog').fetchone()[0]}")
     print(f"  feature_classes    : {conn.execute('SELECT COUNT(*) FROM feature_classes').fetchone()[0]}")
 
     conn.close()
