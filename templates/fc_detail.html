@@ -26,7 +26,8 @@
         <tbody>
           {% for st in fc.subtypes %}
           {% set rule = st.rule_10k if (st.rule_10k and st.rule_10k.definition) else st.rule_50k %}
-          {% set needs_10k = (not st.rule_10k) and st.tms_action and ('10k' in st.tms_action|lower) and (st.tms_action|lower).startswith(('add','edit','check')) %}
+          {% set has_10k = st.legacy | selectattr('label_10k') | list | length > 0 %}
+          {% set needs_10k = (not st.legacy) and st.tms_action and ('10k' in st.tms_action|lower) and (st.tms_action|lower).startswith(('add','edit','check')) %}
           <tr>
             <td><code class="fcode">{{ st.fcode }}</code></td>
             <td class="font-monospace" style="font-size:12px">{{ st.subtype_name }}</td>
@@ -39,17 +40,19 @@
               {% endif %}
             </td>
             <td class="text-muted" style="font-size:12px">
-              {% if st.rule_10k and st.rule_10k.source_fc %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ st.rule_10k.source_fc }}{% if st.rule_10k.source_subtype and not st.rule_10k.source_fc.startswith('(') %}/{{ st.rule_10k.source_subtype }}{% endif %}</div>
-              {% elif st.rule_10k %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="text-muted">No equivalent</span></div>
-              {% elif needs_10k %}
+              {# Legacy sources come from legacy_mapping — same data as legacy.html #}
+              {% for l in st.legacy if l.label_10k %}
+                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ l.label_10k }}</div>
+              {% endfor %}
+              {% if needs_10k %}
                 <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
+              {% elif not has_10k and st.legacy %}
+                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="text-muted">No equivalent</span></div>
               {% endif %}
-              {% if st.rule_50k %}
-                <div><span class="scale-pill scale-pill-50k">1:50k</span>{{ st.rule_50k.source_fc }}/{{ st.rule_50k.source_subtype }}</div>
-              {% endif %}
-              {% if not st.rule_10k and not st.rule_50k and not needs_10k %}—{% endif %}
+              {% for l in st.legacy if l.label_50k %}
+                <div><span class="scale-pill scale-pill-50k">1:50k</span>{{ l.label_50k }}</div>
+              {% endfor %}
+              {% if not st.legacy and not needs_10k %}—{% endif %}
             </td>
           </tr>
           {% endfor %}

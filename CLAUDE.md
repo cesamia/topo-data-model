@@ -93,6 +93,7 @@ Replace `references/HDM_9.2.xml` with the updated schema export, then:
 4. Commit: `apply_changelog.py` + `db/topo.db` + `docs/`
 
 ### Legacy mapping sheet updated (`temp/Copy of FeatureMapping...csv`)
+(Also refreshes the Legacy column on every FC page's Definitions card.)
 1. Run `python import_legacy_mapping.py` (drops and reimports the whole
    `legacy_mapping` table from the CSV — wipes any one-off manual corrections
    made directly in that table, e.g. `fcsubtype_10k` overrides; reapply those
@@ -154,7 +155,7 @@ one `fc_*` table per card on the FC detail page. Schema was reorganized by
 |-------|----------------|
 | `feature_classes` | Hub. One row per FC; `canonical_name` is unique; `kind` = `hdm` (in the XML, gets a page) or `legacy` (stub only referenced by lineage/legacy mapping) |
 | `fc_subtypes` | Subtype list per FC (`fcode`, `subtype_name`, `tms_action`) — **manually synced to the XML** (see warning above) |
-| `fc_definitions` | **Definitions** card — per `(subtype_id, scale)`: `definition`, `capture_conditions`, plus `source_fc`/`source_subtype` lineage labels |
+| `fc_definitions` | **Definitions** card — per `(subtype_id, scale)`: `definition`, `capture_conditions`. The card's **Legacy column is not stored here** — `build.py` computes it from `legacy_mapping` (same rows/matching as `legacy.html`), so editing the mapping updates both pages |
 | `fc_extraction_guides` | **Extraction Guide** card — per `(subtype_id, scale)`: `extraction_guide`, `page_ref` |
 | `fc_remarks` | **Additional Remarks** card (currently hidden) — per subtype |
 | `fc_field_remarks` | **Fields** card — per-field remarks (field list itself comes from the XML) |

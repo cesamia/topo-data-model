@@ -60,7 +60,7 @@ def get_extraction_rule(conn, scale, subtype_id):
     if subtype_id is None:
         return None
     r = conn.execute(
-        "SELECT d.source_fc, d.source_subtype, d.definition, d.capture_conditions,"
+        "SELECT d.definition, d.capture_conditions,"
         "       g.extraction_guide, g.page_ref"
         "  FROM fc_definitions d"
         "  LEFT JOIN fc_extraction_guides g"
@@ -188,6 +188,39 @@ def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dic
     return result
 
 
+def _subtype_matches(legacy_subtype, subtype_name) -> bool:
+    """Same matching rule legacy.html uses: exact (case-insensitive) name, or the
+    name with a trailing ' (annotation)' stripped."""
+    raw = (legacy_subtype or "").strip().lower()
+    if not raw:
+        return False
+    target = (subtype_name or "").strip().lower()
+    return raw == target or re.sub(r"\s+\(.*?\)\s*$", "", raw) == target
+
+
+def legacy_sources_for_subtype(legacy_rows: list[dict], subtype_name: str) -> list[dict]:
+    """Legacy 10k/50k source labels for one HDM subtype, straight from legacy_mapping
+    (the authoritative sheet). Mirrors how legacy.html renders each row; duplicates
+    collapse so an FC mapped from several rows doesn't repeat a label."""
+    out, seen = [], set()
+    for r in legacy_rows:
+        if not _subtype_matches(r.get("fcsubtype"), subtype_name):
+            continue
+        fc10 = r.get("fc_10k")
+        sub10 = r["fcsubtype_10k"] if r.get("fcsubtype_10k") is not None else r.get("fcsubtype")
+        label10 = None
+        if fc10:
+            label10 = fc10 if (not sub10 or fc10.startswith("(")) else f"{fc10}/{sub10}"
+        fc50 = r.get("fc_50k")
+        label50 = f"{fc50}/{r['fcsubtype']}" if fc50 and r.get("fcsubtype") else fc50
+        key = (label10, label50)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"label_10k": label10, "label_50k": label50})
+    return out
+
+
 def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict], xml_fields: list[dict]) -> dict:
     fid = fc_row["id"]
 
@@ -231,6 +264,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
     ).fetchall()]
 
     for st in subtypes:
+        st["legacy"] = legacy_sources_for_subtype(legacy_rows, st["subtype_name"])
         st["rule_10k"] = get_extraction_rule(conn, "10k", st["id"])
         st["rule_50k"] = get_extraction_rule(conn, "50k", st["id"])
 
