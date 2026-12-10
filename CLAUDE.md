@@ -157,7 +157,7 @@ Don't add mappings that the loading record doesn't support.
 | `legacy_condition` | Shown as written. How to pick the features out of `legacy_fc` when it holds more than this, e.g. `where BFC = 129 (Airport Terminal)`, `mixed in with other named features`, `golf courses only` |
 | `fc_id`, `subtype_id` | HDM target, as FKs (never text). `subtype_id` NULL = FC-level (shown as "(Subtype not specified)"); `fc_id` NULL = **dropped from HDM** (kept for the record, not shown on the site) |
 | `hdm_condition` | Attribute the features get in HDM when there's no subtype of their own, e.g. `MCC = 21 (Concrete)` (Pavement_A → GroundA), `TUC = Alley` (Alley_L → RoadL) |
-| `remarks` | **Shown on the site** — the contractor-facing "why" for non-obvious mappings (e.g. AirportAirfield_A → RunwayA, not AerofacA) |
+| `remarks` | **Shown on the site** — the contractor-facing "why" for non-obvious mappings (e.g. AirportAirfield_A → RunwayA, not AerofacA). Always write **"legacy 1:10k" / "legacy 1:50k"**, never bare "1:10k"/"1:50k", so the old data models aren't confused with HDM map scales |
 | `fcode`, `hdm_action`, `loading_notes` | Internal record from the Leyte data-loading sheet (record counts etc.); not shown |
 
 Several rows can point at one subtype (e.g. Ground_A and Pavement_A → GroundA), and one
