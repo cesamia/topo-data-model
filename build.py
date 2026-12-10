@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build static site from db/topo.db → docs/"""
+"""Build the static site into docs/ from references/HDM_<version>.xml (what exists)
+and db/topo.db (what is said about it)."""
 import json
 import re
 import shutil
@@ -82,9 +83,8 @@ def get_extraction_rule(conn, scale, subtype_id):
 
 def get_xml_subtypes(hdm_root) -> dict[str, list[tuple[str, str]]]:
     """Authoritative (fcode, subtype_name) pairs per HDM FC, straight from the
-    geodatabase schema export — not the subtypes DB table, which still carries
-    historical/harmonization-era entries that never made it into (or were later
-    dropped from) the actual HDM schema."""
+    geodatabase schema export. fcode is None when the XML gives the subtype no
+    f_code default."""
     result: dict[str, list[tuple[str, str]]] = {}
     for element in hdm_root.iter("DataElement"):
         if element.find("ShapeType") is None:
@@ -198,8 +198,10 @@ def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dic
 
 
 def _subtype_matches(legacy_subtype, subtype_name) -> bool:
-    """Same matching rule legacy.html uses: exact (case-insensitive) name, or the
-    name with a trailing ' (annotation)' stripped."""
+    """Exact (case-insensitive) name, or the name with a trailing ' (annotation)'
+    stripped, e.g. "NamedLocationPoint (previously GroundSurfaceElementPoint)".
+    The annotation must be set off by a space: some real HDM names have the
+    parenthetical glued on (e.g. "ContourLine(Land)"), so the raw name is tried first."""
     raw = (legacy_subtype or "").strip().lower()
     if not raw:
         return False
@@ -250,7 +252,9 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 
     # The XML is authoritative for which subtypes exist; the DB subtypes table
     # only supplies supplementary annotations (remarks, extraction-rule linkage)
-    # when a matching row happens to exist.
+    # when a matching row happens to exist. fcode can be NULL in the XML (e.g.
+    # RouteP/RouteMarkerPoint), hence IS rather than =; sync_subtypes.py keeps
+    # fc_subtypes in step.
     subtypes = []
     for fcode, subtype_name in xml_subtypes:
         db_row = conn.execute(
@@ -354,21 +358,10 @@ def main():
     sidebar_items = get_sidebar_items(conn, hdm_names)
     write_nav_data(sidebar_items, OUT_DIR)
 
-    def scale_count(scale):
-        return conn.execute(
-            "SELECT COUNT(*) FROM fc_membership WHERE scale=?", (scale,)
-        ).fetchone()[0]
-
-    counts = {
-        "hdm": len(hdm_names),
-        "src_10k": scale_count("10k"),
-        "src_50k": scale_count("50k"),
-    }
-
     # index.html
     tmpl = env.get_template("index.html")
     (OUT_DIR / "index.html").write_text(
-        tmpl.render(counts=counts, active=None, static_prefix=""),
+        tmpl.render(active=None, static_prefix=""),
         encoding="utf-8",
     )
     print("Built index.html")
@@ -382,29 +375,15 @@ def main():
         cleaned = re.sub(r"\[.*?\]", "", fc_hdm)
         return [t for t in cleaned.split() if t in hdm_names]
 
-    xml_names_by_fc = {
-        fc: {(name or "").strip().lower() for _, name in pairs}
-        for fc, pairs in xml_subtypes_by_fc.items()
-    }
-
     def is_real_xml_subtype(target, fcsubtype):
         """Keep legacy rows whose subtype name matches a subtype that actually
         exists in the HDM XML for the target FC — the mapping sheet carries
         some outdated/renamed/stub entries that never made it in. Rows with no
-        subtype claimed at all (FC-level only mapping) always pass through.
-
-        A trailing "(...)" is only an annotation to strip (e.g. "NamedLocationPoint
-        (previously GroundSurfaceElementPoint)") when it's set off by a space —
-        some real HDM subtype names have the parenthetical glued directly onto the
-        name itself (e.g. "ContourLine(Land)"), so try the raw name first."""
-        raw = (fcsubtype or "").strip().lower()
-        if not raw:
+        subtype claimed at all (FC-level only mapping) always pass through."""
+        if not (fcsubtype or "").strip():
             return True
-        xml_names = xml_names_by_fc.get(target, set())
-        if raw in xml_names:
-            return True
-        stripped = re.sub(r"\s+\(.*?\)\s*$", "", raw)
-        return stripped in xml_names
+        return any(_subtype_matches(fcsubtype, name)
+                   for _, name in xml_subtypes_by_fc.get(target, []))
 
     legacy_by_hdm: dict[str, list[dict]] = {}
     for r in conn.execute(
@@ -433,10 +412,9 @@ def main():
         "SELECT id, canonical_name FROM feature_classes ORDER BY canonical_name"
     ).fetchall()
     rows_by_name = {row["canonical_name"]: row for row in all_fcs}
-    page_names = hdm_names
     generated_pages = set()
-    for name in sorted(page_names):
-        fc_row = rows_by_name.get(name, {"id": None, "canonical_name": name})
+    for name in sorted(hdm_names):
+        fc_row = rows_by_name[name]
         fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []), legacy_by_hdm.get(name, []), xml_fields_by_fc.get(name, []))
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
@@ -448,14 +426,6 @@ def main():
         page.write_text(re.sub(r"^[ \t]+$", "", html, flags=re.MULTILINE), encoding="utf-8")
         generated_pages.add(page)
         print(f"  Built fc/{safe}.html")
-
-    # wip.html
-    wip_tmpl = env.get_template("wip.html")
-    (OUT_DIR / "wip.html").write_text(
-        wip_tmpl.render(active=None, static_prefix=""),
-        encoding="utf-8",
-    )
-    print("Built wip.html")
 
     # static assets
     shutil.copy(STATIC_DIR / "style.css",    OUT_DIR / "static" / "style.css")

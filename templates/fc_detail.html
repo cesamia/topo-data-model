@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ fc.canonical_name }} — Schema Harmonization{% endblock %}
+{% block title %}{{ fc.canonical_name }} — HDM{% endblock %}
 
 {% block content %}
 <div class="detail-wrap mx-auto" style="max-width:1100px">
@@ -29,7 +29,7 @@
           {% set has_10k = st.legacy | selectattr('label_10k') | list | length > 0 %}
           {% set needs_10k = (not st.legacy) and st.tms_action and ('10k' in st.tms_action|lower) and (st.tms_action|lower).startswith(('add','edit','check')) %}
           <tr>
-            <td><code class="fcode">{{ st.fcode }}</code></td>
+            <td>{% if st.fcode %}<code class="fcode">{{ st.fcode }}</code>{% else %}<span class="text-muted">—</span>{% endif %}</td>
             <td class="font-monospace" style="font-size:12px">{{ st.subtype_name }}</td>
             <td class="eg-cell">
               {% if rule and rule.definition %}
@@ -109,7 +109,7 @@
         <tbody>
           {% for st in remarked %}
           <tr>
-            <td><code class="fcode">{{ st.fcode }}</code></td>
+            <td>{% if st.fcode %}<code class="fcode">{{ st.fcode }}</code>{% else %}<span class="text-muted">—</span>{% endif %}</td>
             <td class="font-monospace" style="font-size:12px">{{ st.subtype_name }}</td>
             <td class="text-muted rem-td">{{ st.remarks }}</td>
           </tr>
@@ -140,7 +140,7 @@
           {% for st in fc.subtypes %}
           {% if st.rule_10k or st.rule_50k %}
           <tr>
-            <td><code class="fcode">{{ st.fcode }}</code></td>
+            <td>{% if st.fcode %}<code class="fcode">{{ st.fcode }}</code>{% else %}<span class="text-muted">—</span>{% endif %}</td>
             <td class="font-monospace" style="font-size:12px">{{ st.subtype_name }}</td>
             <td class="eg-cell">
               {% if st.rule_10k and st.rule_10k.extraction_guide %}

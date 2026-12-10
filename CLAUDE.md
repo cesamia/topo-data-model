@@ -84,9 +84,11 @@ Add the new export as `references/HDM_<version>.xml` (build.py uses the newest v
 ### Legacy mapping sheet updated (`temp/Copy of FeatureMapping...csv`)
 (Also refreshes the Legacy column on every FC page's Definitions card.)
 1. Run `python import_legacy_mapping.py` (drops and reimports the whole
-   `legacy_mapping` table from the CSV — wipes any one-off manual corrections
-   made directly in that table, e.g. `fcsubtype_10k` overrides; reapply those
-   in the script's `SUBTYPE_10K_OVERRIDES` dict if needed)
+   `legacy_mapping` table from the CSV — wipes any manual edits made directly
+   in that table. Persistent fixes belong in the `legacy_subtype_overrides`
+   table instead: one row per `(fcode, csv_fcsubtype)` as it appears in the CSV;
+   `corrected_fcsubtype` replaces the subtype name, `subtype_10k_label` sets the
+   10k subtype shown (`''` = "confirmed no 10k subtype", NULL = no override))
 2. Run `python build.py`
 3. Commit: `import_legacy_mapping.py` + `db/topo.db` + `docs/`
 
@@ -138,13 +140,12 @@ no script for this — it's reviewed and corrected by hand. Then:
 ### `db/topo.db` tables
 Everything FC-specific hangs off `feature_classes` via an `fc_id` FK
 (`ON DELETE CASCADE`; scripts must run `PRAGMA foreign_keys=ON`), and there is
-one `fc_*` table per card on the FC detail page. Schema was reorganized by
-`migrate_card_tables.py` (one-off, kept for reference — do not re-run).
+one `fc_*` table per card on the FC detail page.
 
 | Table | Card / purpose |
 |-------|----------------|
 | `feature_classes` | Hub. One row per FC; `canonical_name` is unique; `kind` = `hdm` (in the XML, gets a page) or `legacy` (stub only referenced by lineage/legacy mapping) |
-| `fc_subtypes` | Subtype list per FC (`fcode`, `subtype_name`, `tms_action`) — **manually synced to the XML** (see warning above) |
+| `fc_subtypes` | Subtype list per FC (`fcode`, `subtype_name`, `tms_action`) — **manually synced to the XML** (see warning above). |
 | `fc_definitions` | **Definitions** card — per `(subtype_id, scale)`: `definition`, `capture_conditions`. The card's **Legacy column is not stored here** — `build.py` computes it from `legacy_mapping` (same rows/matching as `legacy.html`), so editing the mapping updates both pages |
 | `fc_extraction_guides` | **Extraction Guide** card — per `(subtype_id, scale)`: `extraction_guide`, `page_ref` |
 | `fc_remarks` | **Additional Remarks** card (currently hidden) — per subtype |
@@ -155,11 +156,9 @@ one `fc_*` table per card on the FC detail page. Schema was reorganized by
 | `archived_extraction_rules` | 24 old extraction rules that were never linked to a subtype (never displayed). Kept for reference; link to a subtype and move into `fc_definitions`/`fc_extraction_guides` if they should show |
 
 ## Known pending work
-- **Fields and Domains**: still placeholder buttons linking to `wip.html`. The
-  XML has a top-level `<Domains>` block (310 domain definitions: ~300
-  CodedValueDomain + 10 RangeDomain) and per-subtype field defaults — not yet
-  wired into the site. Needs a design decision (new card vs. separate page)
-  before implementing.
+- **Fields / Domains**: the Fields card (fields + coded-value/range domains) is
+  built from the XML. Still open: `fc_field_remarks` is empty (Remarks column
+  always "—"), and the DB-backed Domain Comparison card only exists for BuildA/BFC.
 
 ## After any change — always end with
 ```
