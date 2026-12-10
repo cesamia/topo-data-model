@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Legacy mappings — HDM{% endblock %}
+{% import "_legacy.html" as L %}
 {% block content %}
 <div class="detail-wrap mx-auto" style="max-width:1200px">
   <h1 class="h4 mb-3">Legacy mappings</h1>
@@ -14,48 +15,35 @@
     <table class="table table-sm table-hover sh-table mb-0">
       <thead>
         <tr>
-          <th scope="col">HDM/Subtype</th>
-          <th scope="col">FCODE</th>
+          <th scope="col" style="width:22%">HDM/Subtype</th>
+          <th scope="col" style="width:70px">FCODE</th>
           <th scope="col">1:10K FC/Subtype</th>
           <th scope="col">1:50K FC/Subtype</th>
+          <th scope="col" style="width:26%">Remarks</th>
         </tr>
       </thead>
       <tbody id="mappingRows">
         {% for group in legacy_groups -%}
         {% set href = 'fc/' ~ (group.hdm_fc | replace('/', '_')) ~ '.html' -%}
-        {% if group.rows %}
         {% for row in group.rows -%}
-        <tr data-search="{{ ([group.hdm_fc, row.fcode, row.fcsubtype, row.fc_10k, row.fc_50k] | select | join(' ')) | lower }}">
+        {% set src10 = row.sources | selectattr('scale', 'equalto', '10k') | list %}
+        {% set src50 = row.sources | selectattr('scale', 'equalto', '50k') | list %}
+        <tr data-search="{{ ([group.hdm_fc, row.fcode, row.subtype_name] + (row.sources | map(attribute='label') | list)) | select | join(' ') | lower }}">
           <td>
             <a href="{{ href }}">{{ group.hdm_fc }}</a>
-            {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
+            {% if row.subtype_name %}<div class="small text-muted">{{ row.subtype_name }}</div>
+            {% elif group.rows | length > 1 %}<div class="small text-muted fst-italic">(Subtype not specified)</div>{% endif %}
           </td>
           <td>{{ row.fcode or '—' }}</td>
           <td>
-            {% if row.fc_10k %}
-              <div>{{ row.fc_10k }}</div>
-              {% set sub10 = row.fcsubtype_10k if row.fcsubtype_10k is not none else row.fcsubtype %}
-              {% if sub10 and not row.fc_10k.startswith('(') %}<div class="small text-muted">{{ sub10 }}</div>{% endif %}
-            {% else %}
-              <span class="text-muted">No equivalent</span>
-            {% endif %}
+            {% for s in src10 %}{{ L.source(s, pill=false) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
           </td>
           <td>
-            {% if row.fc_50k %}
-              <div>{{ row.fc_50k }}</div>
-              {% if row.fcsubtype %}<div class="small text-muted">{{ row.fcsubtype }}</div>{% endif %}
-            {% else %}
-              <span class="text-muted">No equivalent</span>
-            {% endif %}
+            {% for s in src50 %}{{ L.source(s, pill=false) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
           </td>
+          <td class="small text-muted">{{ L.remarks(row.sources) }}</td>
         </tr>
         {% endfor -%}
-        {% else %}
-        <tr data-search="{{ group.hdm_fc | lower }}">
-          <td><a href="{{ href }}">{{ group.hdm_fc }}</a></td>
-          <td colspan="3" class="text-muted">No legacy source recorded</td>
-        </tr>
-        {% endif %}
         {% endfor -%}
       </tbody>
     </table>

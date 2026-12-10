@@ -32,37 +32,6 @@ OUT_DIR = Path("docs")
 STATIC_DIR = Path("static")
 
 
-def get_sidebar_items(conn: sqlite3.Connection, hdm_names: set[str]) -> list[dict]:
-    items = [
-        {
-            "canonical_name": name,
-            "display_name": name,
-            "scale": "hdm",
-        }
-        for name in sorted(hdm_names, key=str.casefold)
-    ]
-    for scale in ("10k", "50k"):
-        rows = conn.execute(
-            """
-            SELECT fc.canonical_name, m.display_name
-              FROM fc_membership m
-              JOIN feature_classes fc ON fc.id = m.fc_id
-             WHERE m.scale = ?
-             ORDER BY m.display_name COLLATE NOCASE
-            """,
-            (scale,),
-        ).fetchall()
-        for r in rows:
-            items.append(
-                {
-                    "canonical_name": r["canonical_name"],
-                    "display_name":   r["display_name"],
-                    "scale":          scale,
-                }
-            )
-    return items
-
-
 def get_extraction_rule(conn, scale, subtype_id):
     """One scale's Definitions + Extraction Guide rows for a subtype, merged into
     one dict. Keyed by subtype_id (not fcode/name text, which can collide when
@@ -197,58 +166,24 @@ def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dic
     return result
 
 
-def _subtype_matches(legacy_subtype, subtype_name) -> bool:
-    """Exact (case-insensitive) name, or the name with a trailing ' (annotation)'
-    stripped, e.g. "NamedLocationPoint (previously GroundSurfaceElementPoint)".
-    The annotation must be set off by a space: some real HDM names have the
-    parenthetical glued on (e.g. "ContourLine(Land)"), so the raw name is tried first."""
-    raw = (legacy_subtype or "").strip().lower()
-    if not raw:
-        return False
-    target = (subtype_name or "").strip().lower()
-    return raw == target or re.sub(r"\s+\(.*?\)\s*$", "", raw) == target
-
-
-def legacy_sources_for_subtype(legacy_rows: list[dict], subtype_name: str) -> list[dict]:
-    """Legacy 10k/50k source labels for one HDM subtype, straight from legacy_mapping
-    (the authoritative sheet). Mirrors how legacy.html renders each row; duplicates
-    collapse so an FC mapped from several rows doesn't repeat a label."""
-    out, seen = [], set()
-    for r in legacy_rows:
-        if not _subtype_matches(r.get("fcsubtype"), subtype_name):
-            continue
-        fc10 = r.get("fc_10k")
-        sub10 = r["fcsubtype_10k"] if r.get("fcsubtype_10k") is not None else r.get("fcsubtype")
-        label10 = None
-        if fc10:
-            label10 = fc10 if (not sub10 or fc10.startswith("(")) else f"{fc10}/{sub10}"
-        fc50 = r.get("fc_50k")
-        label50 = f"{fc50}/{r['fcsubtype']}" if fc50 and r.get("fcsubtype") else fc50
-        key = (label10, label50)
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({"label_10k": label10, "label_50k": label50})
+def get_legacy_sources(conn: sqlite3.Connection) -> dict[int, dict]:
+    """legacy_sources as {fc_id: {subtype_id: [source, ...]}}. subtype_id None means
+    mapped to the FC as a whole. Rows with fc_id NULL (dropped from HDM) aren't
+    shown on the site. Linked by FK, so there is no name matching here."""
+    out: dict[int, dict] = {}
+    for r in conn.execute(
+        "SELECT scale, legacy_fc, legacy_subtype, legacy_condition, fc_id, subtype_id,"
+        "       hdm_condition, remarks"
+        "  FROM legacy_sources WHERE fc_id IS NOT NULL ORDER BY sort_order"
+    ):
+        src = dict(r)
+        src["label"] = f"{src['legacy_fc']}/{src['legacy_subtype']}" if src["legacy_subtype"] else src["legacy_fc"]
+        out.setdefault(src["fc_id"], {}).setdefault(src["subtype_id"], []).append(src)
     return out
 
 
-def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy_rows: list[dict], xml_fields: list[dict]) -> dict:
+def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str, str]], legacy: dict, xml_fields: list[dict]) -> dict:
     fid = fc_row["id"]
-
-    # Lineage from fc_membership
-    sources_10k = [r[0] for r in conn.execute(
-        "SELECT display_name FROM fc_membership WHERE fc_id=? AND scale='10k'", (fid,)
-    ).fetchall()]
-    sources_50k = [r[0] for r in conn.execute(
-        "SELECT display_name FROM fc_membership WHERE fc_id=? AND scale='50k'", (fid,)
-    ).fetchall()]
-
-    # For FCs with no subtypes at all, fall back to legacy_mapping (same source
-    # as legacy.html) since fc_membership doesn't always have a matching row.
-    if not sources_10k:
-        sources_10k = [r["fc_10k"] for r in legacy_rows if r.get("fc_10k") and not r.get("fcsubtype")]
-    if not sources_50k:
-        sources_50k = [r["fc_50k"] for r in legacy_rows if r.get("fc_50k") and not r.get("fcsubtype")]
 
     # The XML is authoritative for which subtypes exist; the DB subtypes table
     # only supplies supplementary annotations (remarks, extraction-rule linkage)
@@ -272,7 +207,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         })
 
     for st in subtypes:
-        st["legacy"] = legacy_sources_for_subtype(legacy_rows, st["subtype_name"])
+        st["legacy"] = legacy.get(st["id"], []) if st["id"] else []
         st["rule_10k"] = get_extraction_rule(conn, "10k", st["id"])
         st["rule_50k"] = get_extraction_rule(conn, "50k", st["id"])
 
@@ -296,8 +231,8 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 
     return {
         "canonical_name": fc_row["canonical_name"],
-        "sources_10k": sources_10k,
-        "sources_50k": sources_50k,
+        # Sources mapped to the FC without a specific subtype
+        "fc_level_legacy": legacy.get(None, []),
         "subtypes": subtypes,
         "domains": domains,
         "fields": fields,
@@ -306,23 +241,24 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
 
 # ── Nav data ──────────────────────────────────────────────────────────────────
 
-def write_nav_data(sidebar_items: list[dict], out_dir: Path) -> None:
-    legacy_10k_by_hdm: dict[str, list[str]] = {}
-    for item in sidebar_items:
-        if item["scale"] == "10k":
-            legacy_10k_by_hdm.setdefault(item["canonical_name"], []).append(item["display_name"])
-
-    items = []
-    for item in sidebar_items:
-        if item["scale"] != "hdm":
-            continue
-        legacy_10k = legacy_10k_by_hdm.get(item["canonical_name"], [])
-        items.append({
-            "name":      " ".join([item["display_name"], *legacy_10k]).lower(),
-            "display":   item["display_name"],
-            "canonical": item["canonical_name"],
-            "legacy10k": legacy_10k,
-        })
+def write_nav_data(conn: sqlite3.Connection, hdm_names: set[str], out_dir: Path) -> None:
+    """Sidebar list; search matches the HDM name and any 1:10k source FC name."""
+    legacy_10k: dict[str, list[str]] = {}
+    for name, legacy_fc in conn.execute(
+        "SELECT DISTINCT fc.canonical_name, s.legacy_fc FROM legacy_sources s"
+        "  JOIN feature_classes fc ON fc.id = s.fc_id"
+        " WHERE s.scale = '10k' ORDER BY s.legacy_fc COLLATE NOCASE"
+    ):
+        legacy_10k.setdefault(name, []).append(legacy_fc)
+    items = [
+        {
+            "name":      " ".join([name, *legacy_10k.get(name, [])]).lower(),
+            "display":   name,
+            "canonical": name,
+            "legacy10k": legacy_10k.get(name, []),
+        }
+        for name in sorted(hdm_names, key=str.casefold)
+    ]
     js = "const NAV_DATA = " + json.dumps(items, ensure_ascii=False) + ";\n"
     (out_dir / "static" / "nav-data.js").write_text(js, encoding="utf-8")
     print("Built static/nav-data.js")
@@ -355,8 +291,7 @@ def main():
         print("  -> run: python sync_subtypes.py --fix\n")
     xml_domains = get_xml_domains(definition)
     xml_fields_by_fc = get_xml_fields(definition, xml_domains)
-    sidebar_items = get_sidebar_items(conn, hdm_names)
-    write_nav_data(sidebar_items, OUT_DIR)
+    write_nav_data(conn, hdm_names, OUT_DIR)
 
     # index.html
     tmpl = env.get_template("index.html")
@@ -366,56 +301,17 @@ def main():
     )
     print("Built index.html")
 
-    def parse_hdm_targets(fc_hdm):
-        """fc_hdm may be '-' (dropped from HDM), a single name, or several
-        names with bracketed annotations (e.g. 'LandmrkA [Subtypes 4,5,8]').
-        Only returns names that still exist in the current HDM schema."""
-        if not fc_hdm or fc_hdm == "-":
-            return []
-        cleaned = re.sub(r"\[.*?\]", "", fc_hdm)
-        return [t for t in cleaned.split() if t in hdm_names]
-
-    def is_real_xml_subtype(target, fcsubtype):
-        """Keep legacy rows whose subtype name matches a subtype that actually
-        exists in the HDM XML for the target FC — the mapping sheet carries
-        some outdated/renamed/stub entries that never made it in. Rows with no
-        subtype claimed at all (FC-level only mapping) always pass through."""
-        if not (fcsubtype or "").strip():
-            return True
-        return any(_subtype_matches(fcsubtype, name)
-                   for _, name in xml_subtypes_by_fc.get(target, []))
-
-    legacy_by_hdm: dict[str, list[dict]] = {}
-    for r in conn.execute(
-        "SELECT fcode, fcsubtype, fcsubtype_10k, fc_10k, fc_50k, fc_hdm, hdm_action, notes"
-        " FROM legacy_mapping ORDER BY sort_order"
-    ):
-        row = dict(r)
-        for target in parse_hdm_targets(row["fc_hdm"]):
-            if is_real_xml_subtype(target, row["fcsubtype"]):
-                legacy_by_hdm.setdefault(target, []).append(row)
-
-    legacy_groups = [
-        {"hdm_fc": name, "rows": legacy_by_hdm.get(name, [])}
-        for name in sorted(hdm_names, key=str.casefold)
-    ]
-    (OUT_DIR / "legacy.html").write_text(
-        env.get_template("legacy.html").render(
-            legacy_groups=legacy_groups, legacy_page=True, static_prefix=""
-        ),
-        encoding="utf-8",
-    )
-
     # fc/*.html
     detail_tmpl = env.get_template("fc_detail.html")
-    all_fcs = conn.execute(
-        "SELECT id, canonical_name FROM feature_classes ORDER BY canonical_name"
-    ).fetchall()
-    rows_by_name = {row["canonical_name"]: row for row in all_fcs}
+    fc_ids = {r["canonical_name"]: r["id"] for r in conn.execute("SELECT id, canonical_name FROM feature_classes")}
+    legacy_by_fc = get_legacy_sources(conn)
+    fc_details = {}
     generated_pages = set()
     for name in sorted(hdm_names):
-        fc_row = rows_by_name[name]
-        fc = get_fc_detail(conn, fc_row, xml_subtypes_by_fc.get(name, []), legacy_by_hdm.get(name, []), xml_fields_by_fc.get(name, []))
+        fc = get_fc_detail(conn, {"id": fc_ids[name], "canonical_name": name},
+                           xml_subtypes_by_fc.get(name, []), legacy_by_fc.get(fc_ids[name], {}),
+                           xml_fields_by_fc.get(name, []))
+        fc_details[name] = fc
         safe = fc["canonical_name"].replace("/", "_")
         html = detail_tmpl.render(
             fc=fc,
@@ -426,6 +322,23 @@ def main():
         page.write_text(re.sub(r"^[ \t]+$", "", html, flags=re.MULTILINE), encoding="utf-8")
         generated_pages.add(page)
         print(f"  Built fc/{safe}.html")
+
+    # legacy.html — one row per XML subtype (plus FC-level sources), same data as the FC pages
+    legacy_groups = []
+    for name in sorted(hdm_names, key=str.casefold):
+        fc = fc_details[name]
+        rows = [{"fcode": st["fcode"], "subtype_name": st["subtype_name"], "sources": st["legacy"]}
+                for st in fc["subtypes"]]
+        if fc["fc_level_legacy"] or not rows:
+            rows.append({"fcode": None, "subtype_name": None, "sources": fc["fc_level_legacy"]})
+        legacy_groups.append({"hdm_fc": name, "rows": rows})
+    (OUT_DIR / "legacy.html").write_text(
+        env.get_template("legacy.html").render(
+            legacy_groups=legacy_groups, legacy_page=True, static_prefix=""
+        ),
+        encoding="utf-8",
+    )
+    print("Built legacy.html")
 
     # static assets
     shutil.copy(STATIC_DIR / "style.css",    OUT_DIR / "static" / "style.css")

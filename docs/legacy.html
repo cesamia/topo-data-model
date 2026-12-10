@@ -52,1162 +52,1015 @@
     <table class="table table-sm table-hover sh-table mb-0">
       <thead>
         <tr>
-          <th scope="col">HDM/Subtype</th>
-          <th scope="col">FCODE</th>
+          <th scope="col" style="width:22%">HDM/Subtype</th>
+          <th scope="col" style="width:70px">FCODE</th>
           <th scope="col">1:10K FC/Subtype</th>
           <th scope="col">1:50K FC/Subtype</th>
+          <th scope="col" style="width:26%">Remarks</th>
         </tr>
       </thead>
       <tbody id="mappingRows">
         
-        <tr data-search="aerofaca gb005 airportairfieldarea aerofaca">
+        
+        <tr data-search="aerofaca gb005 airportairfieldarea aerofaca/airportairfieldarea">
           <td>
             <a href="fc/AerofacA.html">AerofacA</a>
             <div class="small text-muted">AirportAirfieldArea</div>
+            
           </td>
           <td>GB005</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>AerofacA</div>
-              <div class="small text-muted">AirportAirfieldArea</div>
-            
+            <div class="legacy-src">AerofacA/AirportAirfieldArea</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k AirportAirfield_A is not mapped here: 1:10k only captures the runway, so it maps to RunwayA/RunwayArea.</div></td>
         </tr>
-        <tr data-search="aerofaca gb035 heliportarea aerofaca">
+        
+        
+        <tr data-search="aerofaca gb035 heliportarea aerofaca/heliportarea">
           <td>
             <a href="fc/AerofacA.html">AerofacA</a>
             <div class="small text-muted">HeliportArea</div>
+            
           </td>
           <td>GB035</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>AerofacA</div>
-              <div class="small text-muted">HeliportArea</div>
-            
+            <div class="legacy-src">AerofacA/HeliportArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="aerofacp gb005 airportairfieldpoint (mixed in building_p: bfc = 129 &#34;airport terminal&#34;) aerofacp">
+        <tr data-search="aerofacp gb005 airportairfieldpoint building_p aerofacp/airportairfieldpoint">
           <td>
             <a href="fc/AerofacP.html">AerofacP</a>
             <div class="small text-muted">AirportAirfieldPoint</div>
+            
           </td>
           <td>GB005</td>
           <td>
-            
-              <div>(Mixed in Building_P: BFC = 129 &#34;Airport Terminal&#34;)</div>
-              
-              
-            
+            <div class="legacy-src">Building_P<div class="legacy-cond">where BFC = 129 (Airport Terminal)</div></div>
           </td>
           <td>
-            
-              <div>AerofacP</div>
-              <div class="small text-muted">AirportAirfieldPoint</div>
-            
+            <div class="legacy-src">AerofacP/AirportAirfieldPoint</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">In 1:10k, airport points were captured as buildings, so they were loaded to BuildP, not here.</div></td>
         </tr>
-        <tr data-search="aerofacp gb035 heliportpoint heliport_p aerofacp">
+        
+        
+        <tr data-search="aerofacp gb035 heliportpoint heliport_p/heliportpoint aerofacp/heliportpoint">
           <td>
             <a href="fc/AerofacP.html">AerofacP</a>
             <div class="small text-muted">HeliportPoint</div>
+            
           </td>
           <td>GB035</td>
           <td>
-            
-              <div>Heliport_P</div>
-              
-              <div class="small text-muted">HeliportPoint</div>
-            
+            <div class="legacy-src">Heliport_P/HeliportPoint</div>
           </td>
           <td>
-            
-              <div>AerofacP</div>
-              <div class="small text-muted">HeliportPoint</div>
-            
+            <div class="legacy-src">AerofacP/HeliportPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="aquedctc bh010 aqueductpoint aquedctc">
+        <tr data-search="aquedctc bh010 aqueductpoint aquedctc/aqueductpoint">
           <td>
             <a href="fc/AquedctC.html">AquedctC</a>
             <div class="small text-muted">AqueductPoint</div>
+            
           </td>
           <td>BH010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>AquedctC</div>
-              <div class="small text-muted">AqueductPoint</div>
-            
+            <div class="legacy-src">AquedctC/AqueductPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="aquedctl bh010 aqueductline aquedctl">
+        <tr data-search="aquedctl bh010 aqueductline aquedctl/aqueductline">
           <td>
             <a href="fc/AquedctL.html">AquedctL</a>
             <div class="small text-muted">AqueductLine</div>
+            
           </td>
           <td>BH010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>AquedctL</div>
-              <div class="small text-muted">AqueductLine</div>
-            
+            <div class="legacy-src">AquedctL/AqueductLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="barrierl al070 fenceline fence_l barrierl">
+        <tr data-search="barrierl al070 fenceline fence_l/fenceline barrierl/fenceline">
           <td>
             <a href="fc/BarrierL.html">BarrierL</a>
             <div class="small text-muted">FenceLine</div>
+            
           </td>
           <td>AL070</td>
           <td>
-            
-              <div>Fence_L</div>
-              
-              <div class="small text-muted">FenceLine</div>
-            
+            <div class="legacy-src">Fence_L/FenceLine</div>
           </td>
           <td>
-            
-              <div>BarrierL</div>
-              <div class="small text-muted">FenceLine</div>
-            
+            <div class="legacy-src">BarrierL/FenceLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="bluffl db010 bluffcliffescarpmentline bluffl">
+        <tr data-search="barrierl ap040 gateline">
+          <td>
+            <a href="fc/BarrierL.html">BarrierL</a>
+            <div class="small text-muted">GateLine</div>
+            
+          </td>
+          <td>AP040</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="barrierl ap041 barrierline">
+          <td>
+            <a href="fc/BarrierL.html">BarrierL</a>
+            <div class="small text-muted">BarrierLine</div>
+            
+          </td>
+          <td>AP041</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="barrierl trans_l">
+          <td>
+            <a href="fc/BarrierL.html">BarrierL</a>
+            <div class="small text-muted fst-italic">(Subtype not specified)</div>
+          </td>
+          <td>—</td>
+          <td>
+            <div class="legacy-src">Trans_L</div>
+          </td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="bluffl db010 bluffcliffescarpmentline bluffl/bluffcliffescarpmentline">
           <td>
             <a href="fc/BluffL.html">BluffL</a>
             <div class="small text-muted">BluffCliffEscarpmentLine</div>
+            
           </td>
           <td>DB010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>BluffL</div>
-              <div class="small text-muted">BluffCliffEscarpmentLine</div>
-            
+            <div class="legacy-src">BluffL/BluffCliffEscarpmentLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="bndvoida zd020 voidcollectionarea cloud_a bndvoida">
+        <tr data-search="bndvoida zd020 voidcollectionarea cloud_a/voidcollectionarea bndvoida/voidcollectionarea">
           <td>
             <a href="fc/BndvoidA.html">BndvoidA</a>
             <div class="small text-muted">VoidCollectionArea</div>
+            
           </td>
           <td>ZD020</td>
           <td>
-            
-              <div>Cloud_A</div>
-              
-              <div class="small text-muted">VoidCollectionArea</div>
-            
+            <div class="legacy-src">Cloud_A/VoidCollectionArea</div>
           </td>
           <td>
-            
-              <div>BndvoidA</div>
-              <div class="small text-muted">VoidCollectionArea</div>
-            
+            <div class="legacy-src">BndvoidA/VoidCollectionArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="bridgec aq040 bridgeoverpassviaductnodepoint bridge_p bridgec">
+        <tr data-search="bridgec aq040 bridgeoverpassviaductnodepoint bridge_p/bridgeoverpassviaductnodepoint bridgec/bridgeoverpassviaductnodepoint">
           <td>
             <a href="fc/BridgeC.html">BridgeC</a>
             <div class="small text-muted">BridgeOverpassViaductNodePoint</div>
+            
           </td>
           <td>AQ040</td>
           <td>
-            
-              <div>Bridge_P</div>
-              
-              <div class="small text-muted">BridgeOverpassViaductNodePoint</div>
-            
+            <div class="legacy-src">Bridge_P/BridgeOverpassViaductNodePoint</div>
           </td>
           <td>
-            
-              <div>BridgeC</div>
-              <div class="small text-muted">BridgeOverpassViaductNodePoint</div>
-            
+            <div class="legacy-src">BridgeC/BridgeOverpassViaductNodePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="bridgel aq040 bridgeoverpassviaductline bridge_l bridgel">
+        <tr data-search="bridgel aq040 bridgeoverpassviaductline bridge_l/bridgeoverpassviaductline bridgel/bridgeoverpassviaductline">
           <td>
             <a href="fc/BridgeL.html">BridgeL</a>
             <div class="small text-muted">BridgeOverpassViaductLine</div>
+            
           </td>
           <td>AQ040</td>
           <td>
-            
-              <div>Bridge_L</div>
-              
-              <div class="small text-muted">BridgeOverpassViaductLine</div>
-            
+            <div class="legacy-src">Bridge_L/BridgeOverpassViaductLine</div>
           </td>
           <td>
-            
-              <div>BridgeL</div>
-              <div class="small text-muted">BridgeOverpassViaductLine</div>
-            
+            <div class="legacy-src">BridgeL/BridgeOverpassViaductLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="builda al015 buildingarea building_a builda">
+        <tr data-search="builda al015 buildingarea building_a/buildingarea builda/buildingarea">
           <td>
             <a href="fc/BuildA.html">BuildA</a>
             <div class="small text-muted">BuildingArea</div>
+            
           </td>
           <td>AL015</td>
           <td>
-            
-              <div>Building_A</div>
-              
-              <div class="small text-muted">BuildingArea</div>
-            
+            <div class="legacy-src">Building_A/BuildingArea</div>
           </td>
           <td>
-            
-              <div>BuildA</div>
-              <div class="small text-muted">BuildingArea</div>
-            
+            <div class="legacy-src">BuildA/BuildingArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="buildl al015 buildingline buildl">
+        <tr data-search="buildl al015 buildingline buildl/buildingline">
           <td>
             <a href="fc/BuildL.html">BuildL</a>
             <div class="small text-muted">BuildingLine</div>
+            
           </td>
           <td>AL015</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>BuildL</div>
-              <div class="small text-muted">BuildingLine</div>
-            
+            <div class="legacy-src">BuildL/BuildingLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="buildp al015 buildingpoint building_p buildp">
+        <tr data-search="buildp al015 buildingpoint building_p/buildingpoint buildp/buildingpoint">
           <td>
             <a href="fc/BuildP.html">BuildP</a>
             <div class="small text-muted">BuildingPoint</div>
+            
           </td>
           <td>AL015</td>
           <td>
-            
-              <div>Building_P</div>
-              
-              <div class="small text-muted">BuildingPoint</div>
-            
+            <div class="legacy-src">Building_P/BuildingPoint</div>
           </td>
           <td>
-            
-              <div>BuildP</div>
-              <div class="small text-muted">BuildingPoint</div>
-            
+            <div class="legacy-src">BuildP/BuildingPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="builtupa al020 builtuparea builtupa">
+        <tr data-search="builtupa al020 builtuparea builtupa/builtuparea">
           <td>
             <a href="fc/BuiltupA.html">BuiltupA</a>
             <div class="small text-muted">BuiltUpArea</div>
+            
           </td>
           <td>AL020</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>BuiltupA</div>
-              <div class="small text-muted">BuiltUpArea</div>
-            
+            <div class="legacy-src">BuiltupA/BuiltUpArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="coasta ba020 foreshorearea coast_a coasta">
+        <tr data-search="coasta ba020 foreshorearea coast_a/foreshorearea coasta/foreshorearea">
           <td>
             <a href="fc/CoastA.html">CoastA</a>
             <div class="small text-muted">ForeshoreArea</div>
+            
           </td>
           <td>BA020</td>
           <td>
-            
-              <div>Coast_A</div>
-              
-              <div class="small text-muted">ForeshoreArea</div>
-            
+            <div class="legacy-src">Coast_A/ForeshoreArea</div>
           </td>
           <td>
-            
-              <div>CoastA</div>
-              <div class="small text-muted">ForeshoreArea</div>
-            
+            <div class="legacy-src">CoastA/ForeshoreArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="coasta ba040 waterarea coast_a coasta">
+        
+        
+        <tr data-search="coasta ba040 waterarea coast_a/waterarea coasta/waterarea">
           <td>
             <a href="fc/CoastA.html">CoastA</a>
             <div class="small text-muted">WaterArea</div>
+            
           </td>
           <td>BA040</td>
           <td>
-            
-              <div>Coast_A</div>
-              
-              <div class="small text-muted">WaterArea</div>
-            
+            <div class="legacy-src">Coast_A/WaterArea</div>
           </td>
           <td>
-            
-              <div>CoastA</div>
-              <div class="small text-muted">WaterArea</div>
-            
+            <div class="legacy-src">CoastA/WaterArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="coastl ba010 coastlineshoreline coast_l coastl">
+        <tr data-search="coastl ba010 coastlineshoreline coast_l/coastlineshoreline coastl/coastlineshoreline">
           <td>
             <a href="fc/CoastL.html">CoastL</a>
             <div class="small text-muted">CoastlineShoreline</div>
+            
           </td>
           <td>BA010</td>
           <td>
-            
-              <div>Coast_L</div>
-              
-              <div class="small text-muted">CoastlineShoreline</div>
-            
+            <div class="legacy-src">Coast_L/CoastlineShoreline</div>
           </td>
           <td>
-            
-              <div>CoastL</div>
-              <div class="small text-muted">CoastlineShoreline</div>
-            
+            <div class="legacy-src">CoastL/CoastlineShoreline</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="commp at080 communicationtowerpoint communicationtower_p commp">
-          <td>
-            <a href="fc/CommP.html">CommP</a>
-            <div class="small text-muted">CommunicationTowerPoint</div>
-          </td>
-          <td>AT080</td>
-          <td>
-            
-              <div>CommunicationTower_P</div>
-              
-              <div class="small text-muted">CommunicationTowerPoint</div>
-            
-          </td>
-          <td>
-            
-              <div>CommP</div>
-              <div class="small text-muted">CommunicationTowerPoint</div>
-            
-          </td>
-        </tr>
-        <tr data-search="commp at010 diskdishpoint commp">
+        <tr data-search="commp at010 diskdishpoint commp/diskdishpoint">
           <td>
             <a href="fc/CommP.html">CommP</a>
             <div class="small text-muted">DiskDishPoint</div>
+            
           </td>
           <td>AT010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>CommP</div>
-              <div class="small text-muted">DiskDishPoint</div>
-            
+            <div class="legacy-src">CommP/DiskDishPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="contourl ca010 contourline(land) contour_l contourl">
+        <tr data-search="commp at080 communicationtowerpoint communicationtower_p/communicationtowerpoint commp/communicationtowerpoint">
+          <td>
+            <a href="fc/CommP.html">CommP</a>
+            <div class="small text-muted">CommunicationTowerPoint</div>
+            
+          </td>
+          <td>AT080</td>
+          <td>
+            <div class="legacy-src">CommunicationTower_P/CommunicationTowerPoint</div>
+          </td>
+          <td>
+            <div class="legacy-src">CommP/CommunicationTowerPoint</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="contourl ca010 contourline(land) contour_l/contourline(land) contourl/contourline(land)">
           <td>
             <a href="fc/ContourL.html">ContourL</a>
             <div class="small text-muted">ContourLine(Land)</div>
+            
           </td>
           <td>CA010</td>
           <td>
-            
-              <div>Contour_L</div>
-              
-              <div class="small text-muted">ContourLine(Land)</div>
-            
+            <div class="legacy-src">Contour_L/ContourLine(Land)</div>
           </td>
           <td>
-            
-              <div>ContourL</div>
-              <div class="small text-muted">ContourLine(Land)</div>
-            
+            <div class="legacy-src">ContourL/ContourLine(Land)</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="cropa bh135 ricefieldarea crop_a cropa">
+        <tr data-search="cropa bh135 ricefieldarea crop_a/ricefieldarea cropa/ricefieldarea">
           <td>
             <a href="fc/CropA.html">CropA</a>
             <div class="small text-muted">RiceFieldArea</div>
+            
           </td>
           <td>BH135</td>
           <td>
-            
-              <div>Crop_A</div>
-              
-              <div class="small text-muted">RiceFieldArea</div>
-            
+            <div class="legacy-src">Crop_A/RiceFieldArea</div>
           </td>
           <td>
-            
-              <div>CropA</div>
-              <div class="small text-muted">RiceFieldArea</div>
-            
+            <div class="legacy-src">CropA/RiceFieldArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="cropa ea010 croplandarea crop_a cropa">
+        
+        
+        <tr data-search="cropa ea010 croplandarea crop_a/croplandarea cropa/croplandarea">
           <td>
             <a href="fc/CropA.html">CropA</a>
             <div class="small text-muted">CroplandArea</div>
+            
           </td>
           <td>EA010</td>
           <td>
-            
-              <div>Crop_A</div>
-              
-              <div class="small text-muted">CroplandArea</div>
-            
+            <div class="legacy-src">Crop_A/CroplandArea</div>
           </td>
           <td>
-            
-              <div>CropA</div>
-              <div class="small text-muted">CroplandArea</div>
-            
+            <div class="legacy-src">CropA/CroplandArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="culvertl aq065 culvertline (mixed in bridge_l - tagged as culvert in name/text attribute)">
+        <tr data-search="culvertl aq065 culvertline bridge_l culvert_l/culvertline">
           <td>
             <a href="fc/CulvertL.html">CulvertL</a>
             <div class="small text-muted">CulvertLine</div>
+            
           </td>
           <td>AQ065</td>
           <td>
-            
-              <div>(Mixed in Bridge_L - tagged as culvert in Name/Text Attribute)</div>
-              
-              
-            
+            <div class="legacy-src">Bridge_L<div class="legacy-cond">where tagged as culvert in Name/Text attribute</div></div><div class="legacy-src">Culvert_L/CulvertLine</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k culverts were mostly captured as bridges tagged &#34;culvert&#34;; separate them from Bridge_L.</div></td>
         </tr>
         
         
-        <tr data-search="dama bi020 damweirarea dama">
+        <tr data-search="dama bi020 damweirarea dama/damweirarea">
           <td>
             <a href="fc/DamA.html">DamA</a>
             <div class="small text-muted">DamWeirArea</div>
+            
           </td>
           <td>BI020</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DamA</div>
-              <div class="small text-muted">DamWeirArea</div>
-            
+            <div class="legacy-src">DamA/DamWeirArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="damc bi020 damweirpoint damc">
+        <tr data-search="damc bi020 damweirpoint damc/damweirpoint">
           <td>
             <a href="fc/DamC.html">DamC</a>
             <div class="small text-muted">DamWeirPoint</div>
+            
           </td>
           <td>BI020</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DamC</div>
-              <div class="small text-muted">DamWeirPoint</div>
-            
+            <div class="legacy-src">DamC/DamWeirPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="daml bi020 damsweirline dam_l daml">
+        <tr data-search="daml bi020 damsweirline dam_l/damsweirline daml/damsweirline">
           <td>
             <a href="fc/DamL.html">DamL</a>
             <div class="small text-muted">DamsWeirLine</div>
+            
           </td>
           <td>BI020</td>
           <td>
-            
-              <div>Dam_L</div>
-              
-              <div class="small text-muted">DamsWeirLine</div>
-            
+            <div class="legacy-src">Dam_L/DamsWeirLine</div>
           </td>
           <td>
-            
-              <div>DamL</div>
-              <div class="small text-muted">DamsWeirLine</div>
-            
+            <div class="legacy-src">DamL/DamsWeirLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="dangera bd100 pilepilingpostarea dangera">
+        <tr data-search="dangera bd100 pilepilingpostarea dangera/pilepilingpostarea">
           <td>
             <a href="fc/DangerA.html">DangerA</a>
             <div class="small text-muted">PilePilingPostArea</div>
+            
           </td>
           <td>BD100</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DangerA</div>
-              <div class="small text-muted">PilePilingPostArea</div>
-            
+            <div class="legacy-src">DangerA/PilePilingPostArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="dangera bd120 reefarea coralreef_a dangera">
+        
+        
+        <tr data-search="dangera bd120 reefarea coralreef_a/reefarea dangera/reefarea">
           <td>
             <a href="fc/DangerA.html">DangerA</a>
             <div class="small text-muted">ReefArea</div>
+            
           </td>
           <td>BD120</td>
           <td>
-            
-              <div>CoralReef_A</div>
-              
-              <div class="small text-muted">ReefArea</div>
-            
+            <div class="legacy-src">CoralReef_A/ReefArea</div>
           </td>
           <td>
-            
-              <div>DangerA</div>
-              <div class="small text-muted">ReefArea</div>
-            
+            <div class="legacy-src">DangerA/ReefArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="dangera bd130 rockarea dangera">
+        
+        
+        <tr data-search="dangera bd130 rockarea dangera/rockarea">
           <td>
             <a href="fc/DangerA.html">DangerA</a>
             <div class="small text-muted">RockArea</div>
+            
           </td>
           <td>BD130</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DangerA</div>
-              <div class="small text-muted">RockArea</div>
-            
+            <div class="legacy-src">DangerA/RockArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
+        
+        
         <tr data-search="dangera bd060 seaweedarea">
           <td>
             <a href="fc/DangerA.html">DangerA</a>
             <div class="small text-muted">SeaweedArea</div>
+            
           </td>
           <td>BD060</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="dangerl bd120 reefline coralreef_l dangerl">
+        <tr data-search="dangerl bd120 reefline coralreef_l/reefline dangerl/reefline">
           <td>
             <a href="fc/DangerL.html">DangerL</a>
             <div class="small text-muted">ReefLine</div>
+            
           </td>
           <td>BD120</td>
           <td>
-            
-              <div>CoralReef_L</div>
-              
-              <div class="small text-muted">ReefLine</div>
-            
+            <div class="legacy-src">CoralReef_L/ReefLine</div>
           </td>
           <td>
-            
-              <div>DangerL</div>
-              <div class="small text-muted">ReefLine</div>
-            
+            <div class="legacy-src">DangerL/ReefLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="dangerp bd100 pilepilingpostpoint coralreef_p dangerp">
+        <tr data-search="dangerp bd100 pilepilingpostpoint coralreef_p/pilepilingpostpoint dangerp/pilepilingpostpoint">
           <td>
             <a href="fc/DangerP.html">DangerP</a>
             <div class="small text-muted">PilePilingPostPoint</div>
+            
           </td>
           <td>BD100</td>
           <td>
-            
-              <div>CoralReef_P</div>
-              
-              <div class="small text-muted">PilePilingPostPoint</div>
-            
+            <div class="legacy-src">CoralReef_P/PilePilingPostPoint</div>
           </td>
           <td>
-            
-              <div>DangerP</div>
-              <div class="small text-muted">PilePilingPostPoint</div>
-            
+            <div class="legacy-src">DangerP/PilePilingPostPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="dangerp bd130 rockpoint coralreef_p dangerp">
+        
+        
+        <tr data-search="dangerp bd130 rockpoint coralreef_p/rockpoint dangerp/rockpoint">
           <td>
             <a href="fc/DangerP.html">DangerP</a>
             <div class="small text-muted">RockPoint</div>
+            
           </td>
           <td>BD130</td>
           <td>
-            
-              <div>CoralReef_P</div>
-              
-              <div class="small text-muted">RockPoint</div>
-            
+            <div class="legacy-src">CoralReef_P/RockPoint</div>
           </td>
           <td>
-            
-              <div>DangerP</div>
-              <div class="small text-muted">RockPoint</div>
-            
+            <div class="legacy-src">DangerP/RockPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="dangerp bd180 wreckpoint coralreef_p dangerp">
+        
+        
+        <tr data-search="dangerp bd180 wreckpoint coralreef_p/wreckpoint dangerp/wreckpoint">
           <td>
             <a href="fc/DangerP.html">DangerP</a>
             <div class="small text-muted">WreckPoint</div>
+            
           </td>
           <td>BD180</td>
           <td>
-            
-              <div>CoralReef_P</div>
-              
-              <div class="small text-muted">WreckPoint</div>
-            
+            <div class="legacy-src">CoralReef_P/WreckPoint</div>
           </td>
           <td>
-            
-              <div>DangerP</div>
-              <div class="small text-muted">WreckPoint</div>
-            
+            <div class="legacy-src">DangerP/WreckPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="depthl be015 depthcontourline depthl">
+        <tr data-search="depthl be015 depthcontourline depthl/depthcontourline">
           <td>
             <a href="fc/DepthL.html">DepthL</a>
             <div class="small text-muted">DepthContourLine</div>
+            
           </td>
           <td>BE015</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DepthL</div>
-              <div class="small text-muted">DepthContourLine</div>
-            
+            <div class="legacy-src">DepthL/DepthContourLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="disposea ab000 disposalsitewastepilearea disposea">
+        <tr data-search="disposea ab000 disposalsitewastepilearea disposea/disposalsitewastepilearea">
           <td>
             <a href="fc/DisposeA.html">DisposeA</a>
             <div class="small text-muted">DisposalSiteWastePileArea</div>
+            
           </td>
           <td>AB000</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DisposeA</div>
-              <div class="small text-muted">DisposalSiteWastePileArea</div>
-            
+            <div class="legacy-src">DisposeA/DisposalSiteWastePileArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="disposea ab010 wreckingscrapyardarea disposea">
+        
+        
+        <tr data-search="disposea ab010 wreckingscrapyardarea disposea/wreckingscrapyardarea">
           <td>
             <a href="fc/DisposeA.html">DisposeA</a>
             <div class="small text-muted">WreckingScrapYardArea</div>
+            
           </td>
           <td>AB010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>DisposeA</div>
-              <div class="small text-muted">WreckingScrapYardArea</div>
-            
+            <div class="legacy-src">DisposeA/WreckingScrapYardArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="elevp ca030 spotelevationpoint spotelevation_p elevp">
+        <tr data-search="elevp ca030 spotelevationpoint spotelevation_p/spotelevationpoint elevp/spotelevationpoint">
           <td>
             <a href="fc/ElevP.html">ElevP</a>
             <div class="small text-muted">SpotElevationPoint</div>
+            
           </td>
           <td>CA030</td>
           <td>
-            
-              <div>SpotElevation_P</div>
-              
-              <div class="small text-muted">SpotElevationPoint</div>
-            
+            <div class="legacy-src">SpotElevation_P/SpotElevationPoint</div>
           </td>
           <td>
-            
-              <div>ElevP</div>
-              <div class="small text-muted">SpotElevationPoint</div>
-            
+            <div class="legacy-src">ElevP/SpotElevationPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="elevp be020 depthelevationpoint elevp">
+        
+        
+        <tr data-search="elevp be020 depthelevationpoint elevp/depthelevationpoint">
           <td>
             <a href="fc/ElevP.html">ElevP</a>
             <div class="small text-muted">DepthElevationPoint</div>
+            
           </td>
           <td>BE020</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>ElevP</div>
-              <div class="small text-muted">DepthElevationPoint</div>
-            
+            <div class="legacy-src">ElevP/DepthElevationPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="embanka db090 embankmentfillarea embank_a embanka">
+        <tr data-search="embanka db090 embankmentfillarea embank_a/embankmentfillarea embanka/embankmentfillarea">
           <td>
             <a href="fc/EmbankA.html">EmbankA</a>
             <div class="small text-muted">EmbankmentFillArea</div>
+            
           </td>
           <td>DB090</td>
           <td>
-            
-              <div>Embank_A</div>
-              
-              <div class="small text-muted">EmbankmentFillArea</div>
-            
+            <div class="legacy-src">Embank_A/EmbankmentFillArea</div>
           </td>
           <td>
-            
-              <div>EmbankA</div>
-              <div class="small text-muted">EmbankmentFillArea</div>
-            
+            <div class="legacy-src">EmbankA/EmbankmentFillArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="embankl db090 embankmentfillline embank_a embankl">
+        <tr data-search="embankl db090 embankmentfillline embank_a/embankmentfillline embankl/embankmentfillline">
           <td>
             <a href="fc/EmbankL.html">EmbankL</a>
             <div class="small text-muted">EmbankmentFillLine</div>
+            
           </td>
           <td>DB090</td>
           <td>
-            
-              <div>Embank_A</div>
-              
-              <div class="small text-muted">EmbankmentFillLine</div>
-            
+            <div class="legacy-src">Embank_A/EmbankmentFillLine</div>
           </td>
           <td>
-            
-              <div>EmbankL</div>
-              <div class="small text-muted">EmbankmentFillLine</div>
-            
+            <div class="legacy-src">EmbankL/EmbankmentFillLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="extracta aa010 minequarryarea quarry_a extracta">
+        <tr data-search="extracta aa010 minequarryarea quarry_a/minequarryarea extracta/minequarryarea">
           <td>
             <a href="fc/ExtractA.html">ExtractA</a>
             <div class="small text-muted">MineQuarryArea</div>
+            
           </td>
           <td>AA010</td>
           <td>
-            
-              <div>Quarry_A</div>
-              
-              <div class="small text-muted">MineQuarryArea</div>
-            
+            <div class="legacy-src">Quarry_A/MineQuarryArea</div>
           </td>
           <td>
-            
-              <div>ExtractA</div>
-              <div class="small text-muted">MineQuarryArea</div>
-            
+            <div class="legacy-src">ExtractA/MineQuarryArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="extracta bh155 saltevaporatorarea extracta">
+        
+        
+        <tr data-search="extracta bh155 saltevaporatorarea extracta/saltevaporatorarea">
           <td>
             <a href="fc/ExtractA.html">ExtractA</a>
             <div class="small text-muted">SaltEvaporatorArea</div>
+            
           </td>
           <td>BH155</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>ExtractA</div>
-              <div class="small text-muted">SaltEvaporatorArea</div>
-            
+            <div class="legacy-src">ExtractA/SaltEvaporatorArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="extractp aa010 minequarrypoint mine_p extractp">
+        <tr data-search="extractp aa010 minequarrypoint mine_p/minequarrypoint extractp/minequarrypoint">
           <td>
             <a href="fc/ExtractP.html">ExtractP</a>
             <div class="small text-muted">MineQuarryPoint</div>
+            
           </td>
           <td>AA010</td>
           <td>
-            
-              <div>Mine_P</div>
-              
-              <div class="small text-muted">MineQuarryPoint</div>
-            
+            <div class="legacy-src">Mine_P/MineQuarryPoint</div>
           </td>
           <td>
-            
-              <div>ExtractP</div>
-              <div class="small text-muted">MineQuarryPoint</div>
-            
+            <div class="legacy-src">ExtractP/MineQuarryPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="fordc bh070 fordnodepoint fordc">
+        <tr data-search="fordc bh070 fordnodepoint fordc/fordnodepoint">
           <td>
             <a href="fc/FordC.html">FordC</a>
             <div class="small text-muted">FordNodePoint</div>
+            
           </td>
           <td>BH070</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>FordC</div>
-              <div class="small text-muted">FordNodePoint</div>
-            
+            <div class="legacy-src">FordC/FordNodePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="fordl bh070 fordline fordl">
+        <tr data-search="fordl bh070 fordline fordl/fordline">
           <td>
             <a href="fc/FordL.html">FordL</a>
             <div class="small text-muted">FordLine</div>
+            
           </td>
           <td>BH070</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>FordL</div>
-              <div class="small text-muted">FordLine</div>
-            
+            <div class="legacy-src">FordL/FordLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="fortl ah050 fortificationline fort_l">
+        <tr data-search="fortl ah050 fortificationline fort_l/fortificationline">
           <td>
             <a href="fc/FortL.html">FortL</a>
             <div class="small text-muted">FortificationLine</div>
+            
           </td>
           <td>AH050</td>
           <td>
-            
-              <div>Fort_L</div>
-              
-              <div class="small text-muted">FortificationLine</div>
-            
+            <div class="legacy-src">Fort_L/FortificationLine</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="fortp ah050 fortificationpoint fortp">
+        <tr data-search="fortp ah050 fortificationpoint fortp/fortificationpoint">
           <td>
             <a href="fc/FortP.html">FortP</a>
             <div class="small text-muted">FortificationPoint</div>
+            
           </td>
           <td>AH050</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>FortP</div>
-              <div class="small text-muted">FortificationPoint</div>
-            
+            <div class="legacy-src">FortP/FortificationPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="grassa eb010 grasslandarea grass_a grassa">
+        <tr data-search="grassa eb010 grasslandarea grass_a/grasslandarea grassa/grasslandarea">
           <td>
             <a href="fc/GrassA.html">GrassA</a>
             <div class="small text-muted">GrasslandArea</div>
+            
           </td>
           <td>EB010</td>
           <td>
-            
-              <div>Grass_A</div>
-              
-              <div class="small text-muted">GrasslandArea</div>
-            
+            <div class="legacy-src">Grass_A/GrasslandArea</div>
           </td>
           <td>
-            
-              <div>GrassA</div>
-              <div class="small text-muted">GrasslandArea</div>
-            
+            <div class="legacy-src">GrassA/GrasslandArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="grassa eb020 scrubbrusharea grass_a grassa">
+        
+        
+        <tr data-search="grassa eb020 scrubbrusharea grass_a/scrubbrusharea grassa/scrubbrusharea">
           <td>
             <a href="fc/GrassA.html">GrassA</a>
             <div class="small text-muted">ScrubBrushArea</div>
+            
           </td>
           <td>EB020</td>
           <td>
-            
-              <div>Grass_A</div>
-              
-              <div class="small text-muted">ScrubBrushArea</div>
-            
+            <div class="legacy-src">Grass_A/ScrubBrushArea</div>
           </td>
           <td>
-            
-              <div>GrassA</div>
-              <div class="small text-muted">ScrubBrushArea</div>
-            
+            <div class="legacy-src">GrassA/ScrubBrushArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="grounda da010 groundsurfaceelementarea ground_a grounda">
+        <tr data-search="grounda da010 groundsurfaceelementarea ground_a/groundsurfaceelementarea grounda/groundsurfaceelementarea pavement_a/pavementarea">
           <td>
             <a href="fc/GroundA.html">GroundA</a>
             <div class="small text-muted">GroundSurfaceElementArea</div>
+            
           </td>
           <td>DA010</td>
           <td>
-            
-              <div>Ground_A</div>
-              
-              <div class="small text-muted">GroundSurfaceElementArea</div>
-            
+            <div class="legacy-src">Ground_A/GroundSurfaceElementArea</div><div class="legacy-src">Pavement_A/PavementArea<div class="legacy-cond">→ loaded with MCC = 21 (Concrete)</div></div>
           </td>
           <td>
-            
-              <div>GroundA</div>
-              <div class="small text-muted">GroundSurfaceElementArea</div>
-            
+            <div class="legacy-src">GroundA/GroundSurfaceElementArea</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k Pavement_A has no HDM subtype of its own: it loads as GroundSurfaceElementArea with MCC = 21 (Concrete).</div></td>
         </tr>
         
         
-        <tr data-search="harborp bb010 anchoragepoint harborp">
+        <tr data-search="harborp bb010 anchoragepoint harborp/anchoragepoint">
           <td>
             <a href="fc/HarborP.html">HarborP</a>
             <div class="small text-muted">AnchoragePoint</div>
+            
           </td>
           <td>BB010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>HarborP</div>
-              <div class="small text-muted">AnchoragePoint</div>
-            
+            <div class="legacy-src">HarborP/AnchoragePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="interl ap020 interchangel interl">
+        <tr data-search="interl ap020 interchangel interl/interchangel">
           <td>
             <a href="fc/InterL.html">InterL</a>
             <div class="small text-muted">InterchangeL</div>
+            
           </td>
           <td>AP020</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>InterL</div>
-              <div class="small text-muted">InterchangeL</div>
-            
+            <div class="legacy-src">InterL/InterchangeL</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="lakeresa bh080 lakepondarea lakepond_a lakeresa">
+        <tr data-search="lakeresa bh080 lakepondarea lakepond_a/lakepondarea lakeresa/lakepondarea">
           <td>
             <a href="fc/LakeresA.html">LakeresA</a>
             <div class="small text-muted">LakePondArea</div>
+            
           </td>
           <td>BH080</td>
           <td>
-            
-              <div>LakePond_A</div>
-              
-              <div class="small text-muted">LakePondArea</div>
-            
+            <div class="legacy-src">LakePond_A/LakePondArea</div>
           </td>
           <td>
-            
-              <div>LakeresA</div>
-              <div class="small text-muted">LakePondArea</div>
-            
+            <div class="legacy-src">LakeresA/LakePondArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="lakeresa bh130 reservoirarea lakeresa">
+        
+        
+        <tr data-search="lakeresa bh130 reservoirarea lakeresa/reservoirarea">
           <td>
             <a href="fc/LakeresA.html">LakeresA</a>
             <div class="small text-muted">ReservoirArea</div>
+            
           </td>
           <td>BH130</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LakeresA</div>
-              <div class="small text-muted">ReservoirArea</div>
-            
+            <div class="legacy-src">LakeresA/ReservoirArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
@@ -1218,931 +1071,811 @@
           </td>
           <td>—</td>
           <td>
-            
-              <div>LakePond_L</div>
-              
-              
-            
+            <div class="legacy-src">LakePond_L</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="landfrml db160 rockformationline landfrml">
+        <tr data-search="landfrml db160 rockformationline landfrml/rockformationline">
           <td>
             <a href="fc/LandfrmL.html">LandfrmL</a>
             <div class="small text-muted">RockFormationLine</div>
+            
           </td>
           <td>DB160</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandfrmL</div>
-              <div class="small text-muted">RockFormationLine</div>
-            
+            <div class="legacy-src">LandfrmL/RockFormationLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="landfrmp">
-          <td><a href="fc/LandfrmP.html">LandfrmP</a></td>
-          <td colspan="3" class="text-muted">No legacy source recorded</td>
+        <tr data-search="landfrmp db160 rockformationpoint landfrmp/rockformationpoint">
+          <td>
+            <a href="fc/LandfrmP.html">LandfrmP</a>
+            <div class="small text-muted">RockFormationPoint</div>
+            
+          </td>
+          <td>DB160</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <div class="legacy-src">LandfrmP/RockFormationPoint</div>
+          </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="landmrka ak030 amusementparkarea landmrka">
-          <td>
-            <a href="fc/LandmrkA.html">LandmrkA</a>
-            <div class="small text-muted">AmusementParkArea</div>
-          </td>
-          <td>AK030</td>
-          <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
-          </td>
-          <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">AmusementParkArea</div>
-            
-          </td>
-        </tr>
-        <tr data-search="landmrka ak060 campgroundcampsitearea landmrka">
+        <tr data-search="landmrka ak060 campgroundcampsitearea landmrka/campgroundcampsitearea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">CampgroundCampsiteArea</div>
+            
           </td>
           <td>AK060</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">CampgroundCampsiteArea</div>
-            
+            <div class="legacy-src">LandmrkA/CampgroundCampsiteArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrka ak070 driveintheaterarea landmrka">
+        
+        
+        <tr data-search="landmrka ak070 driveintheaterarea landmrka/driveintheaterarea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">DriveInTheaterArea</div>
+            
           </td>
           <td>AK070</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">DriveInTheaterArea</div>
-            
+            <div class="legacy-src">LandmrkA/DriveInTheaterArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrka ak090 fairgroundsarea landmrka">
+        
+        
+        <tr data-search="landmrka ak090 fairgroundsarea landmrka/fairgroundsarea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">FairgroundsArea</div>
+            
           </td>
           <td>AK090</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">FairgroundsArea</div>
-            
+            <div class="legacy-src">LandmrkA/FairgroundsArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrka ak100 golfcoursearea (complexoutline_a) landmrka">
+        
+        
+        <tr data-search="landmrka ak100 golfcoursearea complexoutline_a landmrka/golfcoursearea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">GolfCourseArea</div>
+            
           </td>
           <td>AK100</td>
           <td>
-            
-              <div>(ComplexOutline_A)</div>
-              
-              
-            
+            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">golf courses only</div></div>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">GolfCourseArea</div>
-            
+            <div class="legacy-src">LandmrkA/GolfCourseArea</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
-        <tr data-search="landmrka ak120 parkarea (complexoutline_a) landmrka">
+        
+        
+        <tr data-search="landmrka ak120 parkarea complexoutline_a landmrka/parkarea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">ParkArea</div>
+            
           </td>
           <td>AK120</td>
           <td>
-            
-              <div>(ComplexOutline_A)</div>
-              
-              
-            
+            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">parks only</div></div>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">ParkArea</div>
-            
+            <div class="legacy-src">LandmrkA/ParkArea</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
-        <tr data-search="landmrka su001 militarybasecamparea (complexoutline_a) landmrka">
-          <td>
-            <a href="fc/LandmrkA.html">LandmrkA</a>
-            <div class="small text-muted">MilitaryBaseCampArea</div>
-          </td>
-          <td>SU001</td>
-          <td>
-            
-              <div>(ComplexOutline_A)</div>
-              
-              
-            
-          </td>
-          <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">MilitaryBaseCampArea</div>
-            
-          </td>
-        </tr>
-        <tr data-search="landmrka ak180 zoosafariparkarea landmrka">
+        
+        
+        <tr data-search="landmrka ak180 zoosafariparkarea landmrka/zoosafariparkarea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">ZooSafariParkArea</div>
+            
           </td>
           <td>AK180</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">ZooSafariParkArea</div>
-            
+            <div class="legacy-src">LandmrkA/ZooSafariParkArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrka al030 cemeteryarea cemetery_a landmrka">
+        
+        
+        <tr data-search="landmrka al030 cemeteryarea cemetery_a/cemeteryarea landmrka/cemeteryarea">
           <td>
             <a href="fc/LandmrkA.html">LandmrkA</a>
             <div class="small text-muted">CemeteryArea</div>
+            
           </td>
           <td>AL030</td>
           <td>
-            
-              <div>Cemetery_A</div>
-              
-              <div class="small text-muted">CemeteryArea</div>
-            
+            <div class="legacy-src">Cemetery_A/CemeteryArea</div>
           </td>
           <td>
-            
-              <div>LandmrkA</div>
-              <div class="small text-muted">CemeteryArea</div>
-            
+            <div class="legacy-src">LandmrkA/CemeteryArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="landmrkl ak130 racetrackline landmrkl">
+        <tr data-search="landmrka ak030 amusementparkarea landmrka/amusementparkarea">
           <td>
-            <a href="fc/LandmrkL.html">LandmrkL</a>
-            <div class="small text-muted">RaceTrackLine</div>
-          </td>
-          <td>AK130</td>
-          <td>
+            <a href="fc/LandmrkA.html">LandmrkA</a>
+            <div class="small text-muted">AmusementParkArea</div>
             
-              <span class="text-muted">No equivalent</span>
-            
-          </td>
-          <td>
-            
-              <div>LandmrkL</div>
-              <div class="small text-muted">RaceTrackLine</div>
-            
-          </td>
-        </tr>
-        
-        
-        <tr data-search="landmrkp ak030 amusementparkpoint landmrkp">
-          <td>
-            <a href="fc/LandmrkP.html">LandmrkP</a>
-            <div class="small text-muted">AmusementParkPoint</div>
           </td>
           <td>AK030</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LandmrkP</div>
-              <div class="small text-muted">AmusementParkPoint</div>
+            <div class="legacy-src">LandmrkA/AmusementParkArea</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="landmrka su001 militarybasecamparea complexoutline_a landmrka/militarybasecamparea">
+          <td>
+            <a href="fc/LandmrkA.html">LandmrkA</a>
+            <div class="small text-muted">MilitaryBaseCampArea</div>
             
           </td>
+          <td>SU001</td>
+          <td>
+            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">military bases/camps only</div></div>
+          </td>
+          <td>
+            <div class="legacy-src">LandmrkA/MilitaryBaseCampArea</div>
+          </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
-        <tr data-search="landmrkp al030 cemeterypoint cemetery_p landmrkp">
+        
+        
+        <tr data-search="landmrkl ak130 racetrackline landmrkl/racetrackline">
+          <td>
+            <a href="fc/LandmrkL.html">LandmrkL</a>
+            <div class="small text-muted">RaceTrackLine</div>
+            
+          </td>
+          <td>AK130</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <div class="legacy-src">LandmrkL/RaceTrackLine</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="landmrkp al030 cemeterypoint cemetery_p/cemeterypoint landmrkp/cemeterypoint">
           <td>
             <a href="fc/LandmrkP.html">LandmrkP</a>
             <div class="small text-muted">CemeteryPoint</div>
+            
           </td>
           <td>AL030</td>
           <td>
-            
-              <div>Cemetery_P</div>
-              
-              <div class="small text-muted">CemeteryPoint</div>
-            
+            <div class="legacy-src">Cemetery_P/CemeteryPoint</div>
           </td>
           <td>
-            
-              <div>LandmrkP</div>
-              <div class="small text-muted">CemeteryPoint</div>
-            
+            <div class="legacy-src">LandmrkP/CemeteryPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrkp al130 monumentpoint monument_p landmrkp">
+        
+        
+        <tr data-search="landmrkp al130 monumentpoint monument_p/monumentpoint landmrkp/monumentpoint">
           <td>
             <a href="fc/LandmrkP.html">LandmrkP</a>
             <div class="small text-muted">MonumentPoint</div>
+            
           </td>
           <td>AL130</td>
           <td>
-            
-              <div>Monument_P</div>
-              
-              <div class="small text-muted">MonumentPoint</div>
-            
+            <div class="legacy-src">Monument_P/MonumentPoint</div>
           </td>
           <td>
-            
-              <div>LandmrkP</div>
-              <div class="small text-muted">MonumentPoint</div>
-            
+            <div class="legacy-src">LandmrkP/MonumentPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrkp ak120 parkpoint park_p landmrkp">
+        
+        
+        <tr data-search="landmrkp ak120 parkpoint park_p/parkpoint landmrkp/parkpoint">
           <td>
             <a href="fc/LandmrkP.html">LandmrkP</a>
             <div class="small text-muted">ParkPoint</div>
+            
           </td>
           <td>AK120</td>
           <td>
-            
-              <div>Park_P</div>
-              
-              <div class="small text-muted">ParkPoint</div>
-            
+            <div class="legacy-src">Park_P/ParkPoint</div>
           </td>
           <td>
-            
-              <div>LandmrkP</div>
-              <div class="small text-muted">ParkPoint</div>
+            <div class="legacy-src">LandmrkP/ParkPoint</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="landmrkp ak030 amusementparkpoint landmrkp/amusementparkpoint">
+          <td>
+            <a href="fc/LandmrkP.html">LandmrkP</a>
+            <div class="small text-muted">AmusementParkPoint</div>
             
           </td>
+          <td>AK030</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <div class="legacy-src">LandmrkP/AmusementParkPoint</div>
+          </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="landmrkp bc050 lighthousepoint lighthouse_p">
+        
+        
+        <tr data-search="landmrkp bc050 lighthousepoint lighthouse_p/lighthousepoint">
           <td>
             <a href="fc/LandmrkP.html">LandmrkP</a>
             <div class="small text-muted">LighthousePoint</div>
+            
           </td>
           <td>BC050</td>
           <td>
-            
-              <div>Lighthouse_P</div>
-              
-              <div class="small text-muted">LighthousePoint</div>
-            
+            <div class="legacy-src">Lighthouse_P/LighthousePoint</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="liftl aq010 aerialcableliftline liftl">
+        <tr data-search="liftl aq010 aerialcableliftline liftl/aerialcableliftline">
           <td>
             <a href="fc/LiftL.html">LiftL</a>
             <div class="small text-muted">AerialCableLiftLine</div>
+            
           </td>
           <td>AQ010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LiftL</div>
-              <div class="small text-muted">AerialCableLiftLine</div>
-            
+            <div class="legacy-src">LiftL/AerialCableLiftLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="lndfrm2a db160 rockstrataformationarea lndfrm2a">
+        <tr data-search="lndfrm2a db160 rockstrataformationarea lndfrm2a/rockstrataformationarea">
           <td>
             <a href="fc/Lndfrm2A.html">Lndfrm2A</a>
             <div class="small text-muted">RockStrataFormationArea</div>
+            
           </td>
           <td>DB160</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>Lndfrm2A</div>
-              <div class="small text-muted">RockStrataFormationArea</div>
-            
+            <div class="legacy-src">Lndfrm2A/RockStrataFormationArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="locka bi030 lockarea locka">
+        <tr data-search="locka bi030 lockarea locka/lockarea">
           <td>
             <a href="fc/LockA.html">LockA</a>
             <div class="small text-muted">LockArea</div>
+            
           </td>
           <td>BI030</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>LockA</div>
-              <div class="small text-muted">LockArea</div>
-            
+            <div class="legacy-src">LockA/LockArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="markersp zb035 controlpoint markers_p markersp">
+        <tr data-search="markersp zb035 controlpoint markers_p/controlpoint markersp/controlpoint">
           <td>
             <a href="fc/MarkersP.html">MarkersP</a>
             <div class="small text-muted">ControlPoint</div>
+            
           </td>
           <td>ZB035</td>
           <td>
-            
-              <div>Markers_P</div>
-              
-              <div class="small text-muted">ControlPoint</div>
-            
+            <div class="legacy-src">Markers_P/ControlPoint</div>
           </td>
           <td>
-            
-              <div>MarkersP</div>
-              <div class="small text-muted">ControlPoint</div>
-            
+            <div class="legacy-src">MarkersP/ControlPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="misaerop aq060 controltowerpoint misaerop">
+        <tr data-search="misaerop aq060 controltowerpoint misaerop/controltowerpoint">
           <td>
             <a href="fc/MisaeroP.html">MisaeroP</a>
             <div class="small text-muted">ControlTowerPoint</div>
+            
           </td>
           <td>AQ060</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>MisaeroP</div>
-              <div class="small text-muted">ControlTowerPoint</div>
-            
+            <div class="legacy-src">MisaeroP/ControlTowerPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="miscl bh110 penstockline misc_l miscl">
+        <tr data-search="miscl bh110 penstockline misc_l/penstockline miscl/penstockline">
           <td>
             <a href="fc/MiscL.html">MiscL</a>
             <div class="small text-muted">PenstockLine</div>
+            
           </td>
           <td>BH110</td>
           <td>
-            
-              <div>Misc_L</div>
-              
-              <div class="small text-muted">PenstockLine</div>
-            
+            <div class="legacy-src">Misc_L/PenstockLine</div>
           </td>
           <td>
-            
-              <div>MiscL</div>
-              <div class="small text-muted">PenstockLine</div>
-            
+            <div class="legacy-src">MiscL/PenstockLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="miscl bi040 sluicegateline misc_l miscl">
+        
+        
+        <tr data-search="miscl bi040 sluicegateline misc_l/sluicegateline miscl/sluicegateline">
           <td>
             <a href="fc/MiscL.html">MiscL</a>
             <div class="small text-muted">SluiceGateLine</div>
+            
           </td>
           <td>BI040</td>
           <td>
-            
-              <div>Misc_L</div>
-              
-              <div class="small text-muted">SluiceGateLine</div>
-            
+            <div class="legacy-src">Misc_L/SluiceGateLine</div>
           </td>
           <td>
-            
-              <div>MiscL</div>
-              <div class="small text-muted">SluiceGateLine</div>
-            
+            <div class="legacy-src">MiscL/SluiceGateLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="mtnp db030 cavepoint mtn_p mtnp">
+        <tr data-search="mtnp db030 cavepoint mtn_p/cavepoint mtnp/cavepoint">
           <td>
             <a href="fc/MtnP.html">MtnP</a>
             <div class="small text-muted">CavePoint</div>
+            
           </td>
           <td>DB030</td>
           <td>
-            
-              <div>Mtn_P</div>
-              
-              <div class="small text-muted">CavePoint</div>
-            
+            <div class="legacy-src">Mtn_P/CavePoint</div>
           </td>
           <td>
-            
-              <div>MtnP</div>
-              <div class="small text-muted">CavePoint</div>
-            
+            <div class="legacy-src">MtnP/CavePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="mtnp db150 mountainpasspoint mtn_p mtnp">
+        
+        
+        <tr data-search="mtnp db150 mountainpasspoint mtn_p/mountainpasspoint mtnp/mountainpasspoint">
           <td>
             <a href="fc/MtnP.html">MtnP</a>
             <div class="small text-muted">MountainPassPoint</div>
+            
           </td>
           <td>DB150</td>
           <td>
-            
-              <div>Mtn_P</div>
-              
-              <div class="small text-muted">MountainPassPoint</div>
-            
+            <div class="legacy-src">Mtn_P/MountainPassPoint</div>
           </td>
           <td>
-            
-              <div>MtnP</div>
-              <div class="small text-muted">MountainPassPoint</div>
-            
+            <div class="legacy-src">MtnP/MountainPassPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="namedlocp zd040 namedlocationpoint (previously groundsurfaceelementpoint) geonames_p namedlocp (previously groundp)">
+        <tr data-search="namedlocp zd040 namedlocationpoint geonames_p groundp/groundsurfaceelementpoint">
           <td>
             <a href="fc/NamedLocP.html">NamedLocP</a>
-            <div class="small text-muted">NamedLocationPoint (previously GroundSurfaceElementPoint)</div>
+            <div class="small text-muted">NamedLocationPoint</div>
+            
           </td>
           <td>ZD040</td>
           <td>
-            
-              <div>Geonames_P</div>
-              
-              
-            
+            <div class="legacy-src">GeoNames_P</div>
           </td>
           <td>
-            
-              <div>NamedLocP (previously GroundP)</div>
-              <div class="small text-muted">NamedLocationPoint (previously GroundSurfaceElementPoint)</div>
-            
+            <div class="legacy-src">GroundP/GroundSurfaceElementPoint</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">Renamed from 1:50k GroundP/GroundSurfaceElementPoint.</div></td>
         </tr>
         
         
-        <tr data-search="orcharda ea050 vineyardarea orchard_a orcharda">
-          <td>
-            <a href="fc/OrchardA.html">OrchardA</a>
-            <div class="small text-muted">VineyardArea</div>
-          </td>
-          <td>EA050</td>
-          <td>
-            
-              <div>Orchard_A</div>
-              
-              <div class="small text-muted">VineyardArea</div>
-            
-          </td>
-          <td>
-            
-              <div>OrchardA</div>
-              <div class="small text-muted">VineyardArea</div>
-            
-          </td>
-        </tr>
-        <tr data-search="orcharda ea030 nurseryarea orchard_a orcharda">
+        <tr data-search="orcharda ea030 nurseryarea orchard_a/nurseryarea orcharda/nurseryarea">
           <td>
             <a href="fc/OrchardA.html">OrchardA</a>
             <div class="small text-muted">NurseryArea</div>
+            
           </td>
           <td>EA030</td>
           <td>
-            
-              <div>Orchard_A</div>
-              
-              <div class="small text-muted">NurseryArea</div>
-            
+            <div class="legacy-src">Orchard_A/NurseryArea</div>
           </td>
           <td>
-            
-              <div>OrchardA</div>
-              <div class="small text-muted">NurseryArea</div>
-            
+            <div class="legacy-src">OrchardA/NurseryArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="orcharda ea040 orchardplantationarea orchard_a orcharda">
+        
+        
+        <tr data-search="orcharda ea040 orchardplantationarea orchard_a/orchardplantationarea orcharda/orchardplantationarea">
           <td>
             <a href="fc/OrchardA.html">OrchardA</a>
             <div class="small text-muted">OrchardPlantationArea</div>
+            
           </td>
           <td>EA040</td>
           <td>
-            
-              <div>Orchard_A</div>
-              
-              <div class="small text-muted">OrchardPlantationArea</div>
-            
+            <div class="legacy-src">Orchard_A/OrchardPlantationArea</div>
           </td>
           <td>
-            
-              <div>OrchardA</div>
-              <div class="small text-muted">OrchardPlantationArea</div>
-            
+            <div class="legacy-src">OrchardA/OrchardPlantationArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="piera bb190 pierwharfquayarea pier_a piera">
+        <tr data-search="orcharda ea050 vineyardarea orchard_a/vineyardarea orcharda/vineyardarea">
+          <td>
+            <a href="fc/OrchardA.html">OrchardA</a>
+            <div class="small text-muted">VineyardArea</div>
+            
+          </td>
+          <td>EA050</td>
+          <td>
+            <div class="legacy-src">Orchard_A/VineyardArea</div>
+          </td>
+          <td>
+            <div class="legacy-src">OrchardA/VineyardArea</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="piera bb190 pierwharfquayarea pier_a/pierwharfquayarea piera/pierwharfquayarea">
           <td>
             <a href="fc/PierA.html">PierA</a>
             <div class="small text-muted">PierWharfQuayArea</div>
+            
           </td>
           <td>BB190</td>
           <td>
-            
-              <div>Pier_A</div>
-              
-              <div class="small text-muted">PierWharfQuayArea</div>
-            
+            <div class="legacy-src">Pier_A/PierWharfQuayArea</div>
           </td>
           <td>
-            
-              <div>PierA</div>
-              <div class="small text-muted">PierWharfQuayArea</div>
-            
+            <div class="legacy-src">PierA/PierWharfQuayArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="pierl bb190 pierwharfquayline pierl">
+        <tr data-search="pierl bb190 pierwharfquayline pierl/pierwharfquayline">
           <td>
             <a href="fc/PierL.html">PierL</a>
             <div class="small text-muted">PierWharfQuayLine</div>
+            
           </td>
           <td>BB190</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>PierL</div>
-              <div class="small text-muted">PierWharfQuayLine</div>
-            
+            <div class="legacy-src">PierL/PierWharfQuayLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="pipel aq113 pipelinepipeline pipe_l pipel">
+        <tr data-search="pipel aq113 pipelinepipeline pipe_l/pipelinepipeline pipel/pipelinepipeline">
           <td>
             <a href="fc/PipeL.html">PipeL</a>
             <div class="small text-muted">PipelinePipeLine</div>
+            
           </td>
           <td>AQ113</td>
           <td>
-            
-              <div>Pipe_L</div>
-              
-              <div class="small text-muted">PipelinePipeLine</div>
-            
+            <div class="legacy-src">Pipe_L/PipelinePipeLine</div>
           </td>
           <td>
-            
-              <div>PipeL</div>
-              <div class="small text-muted">PipelinePipeLine</div>
-            
+            <div class="legacy-src">PipeL/PipelinePipeLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="powera ad010 powerplantarea (mixed in building_a) powera">
+        <tr data-search="powera ad010 powerplantarea building_a powera/powerplantarea">
           <td>
             <a href="fc/PowerA.html">PowerA</a>
             <div class="small text-muted">PowerPlantArea</div>
+            
           </td>
           <td>AD010</td>
           <td>
-            
-              <div>(Mixed in Building_A)</div>
-              
-              
-            
+            <div class="legacy-src">Building_A<div class="legacy-cond">mixed in with buildings (not separated)</div></div>
           </td>
           <td>
-            
-              <div>PowerA</div>
-              <div class="small text-muted">PowerPlantArea</div>
-            
+            <div class="legacy-src">PowerA/PowerPlantArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="powera ad025 solarfarmarea powera">
+        
+        
+        <tr data-search="powera ad025 solarfarmarea powera/solarfarmarea">
           <td>
             <a href="fc/PowerA.html">PowerA</a>
             <div class="small text-muted">SolarFarmArea</div>
+            
           </td>
           <td>AD025</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>PowerA</div>
-              <div class="small text-muted">SolarFarmArea</div>
-            
+            <div class="legacy-src">PowerA/SolarFarmArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="powerl at030 powertransmissionline powerline_l powerl">
+        <tr data-search="powerl at030 powertransmissionline powerline_l/powertransmissionline powerl/powertransmissionline">
           <td>
             <a href="fc/PowerL.html">PowerL</a>
             <div class="small text-muted">PowerTransmissionLine</div>
+            
           </td>
           <td>AT030</td>
           <td>
-            
-              <div>PowerLine_L</div>
-              
-              <div class="small text-muted">PowerTransmissionLine</div>
-            
+            <div class="legacy-src">PowerLine_L/PowerTransmissionLine</div>
           </td>
           <td>
-            
-              <div>PowerL</div>
-              <div class="small text-muted">PowerTransmissionLine</div>
-            
+            <div class="legacy-src">PowerL/PowerTransmissionLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="powerp ad020 solarpanelspoint (mixed in geonames_p) powerp">
+        <tr data-search="powerp ad020 solarpanelspoint geonames_p powerp/solarpanelspoint">
           <td>
             <a href="fc/PowerP.html">PowerP</a>
             <div class="small text-muted">SolarPanelsPoint</div>
+            
           </td>
           <td>AD020</td>
           <td>
-            
-              <div>(Mixed in GeoNames_P)</div>
-              
-              
-            
+            <div class="legacy-src">GeoNames_P<div class="legacy-cond">mixed in with other named features</div></div>
           </td>
           <td>
-            
-              <div>PowerP</div>
-              <div class="small text-muted">SolarPanelsPoint</div>
-            
+            <div class="legacy-src">PowerP/SolarPanelsPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="powerp ad010 powerplantpoint (mixed in building_p) powerp">
+        
+        
+        <tr data-search="powerp ad010 powerplantpoint building_p powerp/powerplantpoint">
           <td>
             <a href="fc/PowerP.html">PowerP</a>
             <div class="small text-muted">PowerPlantPoint</div>
+            
           </td>
           <td>AD010</td>
           <td>
-            
-              <div>(Mixed in Building_P)</div>
-              
-              
-            
+            <div class="legacy-src">Building_P<div class="legacy-cond">mixed in with buildings (not separated)</div></div>
           </td>
           <td>
-            
-              <div>PowerP</div>
-              <div class="small text-muted">PowerPlantPoint</div>
-            
+            <div class="legacy-src">PowerP/PowerPlantPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="powerp aj051 windturbinepoint powerp">
+        
+        
+        <tr data-search="powerp aj051 windturbinepoint powerp/windturbinepoint">
           <td>
             <a href="fc/PowerP.html">PowerP</a>
             <div class="small text-muted">WindTurbinePoint</div>
+            
           </td>
           <td>AJ051</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>PowerP</div>
-              <div class="small text-muted">WindTurbinePoint</div>
-            
+            <div class="legacy-src">PowerP/WindTurbinePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="railrdl an010 railroadtrackline railroad_l railrdl">
+        <tr data-search="railrdl an010 railroadtrackline railroad_l/railroadtrackline railrdl/railroadtrackline">
           <td>
             <a href="fc/RailrdL.html">RailrdL</a>
             <div class="small text-muted">RailroadTrackLine</div>
+            
           </td>
           <td>AN010</td>
           <td>
-            
-              <div>Railroad_L</div>
-              
-              <div class="small text-muted">RailroadTrackLine</div>
-            
+            <div class="legacy-src">Railroad_L/RailroadTrackLine</div>
           </td>
           <td>
-            
-              <div>RailrdL</div>
-              <div class="small text-muted">RailroadTrackLine</div>
-            
+            <div class="legacy-src">RailrdL/RailroadTrackLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="rapidsc bh180 waterfallpoint (mixed in geonames_p) rapidsc">
+        <tr data-search="railrdl an050 railroadsidingspurline railrdl/railroadsidetrackline">
           <td>
-            <a href="fc/RapidsC.html">RapidsC</a>
-            <div class="small text-muted">WaterfallPoint</div>
-          </td>
-          <td>BH180</td>
-          <td>
-            
-              <div>(Mixed in GeoNames_P)</div>
-              
-              
+            <a href="fc/RailrdL.html">RailrdL</a>
+            <div class="small text-muted">RailroadSidingSpurLine</div>
             
           </td>
+          <td>AN050</td>
           <td>
-            
-              <div>RapidsC</div>
-              <div class="small text-muted">WaterfallPoint</div>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td>
+            <div class="legacy-src">RailrdL/RailroadSidetrackLine</div>
+          </td>
+          <td class="small text-muted"><div class="legacy-remark">1:50k RailroadSidetrackLine was renamed RailroadSidingSpurLine.</div></td>
         </tr>
-        <tr data-search="rapidsc bi030 lockpoint rapidsc">
-          <td>
-            <a href="fc/RapidsC.html">RapidsC</a>
-            <div class="small text-muted">LockPoint</div>
-          </td>
-          <td>BI030</td>
-          <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
-          </td>
-          <td>
-            
-              <div>RapidsC</div>
-              <div class="small text-muted">LockPoint</div>
-            
-          </td>
-        </tr>
-        <tr data-search="rapidsc bh120 rapidspoint (mixed in geonames_p) rapidsc">
+        
+        
+        <tr data-search="rapidsc bh120 rapidspoint geonames_p rapidsc/rapidspoint">
           <td>
             <a href="fc/RapidsC.html">RapidsC</a>
             <div class="small text-muted">RapidsPoint</div>
+            
           </td>
           <td>BH120</td>
           <td>
-            
-              <div>(Mixed in GeoNames_P)</div>
-              
-              
-            
+            <div class="legacy-src">GeoNames_P<div class="legacy-cond">mixed in with other named features</div></div>
           </td>
           <td>
-            
-              <div>RapidsC</div>
-              <div class="small text-muted">RapidsPoint</div>
-            
+            <div class="legacy-src">RapidsC/RapidsPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="rigwellp aa040 rigsuperstructurepoint rigwellp">
+        <tr data-search="rapidsc bh180 waterfallpoint geonames_p rapidsc/waterfallpoint">
+          <td>
+            <a href="fc/RapidsC.html">RapidsC</a>
+            <div class="small text-muted">WaterfallPoint</div>
+            
+          </td>
+          <td>BH180</td>
+          <td>
+            <div class="legacy-src">GeoNames_P<div class="legacy-cond">mixed in with other named features</div></div>
+          </td>
+          <td>
+            <div class="legacy-src">RapidsC/WaterfallPoint</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="rapidsc bi030 lockpoint rapidsc/lockpoint">
+          <td>
+            <a href="fc/RapidsC.html">RapidsC</a>
+            <div class="small text-muted">LockPoint</div>
+            
+          </td>
+          <td>BI030</td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td>
+            <div class="legacy-src">RapidsC/LockPoint</div>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="rigwellp aa040 rigsuperstructurepoint rigwellp/rigsuperstructurepoint">
           <td>
             <a href="fc/RigwellP.html">RigwellP</a>
             <div class="small text-muted">RigSuperstructurePoint</div>
+            
           </td>
           <td>AA040</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>RigwellP</div>
-              <div class="small text-muted">RigSuperstructurePoint</div>
-            
+            <div class="legacy-src">RigwellP/RigSuperstructurePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="rigwellp aa050 wellpoint rigwellp">
+        
+        
+        <tr data-search="rigwellp aa050 wellpoint rigwellp/wellpoint">
           <td>
             <a href="fc/RigwellP.html">RigwellP</a>
             <div class="small text-muted">Wellpoint</div>
+            
           </td>
           <td>AA050</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>RigwellP</div>
-              <div class="small text-muted">Wellpoint</div>
-            
+            <div class="legacy-src">RigwellP/Wellpoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="roada ap030 roadarea road_a">
+        <tr data-search="roada roadarea road_a/roadarea">
           <td>
             <a href="fc/RoadA.html">RoadA</a>
             <div class="small text-muted">RoadArea</div>
+            
           </td>
-          <td>AP030</td>
+          <td>—</td>
           <td>
-            
-              <div>Road_A</div>
-              
-              <div class="small text-muted">RoadArea</div>
-            
+            <div class="legacy-src">Road_A/RoadArea</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
@@ -2153,892 +1886,743 @@
           </td>
           <td>—</td>
           <td>
-            
-              <div>RoadCasement_L</div>
-              
-              
-            
+            <div class="legacy-src">RoadCasement_L</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="roadl ap030 roadline road_l roadl">
+        <tr data-search="roadl ap030 roadline road_l/roadline roadl/roadline alley_l/alleyline">
           <td>
             <a href="fc/RoadL.html">RoadL</a>
             <div class="small text-muted">RoadLine</div>
+            
           </td>
           <td>AP030</td>
           <td>
-            
-              <div>Road_L</div>
-              
-              <div class="small text-muted">RoadLine</div>
-            
+            <div class="legacy-src">Road_L/RoadLine</div><div class="legacy-src">Alley_L/AlleyLine<div class="legacy-cond">→ loaded with TUC = Alley</div></div>
           </td>
           <td>
-            
-              <div>RoadL</div>
-              <div class="small text-muted">RoadLine</div>
-            
+            <div class="legacy-src">RoadL/RoadLine</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k Alley_L has no HDM subtype of its own: it loads as RoadLine with TUC = Alley.</div></td>
         </tr>
         
         
-        <tr data-search="routep aq119 routemarkerpoint routep">
+        <tr data-search="routep routemarkerpoint routep/routemarkerpoint">
           <td>
             <a href="fc/RouteP.html">RouteP</a>
             <div class="small text-muted">RouteMarkerPoint</div>
+            
           </td>
-          <td>AQ119</td>
+          <td>—</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>RouteP</div>
-              <div class="small text-muted">RouteMarkerPoint</div>
-            
+            <div class="legacy-src">RouteP/RouteMarkerPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="ruinsa al200 ruinsarea ruins_a ruinsa">
+        <tr data-search="ruinsa al200 ruinsarea ruins_a/ruinsarea ruinsa/ruinsarea">
           <td>
             <a href="fc/RuinsA.html">RuinsA</a>
             <div class="small text-muted">RuinsArea</div>
+            
           </td>
           <td>AL200</td>
           <td>
-            
-              <div>Ruins_A</div>
-              
-              <div class="small text-muted">RuinsArea</div>
-            
+            <div class="legacy-src">Ruins_A/RuinsArea</div>
           </td>
           <td>
-            
-              <div>RuinsA</div>
-              <div class="small text-muted">RuinsArea</div>
-            
+            <div class="legacy-src">RuinsA/RuinsArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="ruinsp al200 ruinspoint ruinsp">
+        <tr data-search="ruinsp al200 ruinspoint ruinsp/ruinspoint">
           <td>
             <a href="fc/RuinsP.html">RuinsP</a>
             <div class="small text-muted">RuinsPoint</div>
+            
           </td>
           <td>AL200</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>RuinsP</div>
-              <div class="small text-muted">RuinsPoint</div>
-            
+            <div class="legacy-src">RuinsP/RuinsPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="runwaya gb055 runwayarea airportairfield_a runwaya">
+        <tr data-search="runwaya gb055 runwayarea airportairfield_a/airportairfieldarea runwaya/runwayarea">
           <td>
             <a href="fc/RunwayA.html">RunwayA</a>
             <div class="small text-muted">RunwayArea</div>
+            
           </td>
           <td>GB055</td>
           <td>
-            
-              <div>AirportAirfield_A</div>
-              
-              <div class="small text-muted">AirportAirfieldArea</div>
-            
+            <div class="legacy-src">AirportAirfield_A/AirportAirfieldArea</div>
           </td>
           <td>
-            
-              <div>RunwayA</div>
-              <div class="small text-muted">RunwayArea</div>
-            
+            <div class="legacy-src">RunwayA/RunwayArea</div>
           </td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k AirportAirfield_A only captures the runway, so it maps here rather than to AerofacA.</div></td>
         </tr>
         
         
-        <tr data-search="seastrta bb040 breakwatergroynearea seastrt_a seastrta">
+        <tr data-search="seastrta bb040 breakwatergroynearea seastrt_a/breakwatergroynearea seastrta/breakwatergroynearea">
           <td>
             <a href="fc/SeastrtA.html">SeastrtA</a>
             <div class="small text-muted">BreakwaterGroyneArea</div>
+            
           </td>
           <td>BB040</td>
           <td>
-            
-              <div>Seastrt_A</div>
-              
-              <div class="small text-muted">BreakwaterGroyneArea</div>
-            
+            <div class="legacy-src">Seastrt_A/BreakwaterGroyneArea</div>
           </td>
           <td>
-            
-              <div>SeastrtA</div>
-              <div class="small text-muted">BreakwaterGroyneArea</div>
-            
+            <div class="legacy-src">SeastrtA/BreakwaterGroyneArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="seastrta bb140 jettyarea seastrt_a seastrta">
+        
+        
+        <tr data-search="seastrta bb140 jettyarea seastrt_a/jettyarea seastrta/jettyarea">
           <td>
             <a href="fc/SeastrtA.html">SeastrtA</a>
             <div class="small text-muted">JettyArea</div>
+            
           </td>
           <td>BB140</td>
           <td>
-            
-              <div>Seastrt_A</div>
-              
-              <div class="small text-muted">JettyArea</div>
-            
+            <div class="legacy-src">Seastrt_A/JettyArea</div>
           </td>
           <td>
-            
-              <div>SeastrtA</div>
-              <div class="small text-muted">JettyArea</div>
-            
+            <div class="legacy-src">SeastrtA/JettyArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="seastrtl bb040 breakwatergroyneline seastrtl">
+        <tr data-search="seastrtl bb040 breakwatergroyneline seastrtl/breakwatergroyneline">
           <td>
             <a href="fc/SeastrtL.html">SeastrtL</a>
             <div class="small text-muted">BreakwaterGroyneLine</div>
+            
           </td>
           <td>BB040</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>SeastrtL</div>
-              <div class="small text-muted">BreakwaterGroyneLine</div>
-            
+            <div class="legacy-src">SeastrtL/BreakwaterGroyneLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="seastrtl bb140 jettyline seastrtl">
+        
+        
+        <tr data-search="seastrtl bb140 jettyline seastrtl/jettyline">
           <td>
             <a href="fc/SeastrtL.html">SeastrtL</a>
             <div class="small text-muted">JettyLine</div>
+            
           </td>
           <td>BB140</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>SeastrtL</div>
-              <div class="small text-muted">JettyLine</div>
-            
+            <div class="legacy-src">SeastrtL/JettyLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="seastrtl bb230 seawallline seastrtl">
+        
+        
+        <tr data-search="seastrtl bb230 seawallline seastrtl/seawallline">
           <td>
             <a href="fc/SeastrtL.html">SeastrtL</a>
             <div class="small text-muted">SeawallLine</div>
+            
           </td>
           <td>BB230</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>SeastrtL</div>
-              <div class="small text-muted">SeawallLine</div>
-            
+            <div class="legacy-src">SeastrtL/SeawallLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="sporta ak040 athleticfieldarea sport_a sporta">
+        <tr data-search="sporta ak040 athleticfieldarea sport_a/athleticfieldarea sporta/athleticfieldarea">
           <td>
             <a href="fc/SportA.html">SportA</a>
             <div class="small text-muted">AthleticFieldArea</div>
+            
           </td>
           <td>AK040</td>
           <td>
-            
-              <div>Sport_A</div>
-              
-              <div class="small text-muted">AthleticFieldArea</div>
-            
+            <div class="legacy-src">Sport_A/AthleticFieldArea</div>
           </td>
           <td>
-            
-              <div>SportA</div>
-              <div class="small text-muted">AthleticFieldArea</div>
-            
+            <div class="legacy-src">SportA/AthleticFieldArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="sporta ak160 stadiumamphitheaterarea sport_a sporta">
+        
+        
+        <tr data-search="sporta ak160 stadiumamphitheaterarea sport_a/stadiumamphitheaterarea sporta/stadiumamphitheaterarea">
           <td>
             <a href="fc/SportA.html">SportA</a>
             <div class="small text-muted">StadiumAmphitheaterArea</div>
+            
           </td>
           <td>AK160</td>
           <td>
-            
-              <div>Sport_A</div>
-              
-              <div class="small text-muted">StadiumAmphitheaterArea</div>
-            
+            <div class="legacy-src">Sport_A/StadiumAmphitheaterArea</div>
           </td>
           <td>
-            
-              <div>SportA</div>
-              <div class="small text-muted">StadiumAmphitheaterArea</div>
-            
+            <div class="legacy-src">SportA/StadiumAmphitheaterArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="sporta ak170 swimmingpoolarea sport_a sporta">
+        
+        
+        <tr data-search="sporta ak170 swimmingpoolarea sport_a/swimmingpoolarea sporta/swimmingpoolarea">
           <td>
             <a href="fc/SportA.html">SportA</a>
             <div class="small text-muted">SwimmingPoolArea</div>
+            
           </td>
           <td>AK170</td>
           <td>
-            
-              <div>Sport_A</div>
-              
-              <div class="small text-muted">SwimmingPoolArea</div>
-            
+            <div class="legacy-src">Sport_A/SwimmingPoolArea</div>
           </td>
           <td>
-            
-              <div>SportA</div>
-              <div class="small text-muted">SwimmingPoolArea</div>
-            
+            <div class="legacy-src">SportA/SwimmingPoolArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="storagea am070 tankarea tank_a storagea">
+        <tr data-search="storagea am070 tankarea tank_a/tankarea storagea/tankarea">
           <td>
             <a href="fc/StorageA.html">StorageA</a>
             <div class="small text-muted">TankArea</div>
+            
           </td>
           <td>AM070</td>
           <td>
-            
-              <div>Tank_A</div>
-              
-              <div class="small text-muted">TankArea</div>
-            
+            <div class="legacy-src">Tank_A/TankArea</div>
           </td>
           <td>
-            
-              <div>StorageA</div>
-              <div class="small text-muted">TankArea</div>
-            
+            <div class="legacy-src">StorageA/TankArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="storagep am070 tankpoint tank_p storagep">
+        <tr data-search="storagep am070 tankpoint tank_p/tankpoint storagep/tankpoint">
           <td>
             <a href="fc/StorageP.html">StorageP</a>
             <div class="small text-muted">TankPoint</div>
+            
           </td>
           <td>AM070</td>
           <td>
-            
-              <div>Tank_P</div>
-              
-              <div class="small text-muted">TankPoint</div>
-            
+            <div class="legacy-src">Tank_P/TankPoint</div>
           </td>
           <td>
-            
-              <div>StorageP</div>
-              <div class="small text-muted">TankPoint</div>
-            
+            <div class="legacy-src">StorageP/TankPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="substata ad030 substationtransformeryardarea substation_a substata">
+        <tr data-search="substata ad030 substationtransformeryardarea substation_a/substationtransformeryardarea substata/substationtransformeryardarea">
           <td>
             <a href="fc/SubstatA.html">SubstatA</a>
             <div class="small text-muted">SubstationTransformerYardArea</div>
+            
           </td>
           <td>AD030</td>
           <td>
-            
-              <div>Substation_A</div>
-              
-              <div class="small text-muted">SubstationTransformerYardArea</div>
-            
+            <div class="legacy-src">Substation_A/SubstationTransformerYardArea</div>
           </td>
           <td>
-            
-              <div>SubstatA</div>
-              <div class="small text-muted">SubstationTransformerYardArea</div>
-            
+            <div class="legacy-src">SubstatA/SubstationTransformerYardArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="substatp ad030 substationtransformeryardpoint substatp">
+        <tr data-search="substatp ad030 substationtransformeryardpoint substatp/substationtransformeryardpoint">
           <td>
             <a href="fc/SubstatP.html">SubstatP</a>
             <div class="small text-muted">SubstationTransformerYardPoint</div>
+            
           </td>
           <td>AD030</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>SubstatP</div>
-              <div class="small text-muted">SubstationTransformerYardPoint</div>
-            
+            <div class="legacy-src">SubstatP/SubstationTransformerYardPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="swampa bh095 marshswamparea swamp_a swampa">
+        <tr data-search="swampa bh095 marshswamparea swamp_a/marshswamparea swampa/marshswamparea">
           <td>
             <a href="fc/SwampA.html">SwampA</a>
             <div class="small text-muted">MarshSwampArea</div>
+            
           </td>
           <td>BH095</td>
           <td>
-            
-              <div>Swamp_A</div>
-              
-              <div class="small text-muted">MarshSwampArea</div>
-            
+            <div class="legacy-src">Swamp_A/MarshSwampArea</div>
           </td>
           <td>
-            
-              <div>SwampA</div>
-              <div class="small text-muted">MarshSwampArea</div>
-            
+            <div class="legacy-src">SwampA/MarshSwampArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="swampa bh015 bogarea swamp_a swampa">
+        
+        
+        <tr data-search="swampa bh015 bogarea swamp_a/bogarea swampa/bogarea">
           <td>
             <a href="fc/SwampA.html">SwampA</a>
             <div class="small text-muted">BogArea</div>
+            
           </td>
           <td>BH015</td>
           <td>
-            
-              <div>Swamp_A</div>
-              
-              <div class="small text-muted">BogArea</div>
-            
+            <div class="legacy-src">Swamp_A/BogArea</div>
           </td>
           <td>
-            
-              <div>SwampA</div>
-              <div class="small text-muted">BogArea</div>
-            
+            <div class="legacy-src">SwampA/BogArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="thermalp db115 geothermalfeaturepoint (mixed in geonames_p) thermalp">
+        <tr data-search="thermalp db115 geothermalfeaturepoint geonames_p thermalp/geothermalfeaturepoint">
           <td>
             <a href="fc/ThermalP.html">ThermalP</a>
             <div class="small text-muted">GeothermalFeaturePoint</div>
+            
           </td>
           <td>DB115</td>
           <td>
-            
-              <div>(Mixed in GeoNames_P)</div>
-              
-              
-            
+            <div class="legacy-src">GeoNames_P<div class="legacy-cond">mixed in with other named features</div></div>
           </td>
           <td>
-            
-              <div>ThermalP</div>
-              <div class="small text-muted">GeothermalFeaturePoint</div>
-            
+            <div class="legacy-src">ThermalP/GeothermalFeaturePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="thermalp db180 volcanopoint (mixed in geonames_p) thermalp">
+        
+        
+        <tr data-search="thermalp db180 volcanopoint geonames_p thermalp/volcanopoint">
           <td>
             <a href="fc/ThermalP.html">ThermalP</a>
             <div class="small text-muted">VolcanoPoint</div>
+            
           </td>
           <td>DB180</td>
           <td>
-            
-              <div>(Mixed in GeoNames_P)</div>
-              
-              
-            
+            <div class="legacy-src">GeoNames_P<div class="legacy-cond">mixed in with other named features</div></div>
           </td>
           <td>
-            
-              <div>ThermalP</div>
-              <div class="small text-muted">VolcanoPoint</div>
-            
+            <div class="legacy-src">ThermalP/VolcanoPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="tlmhydrop bg010 currentarrowpoint icmhydro_p tlmhydrop">
+        <tr data-search="tlmhydrop bg010 currentarrowpoint icmhydro_p/currentarrowpoint tlmhydrop/currentarrowpoint">
           <td>
             <a href="fc/TlmhydroP.html">TlmhydroP</a>
             <div class="small text-muted">CurrentArrowPoint</div>
+            
           </td>
           <td>BG010</td>
           <td>
-            
-              <div>ICMHydro_P</div>
-              
-              <div class="small text-muted">CurrentArrowPoint</div>
-            
+            <div class="legacy-src">ICMHydro_P/CurrentArrowPoint</div>
           </td>
           <td>
-            
-              <div>TlmhydroP</div>
-              <div class="small text-muted">CurrentArrowPoint</div>
-            
+            <div class="legacy-src">TlmhydroP/CurrentArrowPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="tlmutilp at040 powertransmissionpylonpoint tower_p tlmutilp">
+        <tr data-search="tlmutilp at040 powertransmissionpylonpoint tower_p/powertransmissionpylonpoint tlmutilp/powertransmissionpylonpoint">
           <td>
             <a href="fc/TlmutilP.html">TlmutilP</a>
             <div class="small text-muted">PowerTransmissionPylonPoint</div>
+            
           </td>
           <td>AT040</td>
           <td>
-            
-              <div>Tower_P</div>
-              
-              <div class="small text-muted">PowerTransmissionPylonPoint</div>
-            
+            <div class="legacy-src">Tower_P/PowerTransmissionPylonPoint</div>
           </td>
           <td>
-            
-              <div>TlmutilP</div>
-              <div class="small text-muted">PowerTransmissionPylonPoint</div>
-            
+            <div class="legacy-src">TlmutilP/PowerTransmissionPylonPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="trackl ap010 carttrackline trackl">
+        <tr data-search="trackl ap010 carttrackline trackl/carttrackline">
           <td>
             <a href="fc/TrackL.html">TrackL</a>
             <div class="small text-muted">CartTrackLine</div>
+            
           </td>
           <td>AP010</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>TrackL</div>
-              <div class="small text-muted">CartTrackLine</div>
-            
+            <div class="legacy-src">TrackL/CartTrackLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="traill ap050 trailline trail_l traill">
+        <tr data-search="traill ap050 trailline trail_l/trailline traill/trailline">
           <td>
             <a href="fc/TrailL.html">TrailL</a>
             <div class="small text-muted">TrailLine</div>
+            
           </td>
           <td>AP050</td>
           <td>
-            
-              <div>Trail_L</div>
-              
-              <div class="small text-muted">TrailLine</div>
-            
+            <div class="legacy-src">Trail_L/TrailLine</div>
           </td>
           <td>
-            
-              <div>TrailL</div>
-              <div class="small text-muted">TrailLine</div>
-            
+            <div class="legacy-src">TrailL/TrailLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
+        
+        
         <tr data-search="traill aq150 stairsline">
           <td>
             <a href="fc/TrailL.html">TrailL</a>
             <div class="small text-muted">StairsLine</div>
+            
           </td>
           <td>AQ150</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="treata ac030 settlingbasinsludgepondarea treat_a treata">
+        <tr data-search="treata ac030 settlingbasinsludgepondarea treat_a/settlingbasinsludgepondarea treata/settlingbasinsludgepondarea">
           <td>
             <a href="fc/TreatA.html">TreatA</a>
             <div class="small text-muted">SettlingBasinSludgePondArea</div>
+            
           </td>
           <td>AC030</td>
           <td>
-            
-              <div>Treat_A</div>
-              
-              <div class="small text-muted">SettlingBasinSludgePondArea</div>
-            
+            <div class="legacy-src">Treat_A/SettlingBasinSludgePondArea</div>
           </td>
           <td>
-            
-              <div>TreatA</div>
-              <div class="small text-muted">SettlingBasinSludgePondArea</div>
-            
+            <div class="legacy-src">TreatA/SettlingBasinSludgePondArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="treata aj030 feedlotstockyardholdingpenarea treat_a treata">
+        
+        
+        <tr data-search="treata aj030 feedlotstockyardholdingpenarea treat_a/feedlotstockyardholdingpenarea treata/feedlotstockyardholdingpenarea">
           <td>
             <a href="fc/TreatA.html">TreatA</a>
             <div class="small text-muted">FeedlotStockyardHoldingPenArea</div>
+            
           </td>
           <td>AJ030</td>
           <td>
-            
-              <div>Treat_A</div>
-              
-              <div class="small text-muted">FeedlotStockyardHoldingPenArea</div>
-            
+            <div class="legacy-src">Treat_A/FeedlotStockyardHoldingPenArea</div>
           </td>
           <td>
-            
-              <div>TreatA</div>
-              <div class="small text-muted">FeedlotStockyardHoldingPenArea</div>
-            
+            <div class="legacy-src">TreatA/FeedlotStockyardHoldingPenArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="treata bh040 filtrationaerationbedsarea treat_a treata">
+        
+        
+        <tr data-search="treata bh040 filtrationaerationbedsarea treat_a/filtrationaerationbedsarea treata/filtrationaerationbedsarea">
           <td>
             <a href="fc/TreatA.html">TreatA</a>
             <div class="small text-muted">FiltrationAerationBedsArea</div>
+            
           </td>
           <td>BH040</td>
           <td>
-            
-              <div>Treat_A</div>
-              
-              <div class="small text-muted">FiltrationAerationBedsArea</div>
-            
+            <div class="legacy-src">Treat_A/FiltrationAerationBedsArea</div>
           </td>
           <td>
-            
-              <div>TreatA</div>
-              <div class="small text-muted">FiltrationAerationBedsArea</div>
-            
+            <div class="legacy-src">TreatA/FiltrationAerationBedsArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="treata bh050 fishhatcheryfishfarmmarinefarmarea treat_a treata">
+        
+        
+        <tr data-search="treata bh050 fishhatcheryfishfarmmarinefarmarea treat_a/fishhatcheryfishfarmmarinefarmarea treata/fishhatcheryfishfarmmarinefarmarea">
           <td>
             <a href="fc/TreatA.html">TreatA</a>
             <div class="small text-muted">FishHatcheryFishFarmMarineFarmArea</div>
+            
           </td>
           <td>BH050</td>
           <td>
-            
-              <div>Treat_A</div>
-              
-              <div class="small text-muted">FishHatcheryFishFarmMarineFarmArea</div>
-            
+            <div class="legacy-src">Treat_A/FishHatcheryFishFarmMarineFarmArea</div>
           </td>
           <td>
-            
-              <div>TreatA</div>
-              <div class="small text-muted">FishHatcheryFishFarmMarineFarmArea</div>
-            
+            <div class="legacy-src">TreatA/FishHatcheryFishFarmMarineFarmArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="treatl bh050 fishhatcheryfishfarmmarinefarmline treat_l">
-          <td>
-            <a href="fc/TreatL.html">TreatL</a>
-            <div class="small text-muted">FishHatcheryFishFarmMarineFarmLine</div>
-          </td>
-          <td>BH050</td>
-          <td>
-            
-              <div>Treat_L</div>
-              
-              <div class="small text-muted">FishHatcheryFishFarmMarineFarmLine</div>
-            
-          </td>
-          <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
-          </td>
-        </tr>
-        <tr data-search="treatl fc035 fishponddivision treat_l">
+        <tr data-search="treatl fc035 fishponddivision treat_l/fishponddivision">
           <td>
             <a href="fc/TreatL.html">TreatL</a>
             <div class="small text-muted">FishpondDivision</div>
+            
           </td>
           <td>FC035</td>
           <td>
-            
-              <div>Treat_L</div>
-              
-              <div class="small text-muted">FishpondDivision</div>
-            
+            <div class="legacy-src">Treat_L/FishpondDivision</div>
           </td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="treesa ec030 treesarea trees_a treesa">
+        <tr data-search="treatl fishhatcheryfishfarmmarinefarmline treat_l/fishhatcheryfishfarmmarinefarmline">
+          <td>
+            <a href="fc/TreatL.html">TreatL</a>
+            <div class="small text-muted">FishHatcheryFishFarmMarineFarmLine</div>
+            
+          </td>
+          <td>—</td>
+          <td>
+            <div class="legacy-src">Treat_L/FishHatcheryFishFarmMarineFarmLine</div>
+          </td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="treesa ec030 treesarea trees_a/treesarea treesa/treesarea">
           <td>
             <a href="fc/TreesA.html">TreesA</a>
             <div class="small text-muted">TreesArea</div>
+            
           </td>
           <td>EC030</td>
           <td>
-            
-              <div>Trees_A</div>
-              
-              <div class="small text-muted">TreesArea</div>
-            
+            <div class="legacy-src">Trees_A/TreesArea</div>
           </td>
           <td>
-            
-              <div>TreesA</div>
-              <div class="small text-muted">TreesArea</div>
-            
+            <div class="legacy-src">TreesA/TreesArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="treesp ec030 treespoint trees_p treesp">
+        <tr data-search="treesp ec030 treespoint trees_p/treespoint treesp/treespoint">
           <td>
             <a href="fc/TreesP.html">TreesP</a>
             <div class="small text-muted">TreesPoint</div>
+            
           </td>
           <td>EC030</td>
           <td>
-            
-              <div>Trees_P</div>
-              
-              <div class="small text-muted">TreesPoint</div>
-            
+            <div class="legacy-src">Trees_P/TreesPoint</div>
           </td>
           <td>
-            
-              <div>TreesP</div>
-              <div class="small text-muted">TreesPoint</div>
-            
+            <div class="legacy-src">TreesP/TreesPoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="tunnelc aq130 tunnelnodepoint tunnelc">
+        <tr data-search="tunnelc aq130 tunnelnodepoint tunnelc/tunnelnodepoint">
           <td>
             <a href="fc/TunnelC.html">TunnelC</a>
             <div class="small text-muted">TunnelNodePoint</div>
+            
           </td>
           <td>AQ130</td>
           <td>
-            
-              <span class="text-muted">No equivalent</span>
-            
+            <span class="text-muted">No equivalent</span>
           </td>
           <td>
-            
-              <div>TunnelC</div>
-              <div class="small text-muted">TunnelNodePoint</div>
-            
+            <div class="legacy-src">TunnelC/TunnelNodePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="tunnell aq130 tunnelline tunnel_l tunnell">
+        <tr data-search="tunnell aq130 tunnelline tunnel_l/tunnelline tunnell/tunnelline">
           <td>
             <a href="fc/TunnelL.html">TunnelL</a>
             <div class="small text-muted">TunnelLine</div>
+            
           </td>
           <td>AQ130</td>
           <td>
-            
-              <div>Tunnel_L</div>
-              
-              <div class="small text-muted">TunnelLine</div>
-            
+            <div class="legacy-src">Tunnel_L/TunnelLine</div>
           </td>
           <td>
-            
-              <div>TunnelL</div>
-              <div class="small text-muted">TunnelLine</div>
-            
+            <div class="legacy-src">TunnelL/TunnelLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="watrcrsa bh030 ditcharea ditch_a watrcrsa">
+        <tr data-search="watrcrsa bh030 ditcharea ditch_a/ditcharea watrcrsa/ditcharea">
           <td>
             <a href="fc/WatrcrsA.html">WatrcrsA</a>
             <div class="small text-muted">DitchArea</div>
+            
           </td>
           <td>BH030</td>
           <td>
-            
-              <div>Ditch_A</div>
-              
-              <div class="small text-muted">DitchArea</div>
-            
+            <div class="legacy-src">Ditch_A/DitchArea</div>
           </td>
           <td>
-            
-              <div>WatrcrsA</div>
-              <div class="small text-muted">DitchArea</div>
-            
+            <div class="legacy-src">WatrcrsA/DitchArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="watrcrsa bh140 riverstreamarea riverstream_a watrcrsa">
+        
+        
+        <tr data-search="watrcrsa bh140 riverstreamarea riverstream_a/riverstreamarea watrcrsa/riverstreamarea">
           <td>
             <a href="fc/WatrcrsA.html">WatrcrsA</a>
             <div class="small text-muted">RiverStreamArea</div>
+            
           </td>
           <td>BH140</td>
           <td>
-            
-              <div>RiverStream_A</div>
-              
-              <div class="small text-muted">RiverStreamArea</div>
-            
+            <div class="legacy-src">RiverStream_A/RiverStreamArea</div>
           </td>
           <td>
-            
-              <div>WatrcrsA</div>
-              <div class="small text-muted">RiverStreamArea</div>
-            
+            <div class="legacy-src">WatrcrsA/RiverStreamArea</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="watrcrsl bh030 ditchline ditch_l watrcrsl">
+        <tr data-search="watrcrsl bh030 ditchline ditch_l/ditchline watrcrsl/ditchline">
           <td>
             <a href="fc/WatrcrsL.html">WatrcrsL</a>
             <div class="small text-muted">DitchLine</div>
+            
           </td>
           <td>BH030</td>
           <td>
-            
-              <div>Ditch_L</div>
-              
-              <div class="small text-muted">DitchLine</div>
-            
+            <div class="legacy-src">Ditch_L/DitchLine</div>
           </td>
           <td>
-            
-              <div>WatrcrsL</div>
-              <div class="small text-muted">DitchLine</div>
-            
+            <div class="legacy-src">WatrcrsL/DitchLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="watrcrsl bh140 riverstreamline riverstream_l watrcrsl">
+        
+        
+        <tr data-search="watrcrsl bh140 riverstreamline riverstream_l/riverstreamline watrcrsl/riverstreamline">
           <td>
             <a href="fc/WatrcrsL.html">WatrcrsL</a>
             <div class="small text-muted">RiverStreamLine</div>
+            
           </td>
           <td>BH140</td>
           <td>
-            
-              <div>RiverStream_L</div>
-              
-              <div class="small text-muted">RiverStreamLine</div>
-            
+            <div class="legacy-src">RiverStream_L/RiverStreamLine</div>
           </td>
           <td>
-            
-              <div>WatrcrsL</div>
-              <div class="small text-muted">RiverStreamLine</div>
-            
+            <div class="legacy-src">WatrcrsL/RiverStreamLine</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
         
         
-        <tr data-search="wellsprp aa050 well(water)point wellspr_p wellsprp">
+        <tr data-search="watrcrsl canal_l">
+          <td>
+            <a href="fc/WatrcrsL.html">WatrcrsL</a>
+            <div class="small text-muted fst-italic">(Subtype not specified)</div>
+          </td>
+          <td>—</td>
+          <td>
+            <div class="legacy-src">Canal_L</div>
+          </td>
+          <td>
+            <span class="text-muted">No equivalent</span>
+          </td>
+          <td class="small text-muted"></td>
+        </tr>
+        
+        
+        <tr data-search="wellsprp aa050 well(water)point wellspr_p/well(water)point wellsprp/well(water)point">
           <td>
             <a href="fc/WellsprP.html">WellsprP</a>
             <div class="small text-muted">Well(Water)Point</div>
+            
           </td>
           <td>AA050</td>
           <td>
-            
-              <div>Wellspr_P</div>
-              
-              <div class="small text-muted">Well(Water)Point</div>
-            
+            <div class="legacy-src">Wellspr_P/Well(Water)Point</div>
           </td>
           <td>
-            
-              <div>WellsprP</div>
-              <div class="small text-muted">Well(Water)Point</div>
-            
+            <div class="legacy-src">WellsprP/Well(Water)Point</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        <tr data-search="wellsprp bh170 springwaterholepoint wellspr_p wellsprp">
+        
+        
+        <tr data-search="wellsprp bh170 springwaterholepoint wellspr_p/springwaterholepoint wellsprp/springwaterholepoint">
           <td>
             <a href="fc/WellsprP.html">WellsprP</a>
             <div class="small text-muted">SpringWaterHolePoint</div>
+            
           </td>
           <td>BH170</td>
           <td>
-            
-              <div>Wellspr_P</div>
-              
-              <div class="small text-muted">SpringWaterHolePoint</div>
-            
+            <div class="legacy-src">Wellspr_P/SpringWaterHolePoint</div>
           </td>
           <td>
-            
-              <div>WellsprP</div>
-              <div class="small text-muted">SpringWaterHolePoint</div>
-            
+            <div class="legacy-src">WellsprP/SpringWaterHolePoint</div>
           </td>
+          <td class="small text-muted"></td>
         </tr>
-        
         </tbody>
     </table>
   </div>

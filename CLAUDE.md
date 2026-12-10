@@ -3,13 +3,10 @@
 ## Pipeline overview
 
 ```
-references/HDM_<version>.xml ─────────────┐
-                                     ↓
-apply_corrections.py (10k membership fixes) ──┐
-temp/Copy of FeatureMapping...csv → import_legacy_mapping.py ──┤
-                                                  ↓
-                                            db/topo.db → build.py → docs/
-                                                                          ↑ deployed to GitHub Pages
+references/HDM_<version>.xml ──┐   (what exists: FCs, subtypes, fields, domains)
+                               ├──→ build.py ──→ docs/  (deployed to GitHub Pages)
+db/topo.db ────────────────────┘   (what is said about it: definitions, guides,
+                                    remarks, legacy sources — all hand-edited)
 ```
 
 `references/HDM_<version>.xml` (the HDM geodatabase schema export) is the **single
@@ -24,13 +21,10 @@ There is no badge system — the site is a flat, contractor-facing view of the H
 schema, with legacy 10k/50k mappings on a separate `legacy.html` page.
 
 `references/` (the HDM XML) **is committed**, so a fresh clone can run `build.py`
-straight away. `temp/` is gitignored: `import_legacy_mapping.py` needs the
-feature-mapping CSV from there, so anyone re-importing the legacy mapping needs their
-own copy. Keep only the current `HDM_<version>.xml` in `references/`.
+straight away. Keep only the current `HDM_<version>.xml` in `references/`.
 
-Always run scripts from the repo root. Normal order after any source change:
-`python apply_corrections.py` (if 10k corrections changed) → `python import_legacy_mapping.py`
-(if the mapping sheet changed) → `python build.py`.
+Always run scripts from the repo root: `python sync_subtypes.py` (when the XML
+changes) → `python build.py`.
 
 ---
 
@@ -75,22 +69,13 @@ Add the new export as `references/HDM_<version>.xml` (build.py uses the newest v
 4. Commit: `references/HDM_<version>.xml` + `docs/` + `db/topo.db` if changed
    (delete the old XML from `references/` so only the current one is committed)
 
-### 10k/50k membership fix (wrong mapping target)
-1. `apply_corrections.py` — add or update entry in `CORRECTIONS_10K`
-2. Run `python apply_corrections.py`
-3. Run `python build.py`
-4. Commit: `apply_corrections.py` + `db/topo.db` + `docs/`
-
-### Legacy mapping sheet updated (`temp/Copy of FeatureMapping...csv`)
-(Also refreshes the Legacy column on every FC page's Definitions card.)
-1. Run `python import_legacy_mapping.py` (drops and reimports the whole
-   `legacy_mapping` table from the CSV — wipes any manual edits made directly
-   in that table. Persistent fixes belong in the `legacy_subtype_overrides`
-   table instead: one row per `(fcode, csv_fcsubtype)` as it appears in the CSV;
-   `corrected_fcsubtype` replaces the subtype name, `subtype_10k_label` sets the
-   10k subtype shown (`''` = "confirmed no 10k subtype", NULL = no override))
-2. Run `python build.py`
-3. Commit: `import_legacy_mapping.py` + `db/topo.db` + `docs/`
+### Legacy mapping change (add/fix where a 10k or 50k feature went)
+Edit `legacy_sources` in `db/topo.db` directly — it is the source of truth (it was
+migrated once from the Leyte data-loading CSV; there is no import script any more).
+One row per legacy source → HDM target (see table notes below). It feeds the
+Legacy column on FC pages, `legacy.html` and the sidebar's 10k-name search.
+1. Run `python build.py`
+2. Commit: `db/topo.db` + `docs/`
 
 ### Extraction guide / definition text fix
 Edit `db/topo.db` directly: `fc_definitions` (definition, capture_conditions)
@@ -111,10 +96,9 @@ no script for this — it's reviewed and corrected by hand. Then:
 3. Commit: `static/style.css` + `docs/static/style.css`
 
 ### Nav data / sidebar search change
-1. Edit `templates/base.html` (JS) and/or `build.py` (`write_nav_data`,
-   `get_sidebar_items`). The sidebar search already matches both the HDM name
-   and legacy 1:10k display names (via `fc_membership`) — if extending search,
-   keep that behavior.
+1. Edit `templates/base.html` (JS) and/or `build.py` (`write_nav_data`). The
+   sidebar search matches both the HDM name and 1:10k source FC names (from
+   `legacy_sources`) — if extending search, keep that behavior.
 2. Run `python build.py`
 3. Commit: `templates/base.html` + `build.py` + `docs/`
 
@@ -125,13 +109,12 @@ no script for this — it's reviewed and corrected by hand. Then:
 | File | Purpose |
 |------|---------|
 | `references/HDM_<version>.xml` | Authoritative HDM schema export (newest `HDM_<version>.xml` wins; currently 9.3) — defines which FCs AND subtypes exist |
-| `apply_corrections.py` | Applies `CORRECTIONS_10K` (re-points 10k `fc_membership` rows at the right HDM FC), ensures new HDM FC rows exist, removes orphaned stubs |
-| `import_legacy_mapping.py` | Rebuilds `legacy_mapping` table from the feature-mapping CSV (source for `legacy.html`) |
 | `sync_subtypes.py` | Diffs the XML's subtypes against `fc_subtypes`; `--fix` repairs renames/fcode changes/new rows without breaking definition links |
 | `build.py` | Generates all HTML from the XML + `db/topo.db` into `docs/` |
 | `templates/base.html` | Shared layout + sidebar JS (search matches HDM name + legacy 10k names) |
 | `templates/fc_detail.html` | FC detail page — Definitions card (was "Subtypes"), Extraction Guide card (was "Extraction Rules"), Additional Remarks card (currently hidden via `show_remarks_card` flag), Domain Comparison |
-| `templates/legacy.html` | Legacy 10k/50k mapping page, grouped by real HDM FC, cross-validated against the XML |
+| `templates/legacy.html` | Legacy 10k/50k mapping page: one row per XML subtype, from `legacy_sources` |
+| `templates/_legacy.html` | Macros rendering a legacy source (+ conditions, remarks), shared by the FC page and `legacy.html` |
 | `templates/index.html` | Landing page template |
 | `static/style.css` | Source CSS (copied to `docs/static/` on build) |
 | `docs/static/nav-data.js` | Generated sidebar data — do not edit manually |
@@ -144,16 +127,33 @@ one `fc_*` table per card on the FC detail page.
 
 | Table | Card / purpose |
 |-------|----------------|
-| `feature_classes` | Hub. One row per FC; `canonical_name` is unique; `kind` = `hdm` (in the XML, gets a page) or `legacy` (stub only referenced by lineage/legacy mapping) |
+| `feature_classes` | Hub. One row per HDM FC in the XML; `canonical_name` is unique |
 | `fc_subtypes` | Subtype list per FC (`fcode`, `subtype_name`, `tms_action`) — **manually synced to the XML** (see warning above). |
-| `fc_definitions` | **Definitions** card — per `(subtype_id, scale)`: `definition`, `capture_conditions`. The card's **Legacy column is not stored here** — `build.py` computes it from `legacy_mapping` (same rows/matching as `legacy.html`), so editing the mapping updates both pages |
+| `fc_definitions` | **Definitions** card — per `(subtype_id, scale)`: `definition`, `capture_conditions`. The card's **Legacy column is not stored here** — it comes from `legacy_sources` (same rows as `legacy.html`) |
 | `fc_extraction_guides` | **Extraction Guide** card — per `(subtype_id, scale)`: `extraction_guide`, `page_ref` |
 | `fc_remarks` | **Additional Remarks** card (currently hidden) — per subtype |
 | `fc_field_remarks` | **Fields** card — per-field remarks (field list itself comes from the XML) |
 | `fc_domains`, `fc_domain_rows` | **Domain Comparison** card |
-| `fc_membership` | Lineage — 10k/50k source display names linked to an FC; also feeds sidebar search |
-| `legacy_mapping`, `legacy_subtype_overrides` | Page-level import data for `legacy.html` (not FC-keyed; text-matched against the XML at build time). Overrides are applied by `import_legacy_mapping.py` |
+| `legacy_sources` | **Legacy mapping** — one row per legacy source feeding an HDM target (see below) |
 | `archived_extraction_rules` | 24 old extraction rules that were never linked to a subtype (never displayed). Kept for reference; link to a subtype and move into `fc_definitions`/`fc_extraction_guides` if they should show |
+
+### `legacy_sources` columns
+Mappings are often not 1:1, so each row records one legacy source and exactly how
+it lands in HDM:
+
+| Column | Meaning |
+|--------|---------|
+| `scale` | `10k` or `50k` |
+| `legacy_fc`, `legacy_subtype` | The legacy FC (e.g. `Pavement_A`) and subtype; subtype NULL = the whole FC / no subtype |
+| `legacy_condition` | Shown as written. How to pick the features out of `legacy_fc` when it holds more than this, e.g. `where BFC = 129 (Airport Terminal)`, `mixed in with other named features`, `golf courses only` |
+| `fc_id`, `subtype_id` | HDM target, as FKs (never text). `subtype_id` NULL = FC-level (shown as "(Subtype not specified)"); `fc_id` NULL = **dropped from HDM** (kept for the record, not shown on the site) |
+| `hdm_condition` | Attribute the features get in HDM when there's no subtype of their own, e.g. `MCC = 21 (Concrete)` (Pavement_A → GroundA), `TUC = Alley` (Alley_L → RoadL) |
+| `remarks` | **Shown on the site** — the contractor-facing "why" for non-obvious mappings (e.g. AirportAirfield_A → RunwayA, not AerofacA) |
+| `fcode`, `hdm_action`, `loading_notes` | Internal record from the Leyte data-loading sheet (record counts etc.); not shown |
+
+Several rows can point at one subtype (e.g. Ground_A and Pavement_A → GroundA), and one
+legacy FC can feed several targets (e.g. GeoNames_P). Deleting a subtype via
+`sync_subtypes.py --prune` cascades to its legacy sources.
 
 ## Known pending work
 - **Fields / Domains**: the Fields card (fields + coded-value/range domains) is

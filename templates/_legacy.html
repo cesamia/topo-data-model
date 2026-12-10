@@ -1,0 +1,12 @@
+{# Shared rendering of legacy_sources rows — used by fc_detail.html and legacy.html #}
+{% macro source(s, pill=true) -%}
+<div class="legacy-src">
+  {%- if pill %}<span class="scale-pill scale-pill-{{ s.scale }}">1:{{ s.scale }}</span>{% endif %}{{ s.label }}
+  {%- if s.legacy_condition %}<div class="legacy-cond">{{ s.legacy_condition }}</div>{% endif %}
+  {%- if s.hdm_condition %}<div class="legacy-cond">→ loaded with {{ s.hdm_condition }}</div>{% endif -%}
+</div>
+{%- endmacro %}
+
+{% macro remarks(sources) -%}
+{% for r in sources | map(attribute='remarks') | select | unique %}<div class="legacy-remark">{{ r }}</div>{% endfor %}
+{%- endmacro %}

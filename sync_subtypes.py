@@ -11,7 +11,7 @@ two disagree, content silently stops showing. This compares them per feature cla
   new       in the XML, no fc_subtypes row        -> INSERT (no definition/guide yet)
   removed   fc_subtypes row, not in the XML       -> reported; only deleted with --prune,
                                                      because that also deletes its
-                                                     definitions/guides/remarks
+                                                     definitions/guides/remarks/legacy sources
 
 Usage (repo root):
     python sync_subtypes.py            report only; exit 1 if there is drift
@@ -111,7 +111,7 @@ def format_report(conn, d: dict) -> str:
 
 def apply_fixes(conn, d: dict, prune: bool = False) -> None:
     for fc in d["missing_fc"]:
-        conn.execute("INSERT INTO feature_classes(canonical_name, kind) VALUES(?, 'hdm')", (fc,))
+        conn.execute("INSERT INTO feature_classes(canonical_name) VALUES(?)", (fc,))
     ids = {r[1]: r[0] for r in conn.execute("SELECT id, canonical_name FROM feature_classes")}
     for x in d["fcode"]:
         conn.execute("UPDATE fc_subtypes SET fcode=? WHERE id=?", (x["new"], x["id"]))
@@ -122,7 +122,7 @@ def apply_fixes(conn, d: dict, prune: bool = False) -> None:
                      (x["fc_id"] or ids[x["fc"]], x["fcode"], x["name"]))
     if prune:
         for x in d["removed"]:
-            conn.execute("DELETE FROM fc_subtypes WHERE id=?", (x["id"],))  # cascades to card tables
+            conn.execute("DELETE FROM fc_subtypes WHERE id=?", (x["id"],))  # cascades to card tables + legacy_sources
     conn.commit()
 
 

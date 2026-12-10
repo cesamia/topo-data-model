@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ fc.canonical_name }} — HDM{% endblock %}
 
+{% import "_legacy.html" as L %}
 {% block content %}
 <div class="detail-wrap mx-auto" style="max-width:1100px">
 
@@ -10,9 +11,14 @@
   </div>
 
   {# ── Definitions ── #}
+  {# One row per XML subtype; plus a row for legacy sources mapped to the FC
+     without a specific subtype (or the only row, if the FC has no subtypes). #}
+  {% set def_rows = fc.subtypes | list %}
+  {% if fc.fc_level_legacy or not def_rows %}
+    {% set def_rows = def_rows + [{'fcode': none, 'subtype_name': none, 'legacy': fc.fc_level_legacy, 'fc_level': true}] %}
+  {% endif %}
   <div class="card mb-3 shadow-sm">
     <div class="card-header sh-section-header">Definitions</div>
-    {% if fc.subtypes %}
     <div class="table-responsive">
       <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
         <thead>
@@ -20,17 +26,22 @@
             <th style="width:70px">F-Code</th>
             <th style="width:18%">Subtype</th>
             <th>Definitions</th>
-            <th style="width:22%">Legacy</th>
+            <th style="width:26%">Legacy</th>
           </tr>
         </thead>
         <tbody>
-          {% for st in fc.subtypes %}
+          {% for st in def_rows %}
           {% set rule = st.rule_10k if (st.rule_10k and st.rule_10k.definition) else st.rule_50k %}
-          {% set has_10k = st.legacy | selectattr('label_10k') | list | length > 0 %}
+          {% set src10 = st.legacy | selectattr('scale', 'equalto', '10k') | list %}
+          {% set src50 = st.legacy | selectattr('scale', 'equalto', '50k') | list %}
           {% set needs_10k = (not st.legacy) and st.tms_action and ('10k' in st.tms_action|lower) and (st.tms_action|lower).startswith(('add','edit','check')) %}
           <tr>
             <td>{% if st.fcode %}<code class="fcode">{{ st.fcode }}</code>{% else %}<span class="text-muted">—</span>{% endif %}</td>
+            {% if st.fc_level %}
+            <td class="font-monospace text-muted" style="font-size:12px">{{ '(Subtype not specified)' if fc.subtypes else '(No subtype)' }}</td>
+            {% else %}
             <td class="font-monospace" style="font-size:12px">{{ st.subtype_name }}</td>
+            {% endif %}
             <td class="eg-cell">
               {% if rule and rule.definition %}
                 <div class="eg-text" id="def-{{ loop.index }}">{{ rule.definition }}</div>
@@ -40,55 +51,22 @@
               {% endif %}
             </td>
             <td class="text-muted" style="font-size:12px">
-              {# Legacy sources come from legacy_mapping — same data as legacy.html #}
-              {% for l in st.legacy if l.label_10k %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ l.label_10k }}</div>
-              {% endfor %}
+              {# Legacy sources come from legacy_sources — same data as legacy.html #}
+              {% for s in src10 %}{{ L.source(s) }}{% endfor %}
               {% if needs_10k %}
                 <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
-              {% elif not has_10k and st.legacy %}
+              {% elif not src10 and st.legacy %}
                 <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="text-muted">No equivalent</span></div>
               {% endif %}
-              {% for l in st.legacy if l.label_50k %}
-                <div><span class="scale-pill scale-pill-50k">1:50k</span>{{ l.label_50k }}</div>
-              {% endfor %}
+              {% for s in src50 %}{{ L.source(s) }}{% endfor %}
               {% if not st.legacy and not needs_10k %}—{% endif %}
+              {{ L.remarks(st.legacy) }}
             </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {% else %}
-    <div class="table-responsive">
-      <table class="table table-sm table-hover mb-0 sh-table" style="table-layout:fixed;width:100%">
-        <thead>
-          <tr>
-            <th style="width:70px">F-Code</th>
-            <th style="width:18%">Subtype</th>
-            <th>Definitions</th>
-            <th style="width:22%">Legacy</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="text-muted">—</td>
-            <td class="font-monospace text-muted" style="font-size:12px">(No subtype)</td>
-            <td class="eg-cell"><span class="eg-missing">—</span></td>
-            <td class="text-muted" style="font-size:12px">
-              {% for name in fc.sources_10k %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span>{{ name }}</div>
-              {% endfor %}
-              {% for name in fc.sources_50k %}
-                <div><span class="scale-pill scale-pill-50k">1:50k</span>{{ name }}</div>
-              {% endfor %}
-              {% if not fc.sources_10k and not fc.sources_50k %}—{% endif %}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    {% endif %}
   </div>
 
   {# ── Additional Remarks (hidden for now) ── #}
