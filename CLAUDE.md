@@ -23,10 +23,10 @@ decide what exists — only what's said about what exists.
 There is no badge system — the site is a flat, contractor-facing view of the HDM
 schema, with legacy 10k/50k mappings on a separate `legacy.html` page.
 
-`references/` and `temp/` are both gitignored (not committed). Each person working
-on this repo needs their own local copy of `HDM_<version>.xml` (and the Excel/CSV source
-sheet in `temp/`) for `build.py` / `import_legacy_mapping.py`
-to run. Only `docs/` (the built output) and `db/topo.db` are committed.
+`references/` (the HDM XML) **is committed**, so a fresh clone can run `build.py`
+straight away. `temp/` is gitignored: `import_legacy_mapping.py` needs the
+feature-mapping CSV from there, so anyone re-importing the legacy mapping needs their
+own copy. Keep only the current `HDM_<version>.xml` in `references/`.
 
 Always run scripts from the repo root. Normal order after any source change:
 `python apply_corrections.py` (if 10k corrections changed) → `python import_legacy_mapping.py`
@@ -78,8 +78,8 @@ Add the new export as `references/HDM_<version>.xml` (build.py uses the newest v
 2. Run `python build.py`
 3. Verify: compare rendered subtypes per page against the XML (no mismatches
    expected — this was fully verified once; don't let it silently regress).
-4. Commit: `docs/` + `db/topo.db` if changed (`references/HDM_<version>.xml` is
-   gitignored — share the updated file with collaborators out-of-band)
+4. Commit: `references/HDM_<version>.xml` + `docs/` + `db/topo.db` if changed
+   (delete the old XML from `references/` so only the current one is committed)
 
 ### 10k/50k membership fix (wrong mapping target)
 1. `apply_corrections.py` — add or update entry in `CORRECTIONS_10K`
@@ -128,7 +128,7 @@ no script for this — it's reviewed and corrected by hand. Then:
 
 | File | Purpose |
 |------|---------|
-| `references/HDM_<version>.xml` | Authoritative HDM schema export (newest `HDM_<version>.xml` wins; currently 9.3) — defines which FCs AND subtypes exist (gitignored) |
+| `references/HDM_<version>.xml` | Authoritative HDM schema export (newest `HDM_<version>.xml` wins; currently 9.3) — defines which FCs AND subtypes exist |
 | `apply_corrections.py` | Applies `CORRECTIONS_10K` (re-points 10k `fc_membership` rows at the right HDM FC), ensures new HDM FC rows exist, removes orphaned stubs |
 | `import_legacy_mapping.py` | Rebuilds `legacy_mapping` table from the feature-mapping CSV (source for `legacy.html`) |
 | `build.py` | Generates all HTML from the XML + `db/topo.db` into `docs/` |
