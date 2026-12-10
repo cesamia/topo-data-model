@@ -165,6 +165,11 @@ legacy FC can feed several targets (e.g. GeoNames_P). Deleting a subtype via
 `sync_subtypes.py --prune` cascades to its legacy sources.
 
 ## Known pending work
+- **TODO — "add to 1:10k feature extraction" hint never shows**: in
+  `templates/fc_detail.html` (`needs_10k`), the hint only appears when a subtype has
+  no legacy source at all *and* its `tms_action` starts with Add/Edit/Check and
+  mentions 10k. No subtype meets both, so it's effectively dead. Decide on a rule
+  (e.g. any subtype with no legacy 1:10k source) — owner will revisit.
 - **Fields / Domains**: the Fields card (fields + coded-value/range domains) is
   built from the XML. Still open: `fc_field_remarks` is empty (Remarks column
   always "—"), and the DB-backed Domain Comparison card only exists for BuildA/BFC.

@@ -34,6 +34,7 @@
           {% set rule = st.rule_10k if (st.rule_10k and st.rule_10k.definition) else st.rule_50k %}
           {% set src10 = st.legacy | selectattr('scale', 'equalto', '10k') | list %}
           {% set src50 = st.legacy | selectattr('scale', 'equalto', '50k') | list %}
+          {# TODO: this condition never matches any subtype today, so the hint never shows — see CLAUDE.md "Known pending work" #}
           {% set needs_10k = (not st.legacy) and st.tms_action and ('10k' in st.tms_action|lower) and (st.tms_action|lower).startswith(('add','edit','check')) %}
           <tr>
             <td>{% if st.fcode %}<code class="fcode">{{ st.fcode }}</code>{% else %}<span class="text-muted">—</span>{% endif %}</td>
