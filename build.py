@@ -8,6 +8,8 @@ from pathlib import Path
 from xml.etree import ElementTree
 from jinja2 import Environment, FileSystemLoader
 
+from sync_subtypes import diff_subtypes, format_report, has_drift
+
 DB_FILE = "db/topo.db"
 
 
@@ -254,7 +256,7 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         db_row = conn.execute(
             "SELECT s.id, r.remarks, s.tms_action FROM fc_subtypes s"
             " LEFT JOIN fc_remarks r ON r.subtype_id = s.id"
-            " WHERE s.fc_id=? AND s.fcode=? AND LOWER(s.subtype_name)=LOWER(?)",
+            " WHERE s.fc_id=? AND s.fcode IS ? AND LOWER(s.subtype_name)=LOWER(?)",
             (fid, fcode, subtype_name),
         ).fetchone()
         subtypes.append({
@@ -342,6 +344,11 @@ def main():
         if element.find("ShapeType") is not None
     }
     xml_subtypes_by_fc = get_xml_subtypes(definition)
+    drift = diff_subtypes(conn, xml_subtypes_by_fc)
+    if has_drift(drift):
+        print("WARNING: fc_subtypes is out of sync with the XML (some definitions/guides may not show):")
+        print(format_report(conn, drift))
+        print("  -> run: python sync_subtypes.py --fix\n")
     xml_domains = get_xml_domains(definition)
     xml_fields_by_fc = get_xml_fields(definition, xml_domains)
     sidebar_items = get_sidebar_items(conn, hdm_names)

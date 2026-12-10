@@ -34,32 +34,26 @@ Always run scripts from the repo root. Normal order after any source change:
 
 ---
 
-## Important: the `fc_subtypes` DB table is NOT auto-synced from the XML
+## Important: `fc_subtypes` must be kept in sync with the XML
 
-`build.py` reads subtypes live from the XML's `<Subtypes>` block per feature class
-— that part is always correct and automatic. But the `fc_subtypes` table in
-`db/topo.db` (which stores `tms_action` and is the join key for
-`fc_definitions` / `fc_extraction_guides` / `fc_remarks` via `subtype_id`) is a **separate, manually maintained table** that
-was bulk-synced to match the XML once (see git history: "Overhaul subtypes DB
-table to match the XML exactly"). There is currently **no script** that re-syncs
-it automatically.
+`build.py` reads subtypes live from the XML's `<Subtypes>` block, so the *list* of
+subtypes on each page is always right. But the Definitions / Extraction Guide /
+Remarks cards hang off `fc_subtypes` rows (joined by FC + fcode + name), so when the
+XML and `fc_subtypes` disagree, that content **silently stops showing**.
 
-**If `references/HDM_<version>.xml` is replaced with a newer schema export that adds,
-renames, or removes subtypes**, the `fc_subtypes` table will drift out of sync:
-- New subtypes in the XML will still render fine (build.py falls back to
-  XML-only data with `id=None`), but they won't be able to show a definition,
-  extraction guide, or remarks until a matching row is added to `fc_subtypes`.
-- Renamed subtypes will silently lose their definition/guide links (the old
-  row stays under the old name, matched by nothing).
-- Removed subtypes will leave an orphaned row in `fc_subtypes` (harmless — it's
-  just never read — but dead weight).
+`sync_subtypes.py` handles this:
+- `python sync_subtypes.py` — report only (exit 1 on drift). `build.py` also runs this
+  check and prints a WARNING when there is drift.
+- `python sync_subtypes.py --fix` — fixes fcode changes and renames *in place* (same
+  `subtype_id`, so definitions/guides stay linked), and inserts rows for new subtypes
+  (they then need a definition/guide written by hand). Never deletes.
+- `python sync_subtypes.py --fix --prune` — also deletes subtypes that are gone from the
+  XML. This cascades to their definitions/guides/remarks, so read the report first.
 
-When this happens, the fix is the same manual process used originally: diff the
-XML's `(fcode, subtype_name)` pairs per FC against the `fc_subtypes` table, insert/
-relink rows, and remap any affected `subtype_id` values in `fc_definitions`/`fc_extraction_guides`/`fc_remarks`. **Do
-not skip this if you replace the XML with one that changed subtypes** — ask
-whoever updates `references/HDM_<version>.xml` whether subtypes changed before
-assuming `db/topo.db` is still accurate.
+Run it whenever `references/HDM_<version>.xml` changes. Renames are only detected when
+unambiguous (same name + different fcode, or same fcode + different name); anything
+else shows as REMOVED + NEW, which needs a human decision about which old content
+belongs to which new subtype.
 
 The card tables are matched to subtypes by `subtype_id` (an explicit FK), not
 by fuzzy `(fcode, name)` text matching — that was the old approach and it caused
@@ -72,9 +66,9 @@ void-area family, the well family). Never revert to text-based matching.
 
 ### New HDM feature class, field, or subtype change
 Add the new export as `references/HDM_<version>.xml` (build.py uses the newest version found and shows it in the sidebar), then:
-1. Check whether subtypes changed for any FC (see warning above) — if so,
-   manually sync the `fc_subtypes` table and relink any affected
-   `subtype_id` values in the card tables.
+1. Run `python sync_subtypes.py` (see section above). If it reports drift, run
+   `--fix` (and `--prune` after reading the report), then write definitions/guides
+   for any NEW subtypes.
 2. Run `python build.py`
 3. Verify: compare rendered subtypes per page against the XML (no mismatches
    expected — this was fully verified once; don't let it silently regress).
@@ -131,6 +125,7 @@ no script for this — it's reviewed and corrected by hand. Then:
 | `references/HDM_<version>.xml` | Authoritative HDM schema export (newest `HDM_<version>.xml` wins; currently 9.3) — defines which FCs AND subtypes exist |
 | `apply_corrections.py` | Applies `CORRECTIONS_10K` (re-points 10k `fc_membership` rows at the right HDM FC), ensures new HDM FC rows exist, removes orphaned stubs |
 | `import_legacy_mapping.py` | Rebuilds `legacy_mapping` table from the feature-mapping CSV (source for `legacy.html`) |
+| `sync_subtypes.py` | Diffs the XML's subtypes against `fc_subtypes`; `--fix` repairs renames/fcode changes/new rows without breaking definition links |
 | `build.py` | Generates all HTML from the XML + `db/topo.db` into `docs/` |
 | `templates/base.html` | Shared layout + sidebar JS (search matches HDM name + legacy 10k names) |
 | `templates/fc_detail.html` | FC detail page — Definitions card (was "Subtypes"), Extraction Guide card (was "Extraction Rules"), Additional Remarks card (currently hidden via `show_remarks_card` flag), Domain Comparison |
