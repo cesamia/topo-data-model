@@ -5,7 +5,7 @@
 ```
 references/HDM_9.2.xml ─────────────┐
                                      ↓
-temp/SchemaChangeLog.xlsx → apply_changelog.py ──┐
+apply_corrections.py (10k membership fixes) ──┐
 temp/Copy of FeatureMapping...csv → import_legacy_mapping.py ──┤
                                                   ↓
                                             db/topo.db → build.py → docs/
@@ -25,11 +25,11 @@ There is no badge system — the site is a flat, contractor-facing view of the H
 
 `references/` and `temp/` are both gitignored (not committed). Each person working
 on this repo needs their own local copy of `HDM_9.2.xml` (and the Excel/CSV source
-sheets in `temp/`) for `build.py` / `apply_changelog.py` / `import_legacy_mapping.py`
+sheet in `temp/`) for `build.py` / `import_legacy_mapping.py`
 to run. Only `docs/` (the built output) and `db/topo.db` are committed.
 
 Always run scripts from the repo root. Normal order after any source change:
-`python apply_changelog.py` (if changelog changed) → `python import_legacy_mapping.py`
+`python apply_corrections.py` (if 10k corrections changed) → `python import_legacy_mapping.py`
 (if the mapping sheet changed) → `python build.py`.
 
 ---
@@ -81,16 +81,11 @@ Replace `references/HDM_9.2.xml` with the updated schema export, then:
 4. Commit: `docs/` + `db/topo.db` if changed (`references/HDM_9.2.xml` is
    gitignored — share the updated file with collaborators out-of-band)
 
-### New changelog entries from Excel
-1. Run `python apply_changelog.py` (re-imports all entries from `temp/SchemaChangeLog.xlsx`)
-2. Run `python build.py`
-3. Commit: `apply_changelog.py` + `db/topo.db` + `docs/`
-
 ### 10k/50k membership fix (wrong mapping target)
-1. `apply_changelog.py` — add or update entry in `CORRECTIONS_10K`
-2. Run `python apply_changelog.py`
+1. `apply_corrections.py` — add or update entry in `CORRECTIONS_10K`
+2. Run `python apply_corrections.py`
 3. Run `python build.py`
-4. Commit: `apply_changelog.py` + `db/topo.db` + `docs/`
+4. Commit: `apply_corrections.py` + `db/topo.db` + `docs/`
 
 ### Legacy mapping sheet updated (`temp/Copy of FeatureMapping...csv`)
 (Also refreshes the Legacy column on every FC page's Definitions card.)
@@ -134,11 +129,11 @@ no script for this — it's reviewed and corrected by hand. Then:
 | File | Purpose |
 |------|---------|
 | `references/HDM_9.2.xml` | Authoritative HDM 9.2 schema export — defines which FCs AND subtypes exist (gitignored) |
-| `apply_changelog.py` | Imports changelog entries into `fc_changelog`, fixes 10k memberships (no longer touches extraction rules — those are hand-curated) |
+| `apply_corrections.py` | Applies `CORRECTIONS_10K` (re-points 10k `fc_membership` rows at the right HDM FC), ensures new HDM FC rows exist, removes orphaned stubs |
 | `import_legacy_mapping.py` | Rebuilds `legacy_mapping` table from the feature-mapping CSV (source for `legacy.html`) |
 | `build.py` | Generates all HTML from the XML + `db/topo.db` into `docs/` |
 | `templates/base.html` | Shared layout + sidebar JS (search matches HDM name + legacy 10k names) |
-| `templates/fc_detail.html` | FC detail page — Definitions card (was "Subtypes"), Extraction Guide card (was "Extraction Rules"), Additional Remarks card (currently hidden via `show_remarks_card` flag), Domain Comparison, Changelog |
+| `templates/fc_detail.html` | FC detail page — Definitions card (was "Subtypes"), Extraction Guide card (was "Extraction Rules"), Additional Remarks card (currently hidden via `show_remarks_card` flag), Domain Comparison |
 | `templates/legacy.html` | Legacy 10k/50k mapping page, grouped by real HDM FC, cross-validated against the XML |
 | `templates/index.html` | Landing page template |
 | `static/style.css` | Source CSS (copied to `docs/static/` on build) |
@@ -160,7 +155,6 @@ one `fc_*` table per card on the FC detail page. Schema was reorganized by
 | `fc_remarks` | **Additional Remarks** card (currently hidden) — per subtype |
 | `fc_field_remarks` | **Fields** card — per-field remarks (field list itself comes from the XML) |
 | `fc_domains`, `fc_domain_rows` | **Domain Comparison** card |
-| `fc_changelog` | **Changelog** card |
 | `fc_membership` | Lineage — 10k/50k source display names linked to an FC; also feeds sidebar search |
 | `legacy_mapping`, `legacy_subtype_overrides` | Page-level import data for `legacy.html` (not FC-keyed; text-matched against the XML at build time). Overrides are applied by `import_legacy_mapping.py` |
 | `archived_extraction_rules` | 24 old extraction rules that were never linked to a subtype (never displayed). Kept for reference; link to a subtype and move into `fc_definitions`/`fc_extraction_guides` if they should show |

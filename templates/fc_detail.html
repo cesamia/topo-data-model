@@ -283,27 +283,6 @@
   </div>
   {% endfor %}
 
-  {# ── Changelog (hidden) ── #}
-  {% if false and fc.changelog %}
-  <div class="card mb-3 shadow-sm">
-    <div class="card-header sh-section-header">Changelog</div>
-    <div class="card-body p-0">
-      {% for cl in fc.changelog %}
-      <div class="cl-entry d-flex gap-3 px-3 py-2 border-bottom">
-        <span class="cl-date text-muted">{{ cl.change_date | format_date }}</span>
-        <div class="flex-grow-1">
-          {{ cl.change_text }}
-          <div class="small text-muted">
-            {% if cl.source and cl.source != 'nan' %} · {{ cl.source }}{% endif %}
-            {% if cl.version and cl.version not in ('nan', '0.0') %} · v{{ cl.version }}{% endif %}
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
-
 </div>
 
 <script>

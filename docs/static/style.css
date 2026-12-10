@@ -59,9 +59,6 @@
   color: #2e7d9e;
 }
 
-/* ── Changelog ──────────────────────────────────────────────── */
-.cl-date   { font-size: 11px; color: #9baab8; min-width: 90px; flex-shrink: 0; padding-top: 2px; }
-
 /* ── Extraction Rules ───────────────────────────────────────── */
 .eg-cell { font-size: 12px; line-height: 1.55; color: #3a4c60; word-wrap: break-word; }
 .eg-text {

@@ -14,14 +14,6 @@ OUT_DIR = Path("docs")
 STATIC_DIR = Path("static")
 
 
-# ── Jinja2 filters ────────────────────────────────────────────────────────────
-
-def format_date(d: str | None) -> str:
-    if not d or d in ("nan", "NaT"):
-        return "—"
-    return d.replace(" 00:00:00", "")
-
-
 def get_sidebar_items(conn: sqlite3.Connection, hdm_names: set[str]) -> list[dict]:
     items = [
         {
@@ -258,11 +250,6 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
             "tms_action": db_row["tms_action"] if db_row else None,
         })
 
-    changelog = [dict(r) for r in conn.execute(
-        "SELECT change_text, source, change_date, version, change_type"
-        " FROM fc_changelog WHERE fc_id=? ORDER BY sort_order", (fid,)
-    ).fetchall()]
-
     for st in subtypes:
         st["legacy"] = legacy_sources_for_subtype(legacy_rows, st["subtype_name"])
         st["rule_10k"] = get_extraction_rule(conn, "10k", st["id"])
@@ -291,7 +278,6 @@ def get_fc_detail(conn: sqlite3.Connection, fc_row, xml_subtypes: list[tuple[str
         "sources_10k": sources_10k,
         "sources_50k": sources_50k,
         "subtypes": subtypes,
-        "changelog": changelog,
         "domains": domains,
         "fields": fields,
     }
@@ -329,7 +315,6 @@ def main():
     conn.execute("PRAGMA foreign_keys=ON")
 
     env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
-    env.filters["format_date"] = format_date
 
     (OUT_DIR / "fc").mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "static").mkdir(parents=True, exist_ok=True)
