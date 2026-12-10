@@ -240,11 +240,13 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-2">
 
-                  <option value="-32768">-32768 — -32768</option>
+                  <option value="-32768" data-desc="">-32768 — -32768</option>
 
                 </select>
+                <div class="domain-desc" id="dd-2" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -256,17 +258,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="3">3 — Dry</option>
+                  <option value="3" data-desc="">3 — Dry</option>
 
-                  <option value="6">6 — Non-Perennial/Intermittent/Fluctuating</option>
+                  <option value="6" data-desc="">6 — Non-Perennial/Intermittent/Fluctuating</option>
 
-                  <option value="8">8 — Perennial/Permanent</option>
+                  <option value="8" data-desc="">8 — Perennial/Permanent</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -290,15 +294,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-5">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="10">10 — Salt</option>
+                  <option value="10" data-desc="">10 — Salt</option>
 
-                  <option value="11">11 — Fresh</option>
+                  <option value="11" data-desc="">11 — Fresh</option>
 
                 </select>
+                <div class="domain-desc" id="dd-5" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -353,6 +359,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

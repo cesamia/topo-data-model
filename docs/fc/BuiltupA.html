@@ -186,15 +186,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-2">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Sparse to Moderate</option>
+                  <option value="1" data-desc="">1 — Sparse to Moderate</option>
 
-                  <option value="2">2 — Dense</option>
+                  <option value="2" data-desc="">2 — Dense</option>
 
                 </select>
+                <div class="domain-desc" id="dd-2" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -206,17 +208,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="62">62 — Partially Destroyed</option>
+                  <option value="62" data-desc="">62 — Partially Destroyed</option>
 
-                  <option value="7">7 — Destroyed</option>
+                  <option value="7" data-desc="">7 — Destroyed</option>
 
-                  <option value="999">999 — Other</option>
+                  <option value="999" data-desc="">999 — Other</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -240,21 +244,23 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-5">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="111">111 — Quartenary/4th Order</option>
+                  <option value="111" data-desc="">111 — Quartenary/4th Order</option>
 
-                  <option value="112">112 — Quintary/5th Order</option>
+                  <option value="112" data-desc="">112 — Quintary/5th Order</option>
 
-                  <option value="26">26 — Primary/1st Order</option>
+                  <option value="26" data-desc="">26 — Primary/1st Order</option>
 
-                  <option value="30">30 — Secondary/2nd Order</option>
+                  <option value="30" data-desc="">30 — Secondary/2nd Order</option>
 
-                  <option value="31">31 — Tertiary/3rd Order</option>
+                  <option value="31" data-desc="">31 — Tertiary/3rd Order</option>
 
                 </select>
+                <div class="domain-desc" id="dd-5" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -297,6 +303,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

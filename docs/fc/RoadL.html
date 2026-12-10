@@ -185,15 +185,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-2">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Accurate</option>
+                  <option value="1" data-desc="">1 — Accurate</option>
 
-                  <option value="2">2 — Approximate</option>
+                  <option value="2" data-desc="">2 — Approximate</option>
 
                 </select>
+                <div class="domain-desc" id="dd-2" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -205,15 +207,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="28">28 — Operational</option>
+                  <option value="28" data-desc="">28 — Operational</option>
 
-                  <option value="5">5 — Under Construction</option>
+                  <option value="5" data-desc="">5 — Under Construction</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -225,15 +229,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-4">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="25">25 — Suspended or Elevated Above Ground or Water Surface</option>
+                  <option value="25" data-desc="">25 — Suspended or Elevated Above Ground or Water Surface</option>
 
-                  <option value="8">8 — On Ground Surface</option>
+                  <option value="8" data-desc="">8 — On Ground Surface</option>
 
                 </select>
+                <div class="domain-desc" id="dd-4" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -257,15 +263,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-6">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — With Median</option>
+                  <option value="1" data-desc="">1 — With Median</option>
 
-                  <option value="2">2 — Without Median</option>
+                  <option value="2" data-desc="">2 — Without Median</option>
 
                 </select>
+                <div class="domain-desc" id="dd-6" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -289,17 +297,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-8">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Hard/Paved</option>
+                  <option value="1" data-desc="">1 — Hard/Paved</option>
 
-                  <option value="2">2 — Loose/Unpaved</option>
+                  <option value="2" data-desc="">2 — Loose/Unpaved</option>
 
-                  <option value="3">3 — Loose/Light</option>
+                  <option value="3" data-desc="">3 — Loose/Light</option>
 
                 </select>
+                <div class="domain-desc" id="dd-8" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -323,17 +333,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-10">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="13">13 — Primary Route</option>
+                  <option value="13" data-desc="">13 — Primary Route</option>
 
-                  <option value="14">14 — Secondary Route</option>
+                  <option value="14" data-desc="">14 — Secondary Route</option>
 
-                  <option value="15">15 — Limited Access</option>
+                  <option value="15" data-desc="">15 — Limited Access</option>
 
                 </select>
+                <div class="domain-desc" id="dd-10" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -345,21 +357,23 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-11">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="4">4 — Road</option>
+                  <option value="4" data-desc="">4 — Road</option>
 
-                  <option value="6">6 — Streets</option>
+                  <option value="6" data-desc="">6 — Streets</option>
 
-                  <option value="7">7 — Through Route</option>
+                  <option value="7" data-desc="">7 — Through Route</option>
 
-                  <option value="17">17 — Pedestrian</option>
+                  <option value="17" data-desc="">17 — Pedestrian</option>
 
-                  <option value="25">25 — Alley</option>
+                  <option value="25" data-desc="">25 — Alley</option>
 
                 </select>
+                <div class="domain-desc" id="dd-11" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -371,23 +385,25 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-12">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="23">23 — International</option>
+                  <option value="23" data-desc="">23 — International</option>
 
-                  <option value="4">4 — National</option>
+                  <option value="4" data-desc="">4 — National</option>
 
-                  <option value="6">6 — Private</option>
+                  <option value="6" data-desc="">6 — Private</option>
 
-                  <option value="999">999 — Other</option>
+                  <option value="999" data-desc="">999 — Other</option>
 
-                  <option value="16">16 — City / Municipal</option>
+                  <option value="16" data-desc="">16 — City / Municipal</option>
 
-                  <option value="33">33 — Provincial</option>
+                  <option value="33" data-desc="">33 — Provincial</option>
 
                 </select>
+                <div class="domain-desc" id="dd-12" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -399,17 +415,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-13">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — All Weather</option>
+                  <option value="1" data-desc="">1 — All Weather</option>
 
-                  <option value="2">2 — Fair/Dry Weather</option>
+                  <option value="2" data-desc="">2 — Fair/Dry Weather</option>
 
-                  <option value="3">3 — Winter Only</option>
+                  <option value="3" data-desc="">3 — Winter Only</option>
 
                 </select>
+                <div class="domain-desc" id="dd-13" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -433,15 +451,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-15">
 
-                  <option value="5">5 — Asphalt</option>
+                  <option value="5" data-desc="">5 — Asphalt</option>
 
-                  <option value="21">21 — Concrete</option>
+                  <option value="21" data-desc="">21 — Concrete</option>
 
-                  <option value="53">53 — Gravel</option>
+                  <option value="53" data-desc="">53 — Gravel</option>
 
                 </select>
+                <div class="domain-desc" id="dd-15" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -472,6 +492,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

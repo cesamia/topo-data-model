@@ -177,11 +177,13 @@
             <td class="text-muted" style="font-size:12px">{{ f.type }}</td>
             <td style="font-size:12px">
               {% if f.domain and f.domain.type == 'coded' %}
-                <select class="form-select form-select-sm" style="max-width:320px">
-                  {% for code, val in f.domain.options %}
-                  <option value="{{ code }}">{{ code }} — {{ val }}</option>
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-{{ loop.index }}">
+                  {% for code, val, desc in f.domain.options %}
+                  <option value="{{ code }}" data-desc="{{ desc or '' }}">{{ code }} — {{ val }}</option>
                   {% endfor %}
                 </select>
+                <div class="domain-desc" id="dd-{{ loop.index }}" aria-live="polite"></div>
               {% elif f.domain and f.domain.type == 'range' %}
                 <span class="text-muted">Range: {{ f.domain.min }}–{{ f.domain.max }}</span>
               {% else %}
@@ -278,6 +280,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

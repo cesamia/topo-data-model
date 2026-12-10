@@ -237,17 +237,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-2">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="28">28 — Operational</option>
+                  <option value="28" data-desc="">28 — Operational</option>
 
-                  <option value="3">3 — Reported</option>
+                  <option value="3" data-desc="">3 — Reported</option>
 
-                  <option value="6">6 — Abandoned/Disused</option>
+                  <option value="6" data-desc="">6 — Abandoned/Disused</option>
 
                 </select>
+                <div class="domain-desc" id="dd-2" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -259,17 +261,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="3">3 — Dry</option>
+                  <option value="3" data-desc="">3 — Dry</option>
 
-                  <option value="6">6 — Non-Perennial/Intermittent/Fluctuating</option>
+                  <option value="6" data-desc="">6 — Non-Perennial/Intermittent/Fluctuating</option>
 
-                  <option value="8">8 — Perennial/Permanent</option>
+                  <option value="8" data-desc="">8 — Perennial/Permanent</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -293,13 +297,15 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-5">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="116">116 — Water</option>
+                  <option value="116" data-desc="">116 — Water</option>
 
                 </select>
+                <div class="domain-desc" id="dd-5" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -311,17 +317,19 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-6">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Alkaline</option>
+                  <option value="1" data-desc="">1 — Alkaline</option>
 
-                  <option value="4">4 — Mineral</option>
+                  <option value="4" data-desc="">4 — Mineral</option>
 
-                  <option value="9">9 — Freshwater/Potable</option>
+                  <option value="9" data-desc="">9 — Freshwater/Potable</option>
 
                 </select>
+                <div class="domain-desc" id="dd-6" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -333,19 +341,21 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-7">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="2">2 — Walled-in Spring</option>
+                  <option value="2" data-desc="">2 — Walled-in Spring</option>
 
-                  <option value="3">3 — Artesian Well</option>
+                  <option value="3" data-desc="">3 — Artesian Well</option>
 
-                  <option value="4">4 — Fountain</option>
+                  <option value="4" data-desc="">4 — Fountain</option>
 
-                  <option value="5">5 — Dug or Drilled Well</option>
+                  <option value="5" data-desc="">5 — Dug or Drilled Well</option>
 
                 </select>
+                <div class="domain-desc" id="dd-7" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -388,6 +398,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

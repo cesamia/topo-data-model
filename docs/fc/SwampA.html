@@ -212,15 +212,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-2">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="200">200 — Herbaceous/Scrub Vegetation (excluding trees)</option>
+                  <option value="200" data-desc="">200 — Herbaceous/Scrub Vegetation (excluding trees)</option>
 
-                  <option value="201">201 — Trees</option>
+                  <option value="201" data-desc="">201 — Trees</option>
 
                 </select>
+                <div class="domain-desc" id="dd-2" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -232,29 +234,31 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="5">5 — Agriculture with scattered forests or rows of trees</option>
+                  <option value="5" data-desc="">5 — Agriculture with scattered forests or rows of trees</option>
 
-                  <option value="16">16 — Nipa Palm</option>
+                  <option value="16" data-desc="">16 — Nipa Palm</option>
 
-                  <option value="54">54 — Brushland medium to dense density</option>
+                  <option value="54" data-desc="">54 — Brushland medium to dense density</option>
 
-                  <option value="55">55 — With trees</option>
+                  <option value="55" data-desc="">55 — With trees</option>
 
-                  <option value="56">56 — Without trees</option>
+                  <option value="56" data-desc="">56 — Without trees</option>
 
-                  <option value="997">997 — Unpopulated</option>
+                  <option value="997" data-desc="">997 — Unpopulated</option>
 
-                  <option value="998">998 — Not applicable</option>
+                  <option value="998" data-desc="">998 — Not applicable</option>
 
-                  <option value="999">999 — Other</option>
+                  <option value="999" data-desc="">999 — Other</option>
 
-                  <option value="53">53 — Brushland open to medium density</option>
+                  <option value="53" data-desc="">53 — Brushland open to medium density</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -309,6 +313,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

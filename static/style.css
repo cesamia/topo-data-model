@@ -87,6 +87,10 @@
 .legacy-cond   { font-size: 11px; color: #7a8ca0; font-style: italic; padding-left: 4px; }
 .legacy-remark { font-size: 11px; color: #5a6e82; margin-top: 4px; border-left: 2px solid #d0d8e4; padding-left: 6px; }
 
+/* ── Fields card: domain code description ──────────────────── */
+.domain-desc         { max-width: 320px; margin-top: 4px; font-size: 11.5px; color: #3d5166; }
+.domain-desc-missing { color: #9baab8; font-style: italic; }
+
 /* ── Misc ───────────────────────────────────────────────────── */
 .rem-td   { font-size: 12px; color: #5a6e82; }
 .rem-cell { font-size: 11px; color: #9baab8; font-style: italic; display: block; margin-top: 2px; }

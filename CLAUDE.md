@@ -85,6 +85,12 @@ no script for this — it's reviewed and corrected by hand. Then:
 1. Run `python build.py`
 2. Commit: `db/topo.db` + `docs/`
 
+### Domain code description (Fields card)
+Insert/edit a row in `domain_code_descriptions` (`domain_name`, `code`, `description`);
+codes without one show "No description yet." Then:
+1. Run `python build.py` (check for WARNING lines about unmatched codes)
+2. Commit: `db/topo.db` + `docs/`
+
 ### Template / layout change
 1. Edit relevant file in `templates/`
 2. Run `python build.py`
@@ -134,6 +140,7 @@ one `fc_*` table per card on the FC detail page.
 | `fc_remarks` | **Additional Remarks** card (currently hidden) — per subtype |
 | `fc_field_remarks` | **Fields** card — per-field remarks (field list itself comes from the XML) |
 | `fc_domains`, `fc_domain_rows` | **Domain Comparison** card |
+| `domain_code_descriptions` | **Fields card** — description shown under a domain dropdown when a code is chosen. Per `(domain_name, code)`, both exactly as in the XML (`<DomainName>`, `<Code>`); one row serves every FC sharing the domain. The XML only has code + name, so these are written by hand. `build.py` warns about rows whose code is no longer in the XML |
 | `legacy_sources` | **Legacy mapping** — one row per legacy source feeding an HDM target (see below) |
 | `archived_extraction_rules` | 24 old extraction rules that were never linked to a subtype (never displayed). Kept for reference; link to a subtype and move into `fc_definitions`/`fc_extraction_guides` if they should show |
 

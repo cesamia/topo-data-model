@@ -199,15 +199,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-3">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="28">28 — Operational</option>
+                  <option value="28" data-desc="">28 — Operational</option>
 
-                  <option value="5">5 — Under Construction</option>
+                  <option value="5" data-desc="">5 — Under Construction</option>
 
                 </select>
+                <div class="domain-desc" id="dd-3" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -243,15 +245,17 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-6">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Traversable</option>
+                  <option value="1" data-desc="">1 — Traversable</option>
 
-                  <option value="2">2 — Non-Traversable</option>
+                  <option value="2" data-desc="">2 — Non-Traversable</option>
 
                 </select>
+                <div class="domain-desc" id="dd-6" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -263,21 +267,23 @@
             <td class="text-muted" style="font-size:12px">Integer</td>
             <td style="font-size:12px">
 
-                <select class="form-select form-select-sm" style="max-width:320px">
+                <select class="form-select form-select-sm domain-select" style="max-width:320px"
+                        aria-describedby="dd-7">
 
-                  <option value="0">0 — Unknown</option>
+                  <option value="0" data-desc="">0 — Unknown</option>
 
-                  <option value="1">1 — Both Road and Railroad</option>
+                  <option value="1" data-desc="">1 — Both Road and Railroad</option>
 
-                  <option value="3">3 — Railroad</option>
+                  <option value="3" data-desc="">3 — Railroad</option>
 
-                  <option value="38">38 — Canal</option>
+                  <option value="38" data-desc="">38 — Canal</option>
 
-                  <option value="4">4 — Road</option>
+                  <option value="4" data-desc="">4 — Road</option>
 
-                  <option value="41">41 — Aqueduct</option>
+                  <option value="41" data-desc="">41 — Aqueduct</option>
 
                 </select>
+                <div class="domain-desc" id="dd-7" aria-live="polite"></div>
 
             </td>
             <td class="text-muted" style="font-size:12px">—</td>
@@ -320,6 +326,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const el = document.getElementById(id);
     if (el && el.scrollHeight <= el.clientHeight) btn.style.display = 'none';
   });
+});
+
+// Fields card: show the chosen domain code's description under its dropdown
+function showDomainDesc(sel) {
+  const box = document.getElementById(sel.getAttribute('aria-describedby'));
+  const desc = sel.selectedOptions[0]?.dataset.desc;
+  box.textContent = desc || 'No description yet.';
+  box.classList.toggle('domain-desc-missing', !desc);
+}
+document.querySelectorAll('.domain-select').forEach(sel => {
+  sel.addEventListener('change', () => showDomainDesc(sel));
+  showDomainDesc(sel);
 });
 
 function domFilter(btn, status) {

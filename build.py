@@ -119,6 +119,23 @@ def get_xml_domains(hdm_root) -> dict[str, dict]:
     return result
 
 
+def add_code_descriptions(conn: sqlite3.Connection, xml_domains: dict[str, dict]) -> None:
+    """Turn each coded domain's options into (code, name, description) using the
+    domain_code_descriptions table (the XML only has code + name). Keyed by the XML's
+    domain name, so one description serves every FC that shares the domain. Warns
+    about rows that no longer match a code in the XML."""
+    descs = {(r[0], r[1]): r[2] for r in conn.execute(
+        "SELECT domain_name, code, description FROM domain_code_descriptions")}
+    used = set()
+    for name, dom in xml_domains.items():
+        if dom["type"] != "coded":
+            continue
+        dom["options"] = [(code, label, descs.get((name, code))) for code, label in dom["options"]]
+        used.update((name, code) for code, _, d in dom["options"] if d)
+    for domain_name, code in sorted(set(descs) - used):
+        print(f"WARNING: domain_code_descriptions has {domain_name}/{code}, which is not in the XML")
+
+
 def get_xml_fields(hdm_root, xml_domains: dict[str, dict]) -> dict[str, list[dict]]:
     """Per-FC field list (name, alias, type, domain) straight from the XML.
     Domain assignment lives on each subtype's FieldInfos (it's consistent
@@ -290,6 +307,7 @@ def main():
         print(format_report(conn, drift))
         print("  -> run: python sync_subtypes.py --fix\n")
     xml_domains = get_xml_domains(definition)
+    add_code_descriptions(conn, xml_domains)
     xml_fields_by_fc = get_xml_fields(definition, xml_domains)
     write_nav_data(conn, hdm_names, OUT_DIR)
 
