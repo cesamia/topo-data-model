@@ -3,7 +3,7 @@
 ## Pipeline overview
 
 ```
-references/HDM_9.2.xml ─────────────┐
+references/HDM_<version>.xml ─────────────┐
                                      ↓
 apply_corrections.py (10k membership fixes) ──┐
 temp/Copy of FeatureMapping...csv → import_legacy_mapping.py ──┤
@@ -12,7 +12,7 @@ temp/Copy of FeatureMapping...csv → import_legacy_mapping.py ──┤
                                                                           ↑ deployed to GitHub Pages
 ```
 
-`references/HDM_9.2.xml` (the HDM 9.2 geodatabase schema export) is the **single
+`references/HDM_<version>.xml` (the HDM geodatabase schema export) is the **single
 source of truth** for which feature classes and subtypes exist. `build.py` reads
 the XML directly — not `db/topo.db` — to decide which `docs/fc/*.html` pages to
 generate and which subtypes appear on each one. `db/topo.db` only supplies
@@ -21,10 +21,10 @@ guides/definitions, remarks, and legacy 10k/50k mapping info. It does **not**
 decide what exists — only what's said about what exists.
 
 There is no badge system — the site is a flat, contractor-facing view of the HDM
-9.2 schema, with legacy 10k/50k mappings on a separate `legacy.html` page.
+schema, with legacy 10k/50k mappings on a separate `legacy.html` page.
 
 `references/` and `temp/` are both gitignored (not committed). Each person working
-on this repo needs their own local copy of `HDM_9.2.xml` (and the Excel/CSV source
+on this repo needs their own local copy of `HDM_<version>.xml` (and the Excel/CSV source
 sheet in `temp/`) for `build.py` / `import_legacy_mapping.py`
 to run. Only `docs/` (the built output) and `db/topo.db` are committed.
 
@@ -44,7 +44,7 @@ was bulk-synced to match the XML once (see git history: "Overhaul subtypes DB
 table to match the XML exactly"). There is currently **no script** that re-syncs
 it automatically.
 
-**If `references/HDM_9.2.xml` is replaced with a newer schema export that adds,
+**If `references/HDM_<version>.xml` is replaced with a newer schema export that adds,
 renames, or removes subtypes**, the `fc_subtypes` table will drift out of sync:
 - New subtypes in the XML will still render fine (build.py falls back to
   XML-only data with `id=None`), but they won't be able to show a definition,
@@ -58,7 +58,7 @@ When this happens, the fix is the same manual process used originally: diff the
 XML's `(fcode, subtype_name)` pairs per FC against the `fc_subtypes` table, insert/
 relink rows, and remap any affected `subtype_id` values in `fc_definitions`/`fc_extraction_guides`/`fc_remarks`. **Do
 not skip this if you replace the XML with one that changed subtypes** — ask
-whoever updates `references/HDM_9.2.xml` whether subtypes changed before
+whoever updates `references/HDM_<version>.xml` whether subtypes changed before
 assuming `db/topo.db` is still accurate.
 
 The card tables are matched to subtypes by `subtype_id` (an explicit FK), not
@@ -71,14 +71,14 @@ void-area family, the well family). Never revert to text-based matching.
 ## Change checklists
 
 ### New HDM feature class, field, or subtype change
-Replace `references/HDM_9.2.xml` with the updated schema export, then:
+Add the new export as `references/HDM_<version>.xml` (build.py uses the newest version found and shows it in the sidebar), then:
 1. Check whether subtypes changed for any FC (see warning above) — if so,
    manually sync the `fc_subtypes` table and relink any affected
    `subtype_id` values in the card tables.
 2. Run `python build.py`
 3. Verify: compare rendered subtypes per page against the XML (no mismatches
    expected — this was fully verified once; don't let it silently regress).
-4. Commit: `docs/` + `db/topo.db` if changed (`references/HDM_9.2.xml` is
+4. Commit: `docs/` + `db/topo.db` if changed (`references/HDM_<version>.xml` is
    gitignored — share the updated file with collaborators out-of-band)
 
 ### 10k/50k membership fix (wrong mapping target)
@@ -128,7 +128,7 @@ no script for this — it's reviewed and corrected by hand. Then:
 
 | File | Purpose |
 |------|---------|
-| `references/HDM_9.2.xml` | Authoritative HDM 9.2 schema export — defines which FCs AND subtypes exist (gitignored) |
+| `references/HDM_<version>.xml` | Authoritative HDM schema export (newest `HDM_<version>.xml` wins; currently 9.3) — defines which FCs AND subtypes exist (gitignored) |
 | `apply_corrections.py` | Applies `CORRECTIONS_10K` (re-points 10k `fc_membership` rows at the right HDM FC), ensures new HDM FC rows exist, removes orphaned stubs |
 | `import_legacy_mapping.py` | Rebuilds `legacy_mapping` table from the feature-mapping CSV (source for `legacy.html`) |
 | `build.py` | Generates all HTML from the XML + `db/topo.db` into `docs/` |

@@ -9,7 +9,22 @@ from xml.etree import ElementTree
 from jinja2 import Environment, FileSystemLoader
 
 DB_FILE = "db/topo.db"
-HDM_XML = Path("references/HDM_9.2.xml")
+
+
+def find_hdm_xml() -> tuple[Path, str]:
+    """Newest references/HDM_<version>.xml (e.g. HDM_9.3.xml) and its version string."""
+    found = []
+    for p in Path("references").glob("HDM_*.xml"):
+        m = re.fullmatch(r"HDM_(\d+(?:\.\d+)*)\.xml", p.name)
+        if m:
+            found.append((tuple(int(x) for x in m.group(1).split(".")), m.group(1), p))
+    if not found:
+        raise FileNotFoundError("No references/HDM_<version>.xml found (e.g. HDM_9.3.xml)")
+    _, version, path = max(found)
+    return path, version
+
+
+HDM_XML, HDM_VERSION = find_hdm_xml()
 OUT_DIR = Path("docs")
 STATIC_DIR = Path("static")
 
@@ -315,6 +330,7 @@ def main():
     conn.execute("PRAGMA foreign_keys=ON")
 
     env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
+    env.globals["hdm_version"] = HDM_VERSION
 
     (OUT_DIR / "fc").mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "static").mkdir(parents=True, exist_ok=True)

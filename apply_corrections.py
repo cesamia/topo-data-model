@@ -4,7 +4,7 @@
   2. Re-points 10k fc_membership rows at the correct HDM FC (CORRECTIONS_10K)
   3. Removes old stubs once nothing points at them
 
-HDM membership itself is authoritative from references/HDM_9.2.xml (read by
+HDM membership itself is authoritative from references/HDM_<version>.xml (read by
 build.py). There is no changelog any more.
 """
 import sqlite3
