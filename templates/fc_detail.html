@@ -54,9 +54,9 @@
               {# Legacy sources come from legacy_sources — same data as legacy.html #}
               {% for s in src10 %}{{ L.source(s) }}{% endfor %}
               {% if needs_10k %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="fst-italic">(Add to feature extraction/data population)</span></div>
+                <div><span class="scale-pill scale-pill-10k">Legacy 1:10k</span><span class="text-muted">No equivalent</span> <span class="fst-italic">(add to 1:10k feature extraction/data population)</span></div>
               {% elif not src10 and st.legacy %}
-                <div><span class="scale-pill scale-pill-10k">1:10k</span><span class="text-muted">No equivalent</span></div>
+                <div><span class="scale-pill scale-pill-10k">Legacy 1:10k</span><span class="text-muted">No equivalent</span></div>
               {% endif %}
               {% for s in src50 %}{{ L.source(s) }}{% endfor %}
               {% if not st.legacy and not needs_10k %}—{% endif %}
