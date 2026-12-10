@@ -174,7 +174,7 @@ def get_legacy_sources(conn: sqlite3.Connection) -> dict[int, dict]:
     for r in conn.execute(
         "SELECT scale, legacy_fc, legacy_subtype, legacy_condition, fc_id, subtype_id,"
         "       hdm_condition, remarks"
-        "  FROM legacy_sources WHERE fc_id IS NOT NULL ORDER BY sort_order"
+        "  FROM legacy_sources WHERE fc_id IS NOT NULL ORDER BY sort_order, id"
     ):
         src = dict(r)
         src["label"] = f"{src['legacy_fc']}/{src['legacy_subtype']}" if src["legacy_subtype"] else src["legacy_fc"]

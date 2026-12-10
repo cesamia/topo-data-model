@@ -215,22 +215,6 @@
         </tr>
         
         
-        <tr data-search="barrierl trans_l">
-          <td>
-            <a href="fc/BarrierL.html">BarrierL</a>
-            <div class="small text-muted fst-italic">(Subtype not specified)</div>
-          </td>
-          <td>—</td>
-          <td>
-            <div class="legacy-src">Trans_L</div>
-          </td>
-          <td>
-            <span class="text-muted">No equivalent</span>
-          </td>
-          <td class="small text-muted"></td>
-        </tr>
-        
-        
         <tr data-search="bluffl db010 bluffcliffescarpmentline bluffl/bluffcliffescarpmentline">
           <td>
             <a href="fc/BluffL.html">BluffL</a>
@@ -273,7 +257,7 @@
           </td>
           <td>AQ040</td>
           <td>
-            <div class="legacy-src">Bridge_P/BridgeOverpassViaductNodePoint</div>
+            <div class="legacy-src">Bridge_P/BridgeOverpassViaductNodePoint<div class="legacy-cond">excluding features tagged as culvert</div></div>
           </td>
           <td>
             <div class="legacy-src">BridgeC/BridgeOverpassViaductNodePoint</div>
@@ -290,7 +274,7 @@
           </td>
           <td>AQ040</td>
           <td>
-            <div class="legacy-src">Bridge_L/BridgeOverpassViaductLine</div>
+            <div class="legacy-src">Bridge_L/BridgeOverpassViaductLine<div class="legacy-cond">excluding features tagged as culvert</div></div>
           </td>
           <td>
             <div class="legacy-src">BridgeL/BridgeOverpassViaductLine</div>
@@ -894,7 +878,7 @@
         </tr>
         
         
-        <tr data-search="fordl bh070 fordline fordl/fordline">
+        <tr data-search="fordl bh070 fordline fordl/fordline ford_l">
           <td>
             <a href="fc/FordL.html">FordL</a>
             <div class="small text-muted">FordLine</div>
@@ -902,7 +886,7 @@
           </td>
           <td>BH070</td>
           <td>
-            <span class="text-muted">No equivalent</span>
+            <div class="legacy-src">Ford_L<div class="legacy-cond">created by the external provider (MGB) as a copy of Bridge_L</div></div>
           </td>
           <td>
             <div class="legacy-src">FordL/FordLine</div>
@@ -1173,12 +1157,12 @@
           </td>
           <td>AK100</td>
           <td>
-            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">golf courses only</div></div>
+            <div class="legacy-src">ComplexOutline_A</div>
           </td>
           <td>
             <div class="legacy-src">LandmrkA/GolfCourseArea</div>
           </td>
-          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
         
         
@@ -1190,12 +1174,12 @@
           </td>
           <td>AK120</td>
           <td>
-            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">parks only</div></div>
+            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">unnamed green spaces, identified from the basemap</div></div>
           </td>
           <td>
             <div class="legacy-src">LandmrkA/ParkArea</div>
           </td>
-          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
         
         
@@ -1258,12 +1242,12 @@
           </td>
           <td>SU001</td>
           <td>
-            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">military bases/camps only</div></div>
+            <div class="legacy-src">ComplexOutline_A</div>
           </td>
           <td>
             <div class="legacy-src">LandmrkA/MilitaryBaseCampArea</div>
           </td>
-          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div><div class="legacy-remark">1:10k ComplexOutline_A was split across LandmrkA subtypes by what the feature actually is.</div></td>
         </tr>
         
         
@@ -1471,7 +1455,7 @@
         </tr>
         
         
-        <tr data-search="miscl bi040 sluicegateline misc_l/sluicegateline miscl/sluicegateline">
+        <tr data-search="miscl bi040 sluicegateline misc_l/sluicegateline dam_l/damsweirline miscl/sluicegateline">
           <td>
             <a href="fc/MiscL.html">MiscL</a>
             <div class="small text-muted">SluiceGateLine</div>
@@ -1479,7 +1463,7 @@
           </td>
           <td>BI040</td>
           <td>
-            <div class="legacy-src">Misc_L/SluiceGateLine</div>
+            <div class="legacy-src">Misc_L/SluiceGateLine</div><div class="legacy-src">Dam_L/DamsWeirLine<div class="legacy-cond">where Name = &#39;Sluice Gate&#39; (loaded as is into DamL, not separated)</div></div>
           </td>
           <td>
             <div class="legacy-src">MiscL/SluiceGateLine</div>
@@ -1598,7 +1582,7 @@
           </td>
           <td>BB190</td>
           <td>
-            <div class="legacy-src">Pier_A/PierWharfQuayArea</div>
+            <div class="legacy-src">Pier_A/PierWharfQuayArea<div class="legacy-cond">excluding jetties</div></div>
           </td>
           <td>
             <div class="legacy-src">PierA/PierWharfQuayArea</div>
@@ -1641,7 +1625,7 @@
         </tr>
         
         
-        <tr data-search="powera ad010 powerplantarea building_a powera/powerplantarea">
+        <tr data-search="powera ad010 powerplantarea building_a complexoutline_a powera/powerplantarea">
           <td>
             <a href="fc/PowerA.html">PowerA</a>
             <div class="small text-muted">PowerPlantArea</div>
@@ -1649,16 +1633,16 @@
           </td>
           <td>AD010</td>
           <td>
-            <div class="legacy-src">Building_A<div class="legacy-cond">mixed in with buildings (not separated)</div></div>
+            <div class="legacy-src">Building_A<div class="legacy-cond">mixed in with buildings (not separated)</div></div><div class="legacy-src">ComplexOutline_A<div class="legacy-cond">occasional records (flagged as unexpected in the Leyte data)</div></div>
           </td>
           <td>
             <div class="legacy-src">PowerA/PowerPlantArea</div>
           </td>
-          <td class="small text-muted"></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div></td>
         </tr>
         
         
-        <tr data-search="powera ad025 solarfarmarea powera/solarfarmarea">
+        <tr data-search="powera ad025 solarfarmarea complexoutline_a powera/solarfarmarea">
           <td>
             <a href="fc/PowerA.html">PowerA</a>
             <div class="small text-muted">SolarFarmArea</div>
@@ -1666,12 +1650,12 @@
           </td>
           <td>AD025</td>
           <td>
-            <span class="text-muted">No equivalent</span>
+            <div class="legacy-src">ComplexOutline_A<div class="legacy-cond">occasional records (flagged as unexpected in the Leyte data)</div></div>
           </td>
           <td>
             <div class="legacy-src">PowerA/SolarFarmArea</div>
           </td>
-          <td class="small text-muted"></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div></td>
         </tr>
         
         
@@ -1997,7 +1981,7 @@
         </tr>
         
         
-        <tr data-search="seastrta bb140 jettyarea seastrt_a/jettyarea seastrta/jettyarea">
+        <tr data-search="seastrta bb140 jettyarea seastrt_a/jettyarea pier_a/pierwharfquayarea seastrta/jettyarea">
           <td>
             <a href="fc/SeastrtA.html">SeastrtA</a>
             <div class="small text-muted">JettyArea</div>
@@ -2005,7 +1989,7 @@
           </td>
           <td>BB140</td>
           <td>
-            <div class="legacy-src">Seastrt_A/JettyArea</div>
+            <div class="legacy-src">Seastrt_A/JettyArea</div><div class="legacy-src">Pier_A/PierWharfQuayArea<div class="legacy-cond">jetties only</div></div>
           </td>
           <td>
             <div class="legacy-src">SeastrtA/JettyArea</div>
@@ -2150,7 +2134,7 @@
         </tr>
         
         
-        <tr data-search="substata ad030 substationtransformeryardarea substation_a/substationtransformeryardarea substata/substationtransformeryardarea">
+        <tr data-search="substata ad030 substationtransformeryardarea substation_a/substationtransformeryardarea complexoutline_a substata/substationtransformeryardarea">
           <td>
             <a href="fc/SubstatA.html">SubstatA</a>
             <div class="small text-muted">SubstationTransformerYardArea</div>
@@ -2158,12 +2142,12 @@
           </td>
           <td>AD030</td>
           <td>
-            <div class="legacy-src">Substation_A/SubstationTransformerYardArea</div>
+            <div class="legacy-src">Substation_A/SubstationTransformerYardArea</div><div class="legacy-src">ComplexOutline_A<div class="legacy-cond">occasional records (flagged as unexpected in the Leyte data)</div></div>
           </td>
           <td>
             <div class="legacy-src">SubstatA/SubstationTransformerYardArea</div>
           </td>
-          <td class="small text-muted"></td>
+          <td class="small text-muted"><div class="legacy-remark">1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div></td>
         </tr>
         
         
@@ -2570,22 +2554,6 @@
           </td>
           <td>
             <div class="legacy-src">WatrcrsL/RiverStreamLine</div>
-          </td>
-          <td class="small text-muted"></td>
-        </tr>
-        
-        
-        <tr data-search="watrcrsl canal_l">
-          <td>
-            <a href="fc/WatrcrsL.html">WatrcrsL</a>
-            <div class="small text-muted fst-italic">(Subtype not specified)</div>
-          </td>
-          <td>—</td>
-          <td>
-            <div class="legacy-src">Canal_L</div>
-          </td>
-          <td>
-            <span class="text-muted">No equivalent</span>
           </td>
           <td class="small text-muted"></td>
         </tr>

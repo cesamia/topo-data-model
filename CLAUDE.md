@@ -139,7 +139,16 @@ one `fc_*` table per card on the FC detail page.
 
 ### `legacy_sources` columns
 Mappings are often not 1:1, so each row records one legacy source and exactly how
-it lands in HDM:
+it lands in HDM.
+
+**Which source wins:** the legacy 10k/50k models are messy, so for the *legacy side*
+(which legacy FC/subtype, which records, how they were picked out) the
+`loading_notes` — the record of the actual Leyte data loading — are authoritative;
+structured columns should agree with them. For the *HDM side* (which FC/subtype
+exists and is the target) the XML is authoritative — e.g. RockFormationPoint goes to
+LandfrmP because that's where the XML has it, even though the sheet said LandfrmL.
+Don't add mappings that the loading record doesn't support.
+
 
 | Column | Meaning |
 |--------|---------|
