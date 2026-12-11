@@ -1,7 +1,10 @@
 {# Shared rendering of legacy_sources rows — used by fc_detail.html and legacy.html #}
-{% macro source(s, pill=true) -%}
+{# stacked=true puts the subtype on its own line under the FC, like the HDM/Subtype column #}
+{% macro source(s, pill=true, stacked=false) -%}
 <div class="legacy-src">
-  {%- if pill %}<span class="scale-pill scale-pill-{{ s.scale }}">Legacy 1:{{ s.scale }}</span>{% endif %}{{ s.label }}
+  {%- if pill %}<span class="scale-pill scale-pill-{{ s.scale }}">Legacy 1:{{ s.scale }}</span>{% endif %}
+  {%- if stacked %}{{ s.legacy_fc }}{% if s.legacy_subtype %}<div class="small text-muted">{{ s.legacy_subtype }}</div>{% endif %}
+  {%- else %}{{ s.label }}{% endif %}
   {%- if s.legacy_condition %}<div class="legacy-cond">{{ s.legacy_condition }}</div>{% endif %}
   {%- if s.hdm_condition %}<div class="legacy-cond">→ loaded with {{ s.hdm_condition }}</div>{% endif -%}
 </div>

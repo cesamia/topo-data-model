@@ -43,10 +43,10 @@
             {% elif group.rows | length > 1 %}<div class="small text-muted fst-italic">(Subtype not specified)</div>{% endif %}
           </td>
           <td>
-            {% for s in src10 %}{{ L.source(s, pill=false) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
+            {% for s in src10 %}{{ L.source(s, pill=false, stacked=true) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
           </td>
           <td>
-            {% for s in src50 %}{{ L.source(s, pill=false) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
+            {% for s in src50 %}{{ L.source(s, pill=false, stacked=true) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
           </td>
           <td class="small text-muted">{{ L.remarks(row.sources) }}</td>
         </tr>
