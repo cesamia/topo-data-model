@@ -24,6 +24,7 @@
 <div class="d-flex flex-grow-1 overflow-hidden">
 
   <!-- Sidebar -->
+  {% if not legacy_page %}
   <aside class="sh-sidebar d-flex flex-column border-end bg-white flex-shrink-0">
     <div class="p-2 border-bottom bg-white">
       <label for="searchInput" class="text-uppercase fw-bold text-secondary mb-2" style="font-size:10px;letter-spacing:.8px">HDM {{ hdm_version }} Feature Classes</label>
@@ -35,6 +36,7 @@
     <!-- FC list — populated by nav-data.js -->
     <nav id="fcNav" class="fc-list overflow-y-auto flex-grow-1" style="visibility:hidden"></nav>
   </aside>
+  {% endif %}
 
   <!-- Main -->
   <main class="flex-grow-1 overflow-y-auto p-3">
@@ -42,6 +44,7 @@
   </main>
 </div>
 
+{% if not legacy_page %}
 <script src="{{ static_prefix }}static/nav-data.js"></script>
 <script>
   const fcPrefix = {{ (static_prefix ~ 'fc/') | tojson }};
@@ -98,5 +101,6 @@
   applyFilter();
   nav.querySelector('.fc-item-active')?.scrollIntoView({ block: 'nearest' });
 </script>
+{% endif %}
 </body>
 </html>

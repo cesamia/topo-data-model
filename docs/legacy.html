@@ -24,17 +24,7 @@
 <div class="d-flex flex-grow-1 overflow-hidden">
 
   <!-- Sidebar -->
-  <aside class="sh-sidebar d-flex flex-column border-end bg-white flex-shrink-0">
-    <div class="p-2 border-bottom bg-white">
-      <label for="searchInput" class="text-uppercase fw-bold text-secondary mb-2" style="font-size:10px;letter-spacing:.8px">HDM 9.3 Feature Classes</label>
-      <!-- Search -->
-      <input id="searchInput" type="text" class="form-control form-control-sm"
-             placeholder="Search…" oninput="applyFilter()"/>
-      <div id="fcCount" class="text-muted mt-1" style="font-size:11px"></div>
-    </div>
-    <!-- FC list — populated by nav-data.js -->
-    <nav id="fcNav" class="fc-list overflow-y-auto flex-grow-1" style="visibility:hidden"></nav>
-  </aside>
+  
 
   <!-- Main -->
   <main class="flex-grow-1 overflow-y-auto p-3">
@@ -2622,61 +2612,6 @@
   </main>
 </div>
 
-<script src="static/nav-data.js"></script>
-<script>
-  const fcPrefix = "fc/";
-  const activeFc = null;
-  const nav = document.getElementById('fcNav');
-  const searchInput = document.getElementById('searchInput');
-  const fcCount = document.getElementById('fcCount');
 
-  NAV_DATA.forEach(item => {
-    const link = document.createElement('a');
-    link.href = fcPrefix + item.canonical + '.html';
-    link.className = 'fc-item px-2 py-1 text-decoration-none text-dark';
-    link.style.flexDirection = 'column';
-    link.style.alignItems = 'flex-start';
-    link.dataset.name = item.name;
-    link.dataset.display = item.display.toLowerCase();
-    link.dataset.legacy10k = JSON.stringify(item.legacy10k || []);
-    if (item.canonical === activeFc) {
-      link.classList.add('fc-item-active');
-      link.setAttribute('aria-current', 'page');
-    }
-    const label = document.createElement('span');
-    label.textContent = item.display;
-    link.appendChild(label);
-    const hint = document.createElement('span');
-    hint.className = 'fc-item-hint text-muted';
-    hint.style.cssText = 'font-size:10.5px;display:none';
-    link.appendChild(hint);
-    nav.appendChild(link);
-  });
-
-  function applyFilter() {
-    const query = searchInput.value.trim().toLowerCase();
-    let visible = 0;
-    for (const link of nav.children) {
-      const match = link.dataset.name.includes(query);
-      link.style.display = match ? 'flex' : 'none';
-      if (match) visible++;
-
-      const hint = link.querySelector('.fc-item-hint');
-      if (query && match && !link.dataset.display.includes(query)) {
-        const legacy10k = JSON.parse(link.dataset.legacy10k);
-        const hit = legacy10k.find(n => n.toLowerCase().includes(query));
-        hint.textContent = hit ? '10k: ' + hit : '';
-        hint.style.display = hit ? 'block' : 'none';
-      } else {
-        hint.style.display = 'none';
-      }
-    }
-    fcCount.textContent = visible + (visible === 1 ? ' feature class' : ' feature classes');
-    nav.style.visibility = 'visible';
-  }
-
-  applyFilter();
-  nav.querySelector('.fc-item-active')?.scrollIntoView({ block: 'nearest' });
-</script>
 </body>
 </html>
