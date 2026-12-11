@@ -177,6 +177,10 @@ legacy FC can feed several targets (e.g. GeoNames_P). Deleting a subtype via
   no legacy source at all *and* its `tms_action` starts with Add/Edit/Check and
   mentions 10k. No subtype meets both, so it's effectively dead. Decide on a rule
   (e.g. any subtype with no legacy 1:10k source) — owner will revisit.
+- **`fc_remarks` may be overhauled** once the legacy mappings are signed off: the owner
+  plans to show remarks from `legacy_sources.remarks` (Legacy mappings page) on the FC
+  pages too, so they can be read in both places. Until then `fc_remarks` / the hidden
+  Additional Remarks card stays as is; don't invest in cleaning it up.
 - **Fields / Domains**: the Fields card (fields + coded-value/range domains) is
   built from the XML. Still open: `fc_field_remarks` is empty (Remarks column
   always "—"), and the DB-backed Domain Comparison card only exists for BuildA/BFC.
