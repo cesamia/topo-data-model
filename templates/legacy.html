@@ -19,8 +19,8 @@
     <table class="table table-sm table-hover sh-table mb-0">
       <thead>
         <tr>
-          <th scope="col" style="width:22%">HDM/Subtype</th>
           <th scope="col" style="width:70px">FCODE</th>
+          <th scope="col" style="width:22%">HDM/Subtype</th>
           <th scope="col">Legacy 1:10k FC/Subtype</th>
           <th scope="col">Legacy 1:50k FC/Subtype</th>
           <th scope="col" style="width:26%">Remarks</th>
@@ -33,12 +33,12 @@
         {% set src10 = row.sources | selectattr('scale', 'equalto', '10k') | list %}
         {% set src50 = row.sources | selectattr('scale', 'equalto', '50k') | list %}
         <tr data-search="{{ ([group.hdm_fc, row.fcode, row.subtype_name] + (row.sources | map(attribute='label') | list)) | select | join(' ') | lower }}">
+          <td>{{ row.fcode or '—' }}</td>
           <td>
             <a href="{{ href }}">{{ group.hdm_fc }}</a>
             {% if row.subtype_name %}<div class="small text-muted">{{ row.subtype_name }}</div>
             {% elif group.rows | length > 1 %}<div class="small text-muted fst-italic">(Subtype not specified)</div>{% endif %}
           </td>
-          <td>{{ row.fcode or '—' }}</td>
           <td>
             {% for s in src10 %}{{ L.source(s, pill=false) }}{% else %}<span class="text-muted">No equivalent</span>{% endfor %}
           </td>
