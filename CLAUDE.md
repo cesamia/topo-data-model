@@ -177,6 +177,11 @@ legacy FC can feed several targets (e.g. GeoNames_P). Deleting a subtype via
   no legacy source at all *and* its `tms_action` starts with Add/Edit/Check and
   mentions 10k. No subtype meets both, so it's effectively dead. Decide on a rule
   (e.g. any subtype with no legacy 1:10k source) — owner will revisit.
+- **TODO — legacy 1:10k sources with no subtype**: these `legacy_sources` rows show a
+  feature class with no subtype line: ComplexOutline_A, GeoNames_P, Bridge_L, Ford_L,
+  Trail_L, LakePond_L, RoadCasement_L (`legacy_subtype` is NULL). Owner will check the
+  old 1:10k data model to see whether each really has no subtype or one should be
+  filled in. Building_P/Building_A were already filled in (BuildingPoint/BuildingArea).
 - **`fc_remarks` may be overhauled** once the legacy mappings are signed off: the owner
   plans to show remarks from `legacy_sources.remarks` (Legacy mappings page) on the FC
   pages too, so they can be read in both places. Until then `fc_remarks` / the hidden
