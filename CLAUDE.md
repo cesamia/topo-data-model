@@ -165,6 +165,7 @@ Don't add mappings that the loading record doesn't support.
 | `fc_id`, `subtype_id` | HDM target, as FKs (never text). `subtype_id` NULL = FC-level (shown as "(Subtype not specified)"); `fc_id` NULL = **dropped from HDM** (kept for the record, not shown on the site) |
 | `hdm_condition` | Attribute the features get in HDM when there's no subtype of their own, e.g. `MCC = 21 (Concrete)` (Pavement_A → GroundA), `TUC = Alley` (Alley_L → RoadL) |
 | `remarks` | **Shown on the site** — the contractor-facing "why" for non-obvious mappings (e.g. AirportAirfield_A → RunwayA, not AerofacA). Always write **"legacy 1:10k" / "legacy 1:50k"**, never bare "1:10k"/"1:50k", so the old data models aren't confused with HDM map scales |
+| *(no-source subtypes)* | A subtype with no legacy 1:10k source gets a remark-only row (`legacy_fc` NULL) reading exactly **"Not in legacy 1:10k; new for 1:10k collection."** The site always shows it on the first line of the subtype's remarks (see `remarks` macro in `templates/_legacy.html`). Exceptions are flagged case by case, e.g. BuildL: "For re-consultation with Cartography Division." |
 | `fcode`, `hdm_action`, `loading_notes` | Internal record from the Leyte data-loading sheet (record counts etc.); not shown |
 
 Several rows can point at one subtype (e.g. Ground_A and Pavement_A → GroundA), and one
