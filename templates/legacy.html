@@ -33,8 +33,8 @@
         {% for group in legacy_groups -%}
         {% set href = 'fc/' ~ (group.hdm_fc | replace('/', '_')) ~ '.html' -%}
         {% for row in group.rows -%}
-        {% set src10 = row.sources | selectattr('scale', 'equalto', '10k') | list %}
-        {% set src50 = row.sources | selectattr('scale', 'equalto', '50k') | list %}
+        {% set src10 = row.sources | selectattr('scale', 'equalto', '10k') | selectattr('legacy_fc') | list %}
+        {% set src50 = row.sources | selectattr('scale', 'equalto', '50k') | selectattr('legacy_fc') | list %}
         <tr data-search="{{ ([group.hdm_fc, row.fcode, row.subtype_name] + (row.sources | map(attribute='label') | list)) | select | join(' ') | lower }}">
           <td>{{ row.fcode or '—' }}</td>
           <td>

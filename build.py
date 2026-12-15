@@ -264,7 +264,7 @@ def write_nav_data(conn: sqlite3.Connection, hdm_names: set[str], out_dir: Path)
     for name, legacy_fc in conn.execute(
         "SELECT DISTINCT fc.canonical_name, s.legacy_fc FROM legacy_sources s"
         "  JOIN feature_classes fc ON fc.id = s.fc_id"
-        " WHERE s.scale = '10k' ORDER BY s.legacy_fc COLLATE NOCASE"
+        " WHERE s.scale = '10k' AND s.legacy_fc IS NOT NULL ORDER BY s.legacy_fc COLLATE NOCASE"
     ):
         legacy_10k.setdefault(name, []).append(legacy_fc)
     items = [

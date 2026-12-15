@@ -160,7 +160,7 @@ Don't add mappings that the loading record doesn't support.
 | Column | Meaning |
 |--------|---------|
 | `scale` | `10k` or `50k` |
-| `legacy_fc`, `legacy_subtype` | The legacy FC (e.g. `Pavement_A`) and subtype; subtype NULL = the whole FC / no subtype |
+| `legacy_fc`, `legacy_subtype` | The legacy FC (e.g. `Pavement_A`) and subtype; subtype NULL = the whole FC / no subtype. `legacy_fc` NULL = **remark only** (no legacy source; the subtype still reads "No equivalent"), e.g. DangerA/SeaweedArea — never invent a source just to hold a remark |
 | `legacy_condition` | Shown as written. How to pick the features out of `legacy_fc` when it holds more than this, e.g. `WHERE BFC = 129 (Airport Terminal)` (write SQL-style keywords like WHERE in capitals), `mixed in with other named features`, `golf courses only` |
 | `fc_id`, `subtype_id` | HDM target, as FKs (never text). `subtype_id` NULL = FC-level (shown as "(Subtype not specified)"); `fc_id` NULL = **dropped from HDM** (kept for the record, not shown on the site) |
 | `hdm_condition` | Attribute the features get in HDM when there's no subtype of their own, e.g. `MCC = 21 (Concrete)` (Pavement_A → GroundA), `TUC = Alley` (Alley_L → RoadL) |
