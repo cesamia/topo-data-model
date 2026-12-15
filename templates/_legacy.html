@@ -11,5 +11,8 @@
 {%- endmacro %}
 
 {% macro remarks(sources) -%}
-{% for r in sources | map(attribute='remarks') | select | unique %}<div class="legacy-remark">{{ r }}</div>{% endfor %}
+{# The 'Not in legacy 1:10k' remark always goes on the first line #}
+{%- set all = sources | map(attribute='remarks') | select | unique | list %}
+{%- for r in all if r.startswith('Not in legacy 1:10k') %}<div class="legacy-remark">{{ r }}</div>{% endfor %}
+{%- for r in all if not r.startswith('Not in legacy 1:10k') %}<div class="legacy-remark">{{ r }}</div>{% endfor %}
 {%- endmacro %}
