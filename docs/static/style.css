@@ -85,6 +85,7 @@
 /* ── Legacy sources ─────────────────────────────────────────── */
 .legacy-src    { margin-bottom: 2px; }
 .legacy-cond   { font-size: 11px; color: #7a8ca0; font-style: italic; padding-left: 4px; }
+.legacy-where  { background: #fff3a3; color: #3d3200; padding: 0 3px; border-radius: 3px; }
 .legacy-remark { font-size: 11px; color: #5a6e82; margin-top: 4px; border-left: 2px solid #d0d8e4; padding-left: 6px; }
 
 /* ── Fields card: domain code description ──────────────────── */

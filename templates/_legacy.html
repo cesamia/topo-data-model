@@ -5,7 +5,7 @@
   {%- if pill %}<span class="scale-pill scale-pill-{{ s.scale }}">Legacy 1:{{ s.scale }}</span>{% endif %}
   {%- if stacked %}{{ s.legacy_fc }}{% if s.legacy_subtype %}<div class="small text-muted">{{ s.legacy_subtype }}</div>{% endif %}
   {%- else %}{{ s.label }}{% endif %}
-  {%- if s.legacy_condition %}<div class="legacy-cond">{{ s.legacy_condition }}</div>{% endif %}
+  {%- if s.legacy_condition %}<div class="legacy-cond">{% if stacked and s.legacy_condition.startswith('WHERE') %}<mark class="legacy-where">{{ s.legacy_condition }}</mark>{% else %}{{ s.legacy_condition }}{% endif %}</div>{% endif %}
   {%- if s.hdm_condition %}<div class="legacy-cond">→ loaded with {{ s.hdm_condition }}</div>{% endif -%}
 </div>
 {%- endmacro %}
