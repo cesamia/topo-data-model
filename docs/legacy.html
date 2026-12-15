@@ -492,7 +492,7 @@
             
           </td>
           <td>
-            <div class="legacy-src">Bridge_L<div class="legacy-cond"><mark class="legacy-where">WHERE tagged as culvert in Name/Text attribute</mark></div></div><div class="legacy-src">Culvert_L<div class="small text-muted">CulvertLine</div></div>
+            <div class="legacy-src">Bridge_L<div class="legacy-cond"><mark class="legacy-where">WHERE LOWER(NAM) LIKE &#39;%culvert%&#39; OR LOWER(TXT) LIKE &#39;%culvert%&#39;</mark></div></div><div class="legacy-src">Culvert_L<div class="small text-muted">CulvertLine</div></div>
           </td>
           <td>
             <span class="text-muted">No equivalent</span>
@@ -1171,12 +1171,12 @@
             
           </td>
           <td>
-            <div class="legacy-src">ComplexOutline_A<div class="small text-muted">ComplexOutlineArea</div></div>
+            <div class="legacy-src">ComplexOutline_A<div class="small text-muted">ComplexOutlineArea</div><div class="legacy-cond">Determined as a park from the basemap</div></div>
           </td>
           <td>
             <div class="legacy-src">LandmrkA<div class="small text-muted">ParkArea</div></div>
           </td>
-          <td class="small text-muted"><div class="legacy-remark">Legacy 1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap. Unnamed green spaces, identified from the basemap.</div></td>
+          <td class="small text-muted"><div class="legacy-remark">Legacy 1:10k ComplexOutline_A has no single HDM target: each feature goes to the subtype that matches what it is. The name field is often empty, so check the basemap.</div></td>
         </tr>
         
         
